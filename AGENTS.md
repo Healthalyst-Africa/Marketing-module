@@ -224,6 +224,10 @@ helpers of one composition live in a folder named after it), `illustrations`
 
 ## Security and privacy
 
+- Data protection law: the Nigeria Data Protection Act 2023. The contact and
+  careers forms collect personal data, so a personal data breach must be
+  reported to the Nigeria Data Protection Commission within 72 hours of
+  discovery.
 - Never expose, copy, log, commit, or invent credentials. Only documented public
   values belong in `NEXT_PUBLIC_*`; all such values are visible to visitors.
 - Keep local environment files untracked. Document required variable names and
