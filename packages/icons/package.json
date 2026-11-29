@@ -11,7 +11,7 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "lucide-react": "^0.417.0"
+    "lucide-react": "^1.77.0"
   },
   "peerDependencies": {
     "react": ">=18.2.0"
