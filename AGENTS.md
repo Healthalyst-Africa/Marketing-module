@@ -224,6 +224,10 @@ helpers of one composition live in a folder named after it), `illustrations`
 
 ## Security and privacy
 
+- Data protection law: the Nigeria Data Protection Act 2023. The contact and
+  careers forms collect personal data, so a personal data breach must be
+  reported to the Nigeria Data Protection Commission within 72 hours of
+  discovery.
 - Never expose, copy, log, commit, or invent credentials. Only documented public
   values belong in `NEXT_PUBLIC_*`; all such values are visible to visitors.
 - Keep local environment files untracked. Document required variable names and
@@ -270,7 +274,8 @@ manually. Do not write test files, run `pnpm test`, or add test steps to
 Vitest and `packages/test-utilities` stay installed, unused, for later.
 `pnpm test-all` runs formatting, lint, type checks and the production build, and
 the configured continuous integration workflow runs it on pull requests and
-pushes to `main`. Do not bypass failing checks or invent approvals, protected-branch
+pushes to `main` and `dev`. The rulesets in `.github/settings/` protect both
+branches. Do not bypass failing checks or invent approvals, protected-branch
 rules, hooks, or ticket systems that this repository does not configure.
 
 Do not commit, push, publish, deploy, send external messages, or mutate production
