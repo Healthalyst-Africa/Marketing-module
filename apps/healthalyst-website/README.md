@@ -94,3 +94,21 @@ enquiry is stored, the website sends the visitor a short acknowledgement. A
 duplicate enquiry does not send another email. If email delivery is unavailable,
 the enquiry remains saved and the form tells the visitor that the confirmation
 email could not be sent.
+
+### Maintenance mode
+
+`MAINTENANCE_MODE=on` hides the whole site behind an "under development"
+holding page. `src/proxy.ts` shows the page at every address with
+503 Service Unavailable, `Retry-After` and `noindex`, and the API routes refuse
+requests with the same status, so no enquiry or application is collected while
+the site is hidden. Images and built scripts and styles still load.
+
+- **Turn it on:** in Vercel, add `MAINTENANCE_MODE` with the value `on` to the
+  Production environment only, then redeploy production.
+- **Turn it off:** remove the variable and redeploy.
+- **Preview it locally:** add `MAINTENANCE_MODE=on` to `.env.local` and
+  restart the dev server.
+
+Preview deployments and local development leave it unset, so the team keeps
+working on the full site there. While it is off, `/maintenance` answers
+"not found".
