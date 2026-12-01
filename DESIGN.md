@@ -1,4 +1,4 @@
-# HealthAlyst website design system
+# Okrena Health website design system
 
 This file records the design decisions every page follows. It complements
 `AGENTS.md` (engineering rules), `docs/design-case-studies.md` (the reference
@@ -13,7 +13,7 @@ approve it. First applied to the contact page and the site header on
 
 ## Direction
 
-HealthAlyst sells software to hospitals, laboratories, pharmacies, dental
+Okrena Health sells software to hospitals, laboratories, pharmacies, dental
 practices, imaging centres and medical suppliers. Visitors are administrators,
 medical directors, procurement leads, programme managers, partners and
 investors. They arrive with a question and limited time.
@@ -31,7 +31,7 @@ Flatiron Health, Commure, Helium Health, Hinge Health):
 - **Plain, predictable structure.** Plain page headings ("Contact us"),
   navigation organised by who the visitor is, and one primary action
   everywhere: "Get started", which opens sign-up in the organisation app
-  (account.healthalystafrica.com). Talking to the team is the secondary
+  (account.okrenahealth.com). Talking to the team is the secondary
   action beside it.
 - **Proof over decoration.** Real photographs, named and sourced facts, and
   nothing invented. Where proof is missing, the page leaves the space out
@@ -56,7 +56,7 @@ Flatiron Health, Commure, Helium Health, Hinge Health):
 
 Colour roles come from the active palette. The default palette is "Green and
 gold": the existing green and cream with the brand gold `#C8A062`, taken from
-the Healthalyst Africa Figma file (19 October 2026), as the accent. "Green and
+the company Figma file (19 October 2026), as the accent. "Green and
 coral", "Forest and gold" and the others remain in the control panel and map
 to the same roles.
 
@@ -121,8 +121,13 @@ The description under a page or section heading is regular (400).
     request (medium 500 was distracting): hero and page-header ledes,
     section introductions, the FAQ and closing-band descriptions, the
     Contact panel descriptions and item descriptions such as the "Why
-    HealthAlyst" pillars.
+    Okrena Health" pillars.
     Headings, labels and links keep their own weights.
+- **Wordmark:** until a logo is approved (1 December 2026), the brand mark is
+  the text "Okrena Health" in Young Serif (`BrandWordmark`), 20 / 24 px on one
+  line in the header and footer, and 30 / 36 px with one word per line in the
+  hub diagram. It takes the colour of the text around it. The favicon is a
+  cream Young Serif "O" on forest.
 - Measure: paragraphs up to 68 characters; ledes up to 52.
 - Sentence case everywhere except product names.
 
@@ -136,7 +141,7 @@ The description under a page or section heading is regular (400).
 ### Inner page with a task (contact page)
 
 ```
-white site header: logo, Solutions, About, FAQ, Contact us,
+white site header: wordmark, Solutions, About, FAQ, Contact us,
                    Sign in (outline), Get started (filled)
 
 ╭────────────────────────────────────────────────────────────────────╮
@@ -186,7 +191,7 @@ The green page header card, then white sections built with
   columns beside the text, which is centred vertically against it.
 - **Hub diagram** (`MarketingHubDiagram`, "Who we build for" on the About
   page, at the user's request, after a MyCover.ai reference; it replaced the
-  institution cards and the step showcase there). The logo sits in a 32 px
+  institution cards and the step showcase there). The stacked wordmark sits in a 32 px
   rounded hub card with a soft shadow on a faint gold glow; three institution
   pills a side (ringed icon, institution at 15 px semibold,
   product at 13 px light, full-round with a green 20% edge) join it by curved
@@ -217,7 +222,7 @@ The green page header card, then white sections built with
 
 Section order and arrangement follow the MyCover Genius study
 (`docs/design-case-studies.md`, section 6; `docs/website-refactor-plan.md`),
-in HealthAlyst's own palette, type and content. Headings, ledes and section
+in Okrena Health's own palette, type and content. Headings, ledes and section
 surfaces match the About and Contact pages (40 / 32 px section headings,
 white sections, one green band, one cream band).
 
@@ -239,7 +244,7 @@ white sections, one green band, one cream band).
    three a row on tablets and one row on wide screens (hidden on phones); the
    illustration's disc takes a gold tint on hover and focus, and each card
    opens its product in the suite.
-3. **Why HealthAlyst** (`MarketingScrollStory`): on wide screens the
+3. **Why Okrena Health** (`MarketingScrollStory`): on wide screens the
    section heading, a photograph (5 of 12 columns, up to 440 px tall, 16 px
    corners) and a text window of the same height (columns 7 to 12) stay
    pinned under the site header while the section scrolls by (55% of the
@@ -321,7 +326,7 @@ lines anywhere unless the user explicitly approves one.
   Contact us, then an outline "Sign in" and a solid "Get
   started" button.
 - **Footer.** The subtle gold background `accent-subtle` (`#FFFCF5`), the
-  fill of the step cards in the Healthalyst Africa Figma file, at the user's
+  fill of the step cards in the company Figma file, at the user's
   request (`bg-accent-subtle`).
 - **Solutions menu.** The shadcn navigation menu (Radix), laid out after the
   MyCover Genius products menu: a wide panel centred under the header
@@ -407,14 +412,14 @@ lines anywhere unless the user explicitly approves one.
 ## Imagery and icons
 
 - Photographs show real healthcare work in African settings: candid, not
-  posed. Real photographs of the HealthAlyst team and of facilities using the
+  posed. Real photographs of the Okrena Health team and of facilities using the
   products are the target.
 - Each photograph is recorded in `docs/website-assets.md` with source,
   photographer, licence, placement, crop and alternative text. Meaningful
   photographs get a description; purely decorative ones get empty alt text.
 - Text sits on a photograph only over a dark gradient or solid panel, and
   must meet contrast.
-- Never present stock models as HealthAlyst staff, customers or partners, never
+- Never present stock models as Okrena Health staff, customers or partners, never
   show invented product screens or patient information, and never use
   AI-generated images as photographs.
 - Task pages (contact, forms) carry no decorative photography.

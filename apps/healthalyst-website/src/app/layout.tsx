@@ -33,13 +33,13 @@ const siteAddress = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteAddress),
   title: {
-    default: "Healthalyst Africa | Health Technology Company",
-    template: "%s | Healthalyst Africa",
+    default: "Okrena Health | Health Technology Company",
+    template: "%s | Okrena Health",
   },
   description:
-    "Healthalyst Africa builds purpose-built digital products for healthcare institutions across the African continent, from hospital scheduling to laboratory diagnostics, pharmacy management, and medical equipment supply.",
+    "Okrena Health builds purpose-built digital products for healthcare institutions across the African continent, from hospital scheduling to laboratory diagnostics, pharmacy management, and medical equipment supply.",
   keywords: [
-    "Healthalyst Africa",
+    "Okrena Health",
     "health technology Africa",
     "hospital scheduling software",
     "laboratory management platform",
@@ -48,20 +48,23 @@ export const metadata: Metadata = {
     "radiology imaging platform",
     "medical supply procurement",
   ],
+  // There is no logo yet: the icons and the social image are drawn from the
+  // Young Serif wordmark.
   icons: {
-    icon: "/logo.jpg",
+    icon: "/brand/okrena-health-icon.png",
+    apple: "/brand/okrena-health-apple-icon.png",
   },
   openGraph: {
-    title: "Healthalyst Africa",
+    title: "Okrena Health",
     description: "Building the digital infrastructure of African healthcare.",
     url: "/",
-    siteName: "Healthalyst Africa",
+    siteName: "Okrena Health",
     images: [
       {
-        url: "/logo.jpg",
-        width: 1024,
-        height: 1023,
-        alt: "Healthalyst Africa",
+        url: "/brand/okrena-health-social.png",
+        width: 1200,
+        height: 630,
+        alt: "Okrena Health: building the digital infrastructure of African healthcare",
       },
     ],
     type: "website",
@@ -69,9 +72,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Healthalyst Africa",
+    title: "Okrena Health",
     description: "Building the digital infrastructure of African healthcare.",
-    images: ["/logo.jpg"],
+    images: ["/brand/okrena-health-social.png"],
   },
   alternates: {
     canonical: "/",

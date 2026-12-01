@@ -239,7 +239,7 @@ The design control panel composes shared shadcn primitives. Applications supply
 palette options, approved preview content and navigation elements. Supplying
 React elements for links supports framework routing without coupling this
 package to Next.js. The website owns the colour definitions and generates
-semantic variables; shared components contain no HealthAlyst colour values.
+semantic variables; shared components contain no Okrena Health colour values.
 
 `ThemePreferenceProvider` consumes a cookie name, a default identifier and an
 allowlist of palette identifiers. `useThemePreference` exposes the current choice,

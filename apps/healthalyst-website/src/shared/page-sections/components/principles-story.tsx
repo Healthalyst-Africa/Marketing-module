@@ -24,7 +24,7 @@ const PRINCIPLE_ICONS = [
 
 /**
  * The approved principles as a pinned scroll story, shared by the homepage
- * ("Why HealthAlyst") and the About page ("What guides our work"). A client
+ * ("Why Okrena Health") and the About page ("What guides our work"). A client
  * component so the icons reach the client story intact.
  */
 export function PrinciplesStory({

@@ -1,4 +1,4 @@
-/** A single Healthalyst Africa product line. */
+/** A single Okrena Health product line. */
 export interface Product {
   /** Zero-padded display index, for example `01`. */
   number: string;
