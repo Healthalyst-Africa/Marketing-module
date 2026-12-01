@@ -1,12 +1,12 @@
-# Healthalyst Client Monorepo
+# Okrena Health Client Monorepo
 
-This repository contains Healthalyst client applications. Other local repositories in the parent development workspace, such as mobile, desktop, or server projects, remain independent.
+This repository contains Okrena Health client applications. Other local repositories in the parent development workspace, such as mobile, desktop, or server projects, remain independent.
 
 ## Repository layout
 
 ```text
 apps/
-  healthalyst-website/       Official Healthalyst marketing website
+  healthalyst-website/       Official Okrena Health marketing website
 packages/
   eslint-config/              Shared ESLint flat configurations
   test-utilities/             Shared Vitest setup (unused; testing is manual)

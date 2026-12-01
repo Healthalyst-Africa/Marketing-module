@@ -29,8 +29,8 @@ export const HOMEPAGE_BUILT_FOR_LABEL =
   "Built for the institutions that deliver care";
 
 export const HOMEPAGE_BENEFITS_CONTENT = {
-  identifier: "why-healthalyst",
-  heading: "Why HealthAlyst",
+  identifier: "why-okrena-health",
+  heading: "Why Okrena Health",
   introduction:
     "Four commitments shape every product we build and every institution we work with.",
 } as const;

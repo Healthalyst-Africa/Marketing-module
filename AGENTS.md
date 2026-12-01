@@ -1,4 +1,4 @@
-# HealthAlyst landing page engineering rules
+# Okrena Health landing page engineering rules
 
 ## Authority and scope
 
@@ -8,7 +8,7 @@ applications, shared packages, configuration, and documentation. Read any nearer
 precedence. More specific instructions may add requirements but must preserve the
 non-negotiable naming and shared component rules below.
 
-This repository owns HealthAlyst Africa's public marketing website. The parent
+This repository owns Okrena Health's public marketing website. The parent
 `healthAlyst` directory is a workspace containing independent repositories. Keep
 application code and tooling inside this monorepo. Do not copy unrelated product
 code, repository policies, or branding into it.
@@ -47,7 +47,7 @@ code, repository policies, or branding into it.
 
 - Use shadcn components as the standard foundation for interactive interface
   primitives. All installed primitives belong in `packages/ui/src/primitives`,
-  even when only one application currently uses them. Dedicated HealthAlyst
+  even when only one application currently uses them. Dedicated Okrena Health
   compositions built from them belong in `packages/ui/src/components`, and
   decorative SVG artwork in `packages/ui/src/illustrations`. Applications
   consume compositions and illustrations, never primitives directly.
@@ -76,7 +76,7 @@ code, repository policies, or branding into it.
   responsive visibility.
 - Application-specific branded wrappers may live in
   `apps/healthalyst-website/src/components/ui`, but must compose the shared
-  primitives. Keep HealthAlyst colours, typography, copy, layout, and business
+  primitives. Keep Okrena Health colours, typography, copy, layout, and business
   behavior in the application. Shared components and tokens remain product-neutral.
 - Branded wrappers are thin adapters supplying content and theme values to shared
   components. Reusable visual structure belongs in the shared package.
@@ -118,7 +118,7 @@ code, repository policies, or branding into it.
 | `apps/healthalyst-website/src/features`      | Owned pages and workflows with their components, config, types and utilities   |
 | `apps/healthalyst-website/src/config`        | App-wide routes, company details and theme palettes                            |
 | `apps/healthalyst-website/src/shared`        | App-local content and behaviour used by more than one feature                  |
-| `apps/healthalyst-website/src/components/ui` | Thin branded wrappers, such as the HealthAlyst brand mark                      |
+| `apps/healthalyst-website/src/components/ui` | Thin branded wrappers, such as the Okrena Health brand mark                    |
 | `apps/healthalyst-website/public`            | Files served directly by public paths                                          |
 | `packages/ui`                                | Shared shadcn primitives, compositions, illustrations, neutral tokens, helpers |
 | `packages/icons`                             | Shared icon API with purpose-based names; owns the icon vendor                 |
@@ -186,9 +186,9 @@ helpers of one composition live in a folder named after it), `illustrations`
 - Clean up effects and subscriptions. Keep hooks deterministic and accessible
   content usable before hydration. Respect reduced motion for reveals and scroll.
 
-## HealthAlyst landing page requirements
+## Okrena Health landing page requirements
 
-- Preserve the approved HealthAlyst Africa identity and the website's existing
+- Preserve the approved Okrena Health identity and the website's existing
   forest, gold, cream, and sand palette. Use Young Serif for headings and Inter
   for all other text, as recorded in `DESIGN.md`. Use app theme tokens rather than scattering new
   brand values across components.

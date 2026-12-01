@@ -6,7 +6,7 @@
 export const CLOSING_CALL_CONTENT = {
   heading: "Ready to get started?",
   description:
-    "Whether you’re a hospital, laboratory, pharmacy, or any other healthcare institution, we’d like to understand your context and explore how Healthalyst Africa can serve your needs.",
+    "Whether you’re a hospital, laboratory, pharmacy, or any other healthcare institution, we’d like to understand your context and explore how Okrena Health can serve your needs.",
   secondaryAction: "Talk to our team",
   photograph: {
     source: "/images/doctors-discussing.webp",

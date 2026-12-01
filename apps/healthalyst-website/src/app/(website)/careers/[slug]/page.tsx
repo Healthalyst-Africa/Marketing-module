@@ -32,7 +32,7 @@ export async function generateMetadata({
     description: jobOpening.summary,
     alternates: { canonical: destination },
     openGraph: {
-      title: `${jobOpening.title} | Healthalyst Africa careers`,
+      title: `${jobOpening.title} | Okrena Health careers`,
       description: jobOpening.summary,
       url: destination,
     },

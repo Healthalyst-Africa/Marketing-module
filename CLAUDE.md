@@ -19,7 +19,7 @@ like code. The organisation's lifecycle is in the
    it, update `plan.md` in the same commit.
 4. `/ai-native-sdlc:verify-change` proves the work, then a pull request goes
    into `dev`. `main` only takes `dev` and is what Vercel deploys to
-   healthalystafrica.com.
+   okrenahealth.com.
 
 Architecture decisions go in `docs/adrs/`. Read `docs/incidents/` before
 diagnosing a failure.

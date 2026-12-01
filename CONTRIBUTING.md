@@ -1,6 +1,6 @@
-# Contributing to HealthAlyst marketing websites
+# Contributing to Okrena Health marketing websites
 
-This guide explains how to contribute to HealthAlyst Africa's public marketing
+This guide explains how to contribute to Okrena Health's public marketing
 product: company and product landing pages, approved marketing content, enquiry
 journeys, and the shared foundations supporting them.
 
@@ -26,7 +26,7 @@ This guide provides contributor onboarding and delivery steps within those rules
 
 ## Product scope
 
-The website presents HealthAlyst Africa to healthcare institutions and prospective
+The website presents Okrena Health to healthcare institutions and prospective
 partners. Its current product lines are HealthSchedule, LabConnect, PharmaDesk,
 DentaFlow, ImagingHub, and MedSupply. Contributions should help visitors understand
 who each product serves, what it offers, and how to make a relevant enquiry.
@@ -121,7 +121,7 @@ Paths beginning with `src/` below are relative to
 | `src/shared/contact/`           | Contact page addresses used by several features                                 |
 | `src/shared/page-sections/`     | Sections reused across pages (closing call, principles story)                   |
 | `src/config/`                   | App-wide routes, company office details and theme palettes                      |
-| `src/components/ui/`            | HealthAlyst-branded wrappers, such as the brand mark                            |
+| `src/components/ui/`            | Okrena Health branded wrappers, such as the brand mark                          |
 | `public/`                       | Publicly served assets                                                          |
 | `packages/ui/`                  | Product-neutral primitives, compositions, illustrations, styles and helpers     |
 | `packages/eslint-config/`       | Shared lint configuration                                                       |
@@ -275,7 +275,7 @@ its Tailwind 3 adaptations.
 
 ### Content and brand
 
-- Preserve approved HealthAlyst Africa branding, product names, and institutional
+- Preserve approved Okrena Health branding, product names, and institutional
   audiences. Use the website's forest, gold, cream, sand, ink, and muted tokens.
 - Use the existing typography and theme configuration. Keep brand overrides in
   the website, with neutral defaults in the shared package.
@@ -426,7 +426,7 @@ For example:
 ```text
 fix(marketing): correct product enquiry destination
 
-docs(contributing): document HealthAlyst landing page standards
+docs(contributing): document Okrena Health landing page standards
 ```
 
 Allowed types are `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`,

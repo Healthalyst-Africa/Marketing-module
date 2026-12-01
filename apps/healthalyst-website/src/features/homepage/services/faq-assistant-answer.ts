@@ -20,7 +20,7 @@ const DEFAULT_GEMINI_MODELS = [
 /** Responses that mean "try the next model", not "give up". */
 const RETRYABLE_STATUS_CODES = new Set([429, 500, 503, 504]);
 
-const ASSISTANT_INSTRUCTIONS = `You answer questions from visitors to the Healthalyst Africa website.
+const ASSISTANT_INSTRUCTIONS = `You answer questions from visitors to the Okrena Health website.
 
 Rules:
 - Answer only from the reference below. If it does not cover the question, reply exactly: "I do not have that information yet. Our team can help you through the contact page."

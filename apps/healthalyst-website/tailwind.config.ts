@@ -36,7 +36,7 @@ const tailwindConfiguration = {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
         },
-        /** Healthalyst Africa brand palette */
+        /** Okrena Health brand palette */
         forest: {
           DEFAULT: "rgb(var(--brand-forest) / <alpha-value>)",
           mid: "rgb(var(--brand-forest-mid) / <alpha-value>)",

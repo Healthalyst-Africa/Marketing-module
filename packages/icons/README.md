@@ -1,6 +1,6 @@
 # `@healthalyst/icons`
 
-Shared React icons for the HealthAlyst website and the shared interface
+Shared React icons for the Okrena Health website and the shared interface
 package. The package currently uses Lucide and exposes a small semantic API, so
 product code does not depend on the vendor's icon names.
 

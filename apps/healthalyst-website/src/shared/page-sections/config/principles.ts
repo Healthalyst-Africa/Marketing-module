@@ -1,7 +1,7 @@
 /**
  * The approved pillars as principles, each with a photograph (and the point
  * to keep in view when the frame crops it), shared by the
- * homepage ("Why HealthAlyst") and the About page ("What guides our work").
+ * homepage ("Why Okrena Health") and the About page ("What guides our work").
  * The security pillar leaves out the unconfirmed compliance claim (see
  * `docs/website-revamp.md`).
  */

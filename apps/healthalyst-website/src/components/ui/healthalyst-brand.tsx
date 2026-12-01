@@ -1,30 +1,24 @@
-import Image from "next/image";
 import Link from "next/link";
-import { BrandLockup } from "@healthalyst/ui/components/marketing-section";
+import {
+  BrandWordmark,
+  type BrandWordmarkProperties,
+} from "@healthalyst/ui/components/brand-wordmark";
 
-export function LogoMark() {
-  return (
-    <BrandLockup
-      mark={
-        <Image
-          src="/logo.jpg"
-          alt=""
-          width={1024}
-          height={1023}
-          sizes="96px"
-          className="absolute left-[-47%] top-[-22%] h-auto w-[195%] max-w-none"
-        />
-      }
-      name="Healthalyst"
-    />
-  );
+export const COMPANY_NAME = "Okrena Health";
+
+/** The Okrena Health text wordmark; there is no logo image yet. */
+export function LogoMark({
+  size,
+  layout,
+}: Pick<BrandWordmarkProperties, "size" | "layout">) {
+  return <BrandWordmark name={COMPANY_NAME} size={size} layout={layout} />;
 }
 
 export function LogoLink() {
   return (
     <Link
       href="/"
-      aria-label="Healthalyst Africa home"
+      aria-label={`${COMPANY_NAME} home`}
       className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
       <LogoMark />

@@ -4,11 +4,11 @@
  */
 export const FAQ_ASSISTANT_CONTENT = {
   endpoint: "/api/faq-assistant",
-  label: "Ask a question about Healthalyst Africa",
+  label: "Ask a question about Okrena Health",
   placeholder:
-    "Not satisfied? Ask me anything about Healthalyst, I’d be happy to help.",
+    "Not satisfied? Ask me anything about Okrena Health, I’d be happy to help.",
   /** The placeholder on phones, short enough for one line. */
-  compactPlaceholder: "Ask me anything about Healthalyst",
+  compactPlaceholder: "Ask me anything about Okrena Health",
   submitLabel: "Send question",
   submittingLabel: "Finding an answer…",
   notice:

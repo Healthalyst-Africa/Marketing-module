@@ -44,7 +44,7 @@ export const JOB_OPENINGS: readonly JobOpening[] = [
     location: "Hybrid, Lagos",
     employmentType: "Full time",
     summary:
-      "Shape how hospitals, laboratories and other institutions across Africa discover and choose Healthalyst.",
+      "Shape how hospitals, laboratories and other institutions across Africa discover and choose Okrena Health.",
     introduction:
       "You will own how we take six products to the institutions they serve, from positioning and messaging to the campaigns that bring in enquiries. You will work closely with product and with the team that talks to institutions every day.",
     responsibilities: [

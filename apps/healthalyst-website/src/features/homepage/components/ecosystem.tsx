@@ -17,7 +17,7 @@ export default function Ecosystem() {
       introduction={<p>{HOMEPAGE_ECOSYSTEM_CONTENT.introduction}</p>}
     >
       <MarketingHubDiagram
-        hub={<LogoMark />}
+        hub={<LogoMark size="large" layout="stacked" />}
         listLabel={HOMEPAGE_ECOSYSTEM_CONTENT.listLabel}
         nodes={PRODUCTS.map((product) => ({
           title: product.name,

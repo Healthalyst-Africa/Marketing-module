@@ -43,8 +43,8 @@ export async function sendJobApplicationAcknowledgement(
       from: senderAddress,
       to: submission.email,
       subject: `We received your application: ${submission.roleTitle}`,
-      text: `Hello ${submission.firstName},\n\nThank you for applying for the ${submission.roleTitle} role at Healthalyst Africa. We have received your application and review every one. We will reply by email.\n\nHealthalyst Africa`,
-      html: `<p>Hello ${escapeMarkup(submission.firstName)},</p><p>Thank you for applying for the ${escapeMarkup(submission.roleTitle)} role at Healthalyst Africa. We have received your application and review every one. We will reply by email.</p><p>Healthalyst Africa</p>`,
+      text: `Hello ${submission.firstName},\n\nThank you for applying for the ${submission.roleTitle} role at Okrena Health. We have received your application and review every one. We will reply by email.\n\nOkrena Health`,
+      html: `<p>Hello ${escapeMarkup(submission.firstName)},</p><p>Thank you for applying for the ${escapeMarkup(submission.roleTitle)} role at Okrena Health. We have received your application and review every one. We will reply by email.</p><p>Okrena Health</p>`,
     });
 
     if (emailResult.error) {
