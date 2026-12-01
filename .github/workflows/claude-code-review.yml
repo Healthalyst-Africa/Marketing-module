@@ -35,6 +35,10 @@ jobs:
       issues: read
       pull-requests: write
       id-token: write
-    uses: Healthalyst-Africa/.github/.github/workflows/claude-code-review.yml@95be9136acc233166c72a736c51ff940e8048d77 # main, 2026-11-27
+    uses: Healthalyst-Africa/.github/.github/workflows/claude-code-review.yml@e93dc9866aa6b513ccbe3a4708b076767483990d # main, 2026-11-29
+    with:
+      # No manual review gate: without the API key the check passes with a
+      # notice. Claude reviews automatically once the key is added.
+      require_manual_review: false
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
