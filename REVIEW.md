@@ -36,5 +36,5 @@ Say plainly when there are no Important findings.
 
 - `pnpm-lock.yaml`, `next-env.d.ts`, `*.tsbuildinfo` and other generated files.
 - Formatting, lint and type errors, which CI enforces.
-- Images under `docs/screenshots/` and `public/`, except to confirm each new
-  or changed page has a screenshot.
+- Images under `public/`. Screenshots are posted to Slack, not committed;
+  flag any screenshot committed to the repository.
