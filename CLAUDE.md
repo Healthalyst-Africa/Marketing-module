@@ -39,16 +39,30 @@ diagnosing a failure.
 The website has no automated tests; `AGENTS.md` explains why. Run the
 narrowest checks for what changed, then `pnpm test-all`, and paste the result
 lines before reporting done. For page changes, open each changed page at
-desktop and mobile widths, check the console and network panel, and save a
-screenshot of each new or changed page under
-`docs/screenshots/<change-name>/`. Never report a check you did not run.
-`pnpm test-scripts` covers only the repository's own scripts under `scripts/`
-and `evals/`; run it when you change them.
+desktop and mobile widths, check the console and network panel, and take a
+screenshot of each new or changed page (see **Screenshots**). Never report a
+check you did not run. `pnpm test-scripts` covers only the repository's own
+scripts under `scripts/` and `evals/`; run it when you change them.
+
+## Screenshots
+
+Screenshots are for stakeholders, who are not technical, and live in Slack,
+never in git.
+
+- Save them outside the repository, in
+  `${TMPDIR:-/tmp}/okrena-screenshots/<change-name>/`, at desktop and mobile
+  widths. Never commit them; `docs/screenshots/` is ignored.
+- After the pull request opens, post them to Slack channel
+  `#healthalyst-development-frontend` (ID `C0C9MDS92DN`) with a short
+  plain-English message: what changed on the website for visitors, which
+  page, and the pull request link. No code, file names or jargon.
+- Then delete the local copies. Without a Slack connection in the session,
+  leave them in that folder and tell the person where they are.
 
 ## Things Claude gets wrong
 
 - Pull requests target `dev`, never `main`.
-- Every pull request shows a screenshot of each new or changed page.
+- Screenshots go to Slack, never into the repository.
 - Applications never import `@healthalyst/ui/primitives/*`; reusable visuals
   live in `packages/ui` and are consumed through `@healthalyst/ui` exports.
 - Buttons are `ActionButton`; button-styled navigation is `ActionLink`.
