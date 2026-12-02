@@ -1,10 +1,10 @@
-# Healthalyst Africa — Official Website
+# Okrena Health — Official Website
 
-Marketing site for Healthalyst Africa, a health technology company building the digital
+Marketing site for Okrena Health, a health technology company building the digital
 infrastructure of African healthcare.
 
 Built with **Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS · pnpm**.
-This app is a member of the Healthalyst client monorepo and consumes shared workspace
+This app is a member of the Okrena Health client monorepo and consumes shared workspace
 packages for lint rules, compiler settings, UI primitives, and test setup.
 
 ## Commands

@@ -23,7 +23,7 @@ the meaning. No additional icon dependency was introduced.
 
 ## Current photographic direction — 7 October 2026
 
-These photographs illustrate healthcare settings. They do not depict Healthalyst
+These photographs illustrate healthcare settings. They do not depict Okrena Health
 staff, offices, customers, endorsed services or real product screens. The images
 keep their natural colours when the website palette changes.
 
@@ -48,7 +48,7 @@ Downloaded from Pexels on 20 October 2026 with the user's approval and
 encoded as WebP with the existing Sharp dependency. Licence:
 [Pexels licence](https://www.pexels.com/license/), free commercial use, no
 attribution required, no endorsement implied. None of them depicts
-Healthalyst staff, customers, offices or products.
+Okrena Health staff, customers, offices or products.
 
 ### Hero backgrounds (one per institution type)
 
@@ -67,13 +67,13 @@ brand-colour wash.
 
 ### Section photographs
 
-| Asset                           | Size, bytes         | Placement                       | Source and photographer                                                                                                    |
-| ------------------------------- | ------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `doctors-reviewing-tablet.webp` | 1000 × 1250, 64,048 | "Why HealthAlyst" (partnership) | [Tima Miroshnichenko, Pexels](https://www.pexels.com/photo/woman-in-white-button-up-long-sleeve-shirt-5452224/)            |
-| `doctors-discussing.webp`       | 1600 × 1067, 93,600 | "Why HealthAlyst", closing band | [Tima Miroshnichenko, Pexels](https://www.pexels.com/photo/men-in-white-coat-standing-beside-woman-in-white-coat-5452189/) |
+| Asset                           | Size, bytes         | Placement                         | Source and photographer                                                                                                    |
+| ------------------------------- | ------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `doctors-reviewing-tablet.webp` | 1000 × 1250, 64,048 | "Why Okrena Health" (partnership) | [Tima Miroshnichenko, Pexels](https://www.pexels.com/photo/woman-in-white-button-up-long-sleeve-shirt-5452224/)            |
+| `doctors-discussing.webp`       | 1600 × 1067, 93,600 | "Why Okrena Health", closing band | [Tima Miroshnichenko, Pexels](https://www.pexels.com/photo/men-in-white-coat-standing-beside-woman-in-white-coat-5452189/) |
 
 The Lagos pharmacy photograph shows customers, not pharmacy staff. "Why
-HealthAlyst" also shows `hero-dental.webp` (infrastructure) and
+Okrena Health" also shows `hero-dental.webp` (infrastructure) and
 `clinician-tablet.webp` (security). The portrait crops made
 for the earlier three-photograph hero were removed with it.
 
@@ -94,7 +94,7 @@ when approved testimonials arrive.
 
 640 × 800 (4:5) WebP crops in `public/images/team/` for the sample leadership
 cards on the About page, shown in development only (`isApproved: false`). The
-people pictured are stock models, not Healthalyst staff, and the cards carry
+people pictured are stock models, not Okrena Health staff, and the cards carry
 placeholder names (shown unlabelled, in development only); replace both with real, permissioned portraits of the team.
 Cropped with sharp from photographs already in the site; nothing new was
 downloaded.
@@ -106,7 +106,7 @@ downloaded.
 | `sample-leader-three.webp` | 20,862 | `doctors-discussing.webp` (the doctor on the right)  | [Tima Miroshnichenko, Pexels](https://www.pexels.com/photo/men-in-white-coat-standing-beside-woman-in-white-coat-5452189/) |
 | `sample-leader-four.webp`  | 30,582 | `clinician-tablet.webp`                              | [Tima Miroshnichenko, Pexels](https://www.pexels.com/photo/a-braided-hair-woman-using-a-tablet-computer-5452188/)          |
 
-## "Why HealthAlyst" pillar photographs — 20 October 2026
+## "Why Okrena Health" pillar photographs — 20 October 2026
 
 Chosen at the user's request to represent each pillar, downloaded with the
 user's approval from Pexels (free licence) at 1600 px wide and converted to
@@ -126,13 +126,16 @@ elsewhere, and `doctors-reviewing-tablet.webp` is now unused.
 The partnership photograph shows community health education, not staff
 training; replace it if a training image is preferred.
 
-## Supplied company logo
+## Brand wordmark — 1 December 2026
 
-The current identity uses the repository's `public/logo.jpg`. The header and
-footer present its original gold mark through a constrained image viewport,
-alongside a readable wordmark. The source image is unchanged. The deleted
-replacement `logo.svg` has not been restored. Metadata now points to the supplied
-JPEG rather than the missing SVG.
+Okrena Health has no logo yet. The brand mark is the text wordmark
+"Okrena Health" in Young Serif, drawn by `BrandWordmark` from
+`@healthalyst/ui/components/brand-wordmark` through the website's
+`LogoMark` wrapper. The former `public/logo.jpg` is removed. The favicon,
+Apple touch icon and social sharing image in `public/brand/` were drawn from
+the same Young Serif wordmark: a cream "O" on forest for the icons, and the
+full wordmark with the footer line on cream for the 1200 × 630 social image.
+Replace them when a logo is approved.
 
 ## Removed: unDraw illustrations — 20 October 2026
 

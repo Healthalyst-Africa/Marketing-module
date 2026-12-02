@@ -33,7 +33,7 @@ export const WEBSITE_PALETTES: readonly WebsitePalette[] = [
     identifier: "original",
     name: "Forest and gold",
     description:
-      "The original HealthAlyst palette. Calm, grounded and familiar.",
+      "The original Okrena Health palette. Calm, grounded and familiar.",
     colors: {
       primary: "#183020",
       emphasis: "#254533",
@@ -57,7 +57,7 @@ export const WEBSITE_PALETTES: readonly WebsitePalette[] = [
     identifier: "green-gold",
     name: "Green and gold",
     description:
-      "Fresh green on warm cream, with the brand gold (#C8A062, from the Healthalyst Africa Figma file) as the accent.",
+      "Fresh green on warm cream, with the brand gold (#C8A062, from the company Figma file) as the accent.",
     colors: {
       primary: "#145A46",
       emphasis: "#0F4637",

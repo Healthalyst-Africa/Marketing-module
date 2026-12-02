@@ -49,7 +49,7 @@ export default function SiteFooter() {
       description="Building the digital infrastructure of African healthcare, one institution at a time."
       address={COMPANY_OFFICE_ADDRESS}
       location="Pan-African / Health technology"
-      copyright={`© ${currentYear} Healthalyst Africa. All rights reserved.`}
+      copyright={`© ${currentYear} Okrena Health. All rights reserved.`}
       closingText="Building the digital infrastructure of African healthcare"
       // The same contour field as the operating conditions band.
       decoration={<ContourPatternIllustration className="text-accent" />}

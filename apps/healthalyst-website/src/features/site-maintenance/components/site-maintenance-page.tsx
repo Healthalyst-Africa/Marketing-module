@@ -4,7 +4,7 @@ import { COMPANY_WHATSAPP_DESTINATION } from "~/config/company-phone";
 import { SITE_MAINTENANCE_CONTENT } from "~/features/site-maintenance/config/site-maintenance";
 
 /**
- * The page every visitor sees while the site is hidden: the Healthalyst
+ * The page every visitor sees while the site is hidden: the Okrena Health
  * brand, a short explanation, and the company WhatsApp line.
  */
 export function SiteMaintenancePage() {

@@ -27,8 +27,8 @@ export async function sendContactEnquiryAcknowledgement(
       from: senderAddress,
       to: submission.email,
       subject: "We received your enquiry",
-      text: `Hello ${submission.firstName},\n\nThank you for contacting Healthalyst Africa. We have received your enquiry and aim to respond within two business days.\n\nHealthalyst Africa`,
-      html: `<p>Hello ${escapeMarkup(submission.firstName)},</p><p>Thank you for contacting Healthalyst Africa. We have received your enquiry and aim to respond within two business days.</p><p>Healthalyst Africa</p>`,
+      text: `Hello ${submission.firstName},\n\nThank you for contacting Okrena Health. We have received your enquiry and aim to respond within two business days.\n\nOkrena Health`,
+      html: `<p>Hello ${escapeMarkup(submission.firstName)},</p><p>Thank you for contacting Okrena Health. We have received your enquiry and aim to respond within two business days.</p><p>Okrena Health</p>`,
     });
 
     if (emailResult.error) {

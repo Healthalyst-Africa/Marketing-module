@@ -10,7 +10,7 @@ import { CONTACT_TOPIC_DESTINATIONS } from "~/shared/contact/config/contact-dest
 export const CONTACT_PAGE_CONTENT = {
   title: "Contact us",
   metadataDescription:
-    "Contact Healthalyst Africa about software for your hospital, laboratory, pharmacy, dental practice, imaging centre or supply organisation, or about partnership and investment.",
+    "Contact Okrena Health about software for your hospital, laboratory, pharmacy, dental practice, imaging centre or supply organisation, or about partnership and investment.",
   heading: "Contact us",
   lede: "Tell us about your institution and what you need. Our team aims to respond within two business days.",
   otherRoutesIdentifier: "partnerships-and-investment",
@@ -62,7 +62,7 @@ export const CONTACT_DETAILS: {
   phoneNumber?: string;
   officeAddress?: string;
 } = {
-  email: "info@healthalystafrica.com",
+  email: "info@okrenahealth.com",
   phoneNumber: COMPANY_PHONE_NUMBER,
 };
 
@@ -94,9 +94,9 @@ export const CONTACT_OFFICE_MAP = {
   identifier: "visit-our-office",
   heading: "Visit our office",
   introduction: "Our office is in Ikeja, Lagos.",
-  organisationName: "Healthalyst Africa",
+  organisationName: "Okrena Health",
   addressLines: COMPANY_OFFICE_ADDRESS.lines,
-  mapTitle: "Map of the Healthalyst Africa office in Ikeja, Lagos",
+  mapTitle: "Map of the Okrena Health office in Ikeja, Lagos",
   embedSource: `https://maps.google.com/maps?q=${OFFICE_MAP_QUERY}&z=16&hl=en&output=embed`,
   directionsDestination: `https://www.google.com/maps/dir/?api=1&destination=${OFFICE_MAP_QUERY}`,
   directionsLabel: "Get directions",

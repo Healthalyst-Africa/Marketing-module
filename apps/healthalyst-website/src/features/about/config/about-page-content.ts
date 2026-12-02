@@ -6,7 +6,7 @@
 export const ABOUT_PAGE_CONTENT = {
   title: "About us",
   metadataDescription:
-    "Healthalyst Africa builds purpose-built digital products for hospitals, laboratories, pharmacies, dental practices, imaging centres and medical suppliers across Africa.",
+    "Okrena Health builds purpose-built digital products for hospitals, laboratories, pharmacies, dental practices, imaging centres and medical suppliers across Africa.",
   heading: "About us",
   lede: "We build the digital infrastructure of African healthcare: purpose-built products for the institutions that deliver care across the continent.",
   /** The header's rotating line: "Built for" and each institution type. */
@@ -23,7 +23,7 @@ export const ABOUT_PAGE_CONTENT = {
   taglineStillWord: "every institution that delivers care",
   whatWeDoHeading: "What we do",
   whatWeDoParagraphs: [
-    "Healthalyst Africa is a health technology company with a singular focus: building the digital infrastructure that will transform how healthcare is accessed, delivered, and managed across the African continent.",
+    "Okrena Health is a health technology company with a singular focus: building the digital infrastructure that will transform how healthcare is accessed, delivered, and managed across the African continent.",
     "We develop purpose-built software for the full spectrum of healthcare provision, from primary care scheduling to laboratory diagnostics, pharmaceutical management, dental practice operations, diagnostic imaging, and medical supply chains.",
     "Our platforms are designed from first principles for African operating conditions. They function in low-connectivity environments, support multiple languages, and scale from a single-facility deployment to continent-wide rollout.",
   ],

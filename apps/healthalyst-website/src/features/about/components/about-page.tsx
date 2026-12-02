@@ -99,7 +99,7 @@ export default function AboutPage() {
         introduction={<p>{ABOUT_PAGE_CONTENT.audienceIntroduction}</p>}
       >
         <MarketingHubDiagram
-          hub={<LogoMark />}
+          hub={<LogoMark size="large" layout="stacked" />}
           listLabel={ABOUT_PAGE_CONTENT.audienceListLabel}
           nodes={INSTITUTIONS.map((institution) => ({
             title: institution.name,

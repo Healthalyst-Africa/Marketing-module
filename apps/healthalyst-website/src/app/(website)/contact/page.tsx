@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: CONTACT_PAGE_CONTENT.metadataDescription,
   alternates: { canonical: SITE_ROUTES.contact },
   openGraph: {
-    title: `${CONTACT_PAGE_CONTENT.title} | Healthalyst Africa`,
+    title: `${CONTACT_PAGE_CONTENT.title} | Okrena Health`,
     description: CONTACT_PAGE_CONTENT.metadataDescription,
     url: SITE_ROUTES.contact,
   },

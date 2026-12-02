@@ -5,7 +5,7 @@
 export const CAREERS_PAGE_CONTENT = {
   title: "Careers",
   metadataDescription:
-    "Join Healthalyst Africa and help build the digital infrastructure of African healthcare. See our open roles.",
+    "Join Okrena Health and help build the digital infrastructure of African healthcare. See our open roles.",
   heading: "Careers",
   lede: "Help build the digital infrastructure of African healthcare, with a team that works closely with the institutions that deliver care.",
   openRolesIdentifier: "open-roles",
