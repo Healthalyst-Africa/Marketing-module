@@ -20,7 +20,7 @@ can be kept or reverted:
 | Change                                                                                                                    | Status             |
 | ------------------------------------------------------------------------------------------------------------------------- | ------------------ |
 | `MarketingIconBadge` (thin ring, no fill) applied to the Solutions menu, About hub diagram, homepage products, office map | Built, uncommitted |
-| unDraw illustrations and the `@healthalyst/icons/illustrations` export deleted                                            | Done, as asked     |
+| unDraw illustrations and the `@okrenahealth/icons/illustrations` export deleted                                           | Done, as asked     |
 | AI-generated `healthcare-collaboration.webp` deleted (not displayed)                                                      | Done, as asked     |
 | About page: hub diagram in place of cards and steps; contact page office map                                              | Built, uncommitted |
 | Four Pexels photographs approved for download                                                                             | **Not downloaded** |

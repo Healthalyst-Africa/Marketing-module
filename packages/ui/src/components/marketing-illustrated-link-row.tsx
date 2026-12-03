@@ -1,10 +1,10 @@
 import { cloneElement, type ReactElement, type ReactNode } from "react";
-import { MarketingContainer } from "@healthalyst/ui/components/marketing-section";
+import { MarketingContainer } from "@okrenahealth/ui/components/marketing-section";
 
 /** One card: an illustration above a label, opening `link`. */
 export interface MarketingIllustratedLink {
   label: string;
-  /** A decorative illustration from `@healthalyst/ui/illustrations`. */
+  /** A decorative illustration from `@okrenahealth/ui/illustrations`. */
   illustration: ReactNode;
   /** A link element without children; the card supplies its content. */
   link: ReactElement<{ className?: string; children?: ReactNode }>;

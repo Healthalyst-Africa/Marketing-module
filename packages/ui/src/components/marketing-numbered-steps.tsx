@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { MarketingIconBadge } from "@healthalyst/ui/components/marketing-icon-badge";
-import { MarketingReveal } from "@healthalyst/ui/components/marketing-reveal";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
+import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** One step: its icon, title and a sentence. */
 export interface MarketingNumberedStep {

@@ -8,7 +8,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { MarketingIconBadge } from "@healthalyst/ui/components/marketing-icon-badge";
+import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
 
 /** One chapter of the story: its text and the photograph shown with it. */
 export interface MarketingStoryChapter {

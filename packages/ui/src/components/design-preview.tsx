@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
-import { ActionLink } from "@healthalyst/ui/components/action-link";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { ActionLink } from "@okrenahealth/ui/components/action-link";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 export interface DesignPreviewContent {
   heading: string;

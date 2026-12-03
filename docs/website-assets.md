@@ -130,7 +130,7 @@ training; replace it if a training image is preferred.
 
 Okrena Health has no logo yet. The brand mark is the text wordmark
 "Okrena Health" in Young Serif, drawn by `BrandWordmark` from
-`@healthalyst/ui/components/brand-wordmark` through the website's
+`@okrenahealth/ui/components/brand-wordmark` through the website's
 `LogoMark` wrapper. The former `public/logo.jpg` is removed. The favicon,
 Apple touch icon and social sharing image in `public/brand/` were drawn from
 the same Young Serif wordmark: a cream "O" on forest for the icons, and the
@@ -143,7 +143,7 @@ The unDraw illustrations once on the About page (institution cards and
 implementation steps), with the scenery and the dental illustration adapted
 from them, were removed at the user's request, who considers the style
 outdated. `packages/icons/src/illustrations` and the
-`@healthalyst/icons/illustrations` export no longer exist. The site uses real,
+`@okrenahealth/icons/illustrations` export no longer exist. The site uses real,
 openly licensed photographs instead of illustrations.
 
 ## Images without a recorded source — 19 October 2026

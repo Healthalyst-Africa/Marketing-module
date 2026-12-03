@@ -4,9 +4,9 @@ import * as React from "react";
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react";
-import { ArrowRightIcon, PreviousIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { ArrowRightIcon, PreviousIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /*
  * The shadcn carousel (Embla), adapted to the repository's naming rule, the

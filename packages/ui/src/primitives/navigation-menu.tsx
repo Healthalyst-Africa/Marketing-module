@@ -6,9 +6,9 @@ import {
   cva as createClassVariants,
   type VariantProps as VariantProperties,
 } from "class-variance-authority";
-import { ChevronDownIcon } from "@healthalyst/icons";
+import { ChevronDownIcon } from "@okrenahealth/icons";
 
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
  * `viewportPlacement`: `trigger` (default) opens the panel under the menu;

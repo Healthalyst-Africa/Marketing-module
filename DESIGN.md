@@ -4,7 +4,7 @@ This file records the design decisions every page follows. It complements
 `AGENTS.md` (engineering rules), `docs/design-case-studies.md` (the reference
 study behind these decisions) and `docs/website-revamp.md` (delivery record).
 Colour values are defaults: the application supplies them as semantic theme
-tokens in `apps/healthalyst-website/src/config/design-palettes.ts`, and
+tokens in `apps/okrenahealth-website/src/config/design-palettes.ts`, and
 components use the token names, never raw values.
 
 Status: proposal for the product designer's review. Recording it here does not
@@ -427,7 +427,7 @@ lines anywhere unless the user explicitly approves one.
   outdated) and no AI-generated images: imagery is real, openly licensed
   photography (Pexels, Unsplash, nappy, Wikimedia Commons; see
   `docs/design-case-studies.md`, section 6).
-- Icons come from Lucide only, through `@healthalyst/icons`. Functional icons
+- Icons come from Lucide only, through `@okrenahealth/icons`. Functional icons
   (arrows on links, chevrons on menus and accordions, ticks for confirmations,
   a menu icon on phones) sit inline. Product, feature and contact icons always
   use `MarketingIconBadge`: a thin 1 px ring with no fill, brand green at 60%

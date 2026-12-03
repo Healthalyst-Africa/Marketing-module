@@ -35,7 +35,7 @@ code, repository policies, or branding into it.
   filenames, protocol values, schema keys, generated lockfiles, and framework
   attributes are compatibility contracts. Keep their required spelling. Examples
   include `package.json`, `tsconfig.json`, `AGENTS.md`, `next.config.mjs`,
-  `components.json`, `@healthalyst/ui`, `~/lib`, React's `ref` attribute, HTML's
+  `components.json`, `@okrenahealth/ui`, `~/lib`, React's `ref` attribute, HTML's
   `id` and `src` attributes, Tailwind utility names, and environment variable names
   read by tools. This does not permit abbreviated local variables: alias imported
   symbols when needed, such as `cva as createClassVariants`.
@@ -53,16 +53,16 @@ code, repository policies, or branding into it.
   consume compositions and illustrations, never primitives directly.
 - Every new or reworked reusable visual component, including page compositions,
   navigation, form layouts and presentation controls, belongs in `packages/ui`
-  and is consumed through `@healthalyst/ui` exports. Compose the shared shadcn
+  and is consumed through `@okrenahealth/ui` exports. Compose the shared shadcn
   primitives; keep route entry points, content and application behaviour in the
   website. Do not introduce a separate application-local component foundation.
-- The package is exported as `@healthalyst/ui`. Import components through its
-  published exports, for example `@healthalyst/ui/components/action-button`.
+- The package is exported as `@okrenahealth/ui`. Import components through its
+  published exports, for example `@okrenahealth/ui/components/action-button`.
   Never reach into another workspace's source using relative paths or duplicate
   primitives inside an application.
 - Render buttons through `ActionButton` from
-  `@healthalyst/ui/components/action-button` for actions and `ActionLink` from
-  `@healthalyst/ui/components/action-link` for navigation that looks like a
+  `@okrenahealth/ui/components/action-button` for actions and `ActionLink` from
+  `@okrenahealth/ui/components/action-link` for navigation that looks like a
   button. They are the only consumers of the shadcn `button` primitive; do not
   import or render `Button` directly in applications or other shared
   components. `ActionButton` owns loading, busy, disabled and icon behaviour.
@@ -75,7 +75,7 @@ code, repository policies, or branding into it.
   sites may pass layout classes, such as width, grid placement, spacing and
   responsive visibility.
 - Application-specific branded wrappers may live in
-  `apps/healthalyst-website/src/components/ui`, but must compose the shared
+  `apps/okrenahealth-website/src/components/ui`, but must compose the shared
   primitives. Keep Okrena Health colours, typography, copy, layout, and business
   behavior in the application. Shared components and tokens remain product-neutral.
 - Branded wrappers are thin adapters supplying content and theme values to shared
@@ -91,9 +91,9 @@ code, repository policies, or branding into it.
 - From the monorepo root, inspect configuration and planned additions with:
 
   ```sh
-  pnpm dlx shadcn@latest info --cwd apps/healthalyst-website --json
-  pnpm dlx shadcn@latest add <component-name> --cwd apps/healthalyst-website --dry-run
-  pnpm dlx shadcn@latest add <component-name> --cwd apps/healthalyst-website
+  pnpm dlx shadcn@latest info --cwd apps/okrenahealth-website --json
+  pnpm dlx shadcn@latest add <component-name> --cwd apps/okrenahealth-website --dry-run
+  pnpm dlx shadcn@latest add <component-name> --cwd apps/okrenahealth-website
   ```
 
 - Review generated code before accepting it. Adapt generated local names to the
@@ -105,26 +105,26 @@ code, repository policies, or branding into it.
   controls as custom clickable containers when a shared primitive exists.
 - Keep package exports, shared styles, Next.js transpilation, and Tailwind source
   scanning aligned when adding or moving components.
-- Import icons through the `@healthalyst/icons` workspace package, in
+- Import icons through the `@okrenahealth/icons` workspace package, in
   applications and in `packages/ui`. Do not import the icon vendor directly. Add
   icons to the package with names that describe their purpose; the package owns
   the vendor dependency. Route icon imports in generated shadcn code through it.
 
 ## Repository structure and tooling
 
-| Location                                     | Responsibility                                                                 |
-| -------------------------------------------- | ------------------------------------------------------------------------------ |
-| `apps/healthalyst-website/src/app`           | Thin Next.js routes, layouts, metadata and server handlers                     |
-| `apps/healthalyst-website/src/features`      | Owned pages and workflows with their components, config, types and utilities   |
-| `apps/healthalyst-website/src/config`        | App-wide routes, company details and theme palettes                            |
-| `apps/healthalyst-website/src/shared`        | App-local content and behaviour used by more than one feature                  |
-| `apps/healthalyst-website/src/components/ui` | Thin branded wrappers, such as the Okrena Health brand mark                    |
-| `apps/healthalyst-website/public`            | Files served directly by public paths                                          |
-| `packages/ui`                                | Shared shadcn primitives, compositions, illustrations, neutral tokens, helpers |
-| `packages/icons`                             | Shared icon API with purpose-based names; owns the icon vendor                 |
-| `packages/eslint-config`                     | Shared lint configuration                                                      |
-| `packages/typescript-config`                 | Shared strict compiler configuration                                           |
-| `packages/test-utilities`                    | Shared testing setup, unused while testing is manual                           |
+| Location                                      | Responsibility                                                                 |
+| --------------------------------------------- | ------------------------------------------------------------------------------ |
+| `apps/okrenahealth-website/src/app`           | Thin Next.js routes, layouts, metadata and server handlers                     |
+| `apps/okrenahealth-website/src/features`      | Owned pages and workflows with their components, config, types and utilities   |
+| `apps/okrenahealth-website/src/config`        | App-wide routes, company details and theme palettes                            |
+| `apps/okrenahealth-website/src/shared`        | App-local content and behaviour used by more than one feature                  |
+| `apps/okrenahealth-website/src/components/ui` | Thin branded wrappers, such as the Okrena Health brand mark                    |
+| `apps/okrenahealth-website/public`            | Files served directly by public paths                                          |
+| `packages/ui`                                 | Shared shadcn primitives, compositions, illustrations, neutral tokens, helpers |
+| `packages/icons`                              | Shared icon API with purpose-based names; owns the icon vendor                 |
+| `packages/eslint-config`                      | Shared lint configuration                                                      |
+| `packages/typescript-config`                  | Shared strict compiler configuration                                           |
+| `packages/test-utilities`                     | Shared testing setup, unused while testing is manual                           |
 
 Inside the website, each feature holds only the folders it needs:
 

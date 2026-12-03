@@ -1,5 +1,5 @@
 import { cloneElement, type ReactElement, type ReactNode } from "react";
-import { ArrowRightIcon } from "@healthalyst/icons";
+import { ArrowRightIcon } from "@okrenahealth/icons";
 
 /** One open role in a job list. */
 export interface MarketingJob {

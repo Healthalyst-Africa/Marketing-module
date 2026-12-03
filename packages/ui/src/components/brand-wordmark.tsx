@@ -2,7 +2,7 @@ import {
   cva as createClassVariants,
   type VariantProps as VariantProperties,
 } from "class-variance-authority";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 const brandWordmarkVariants = createClassVariants(
   "inline-block font-serif font-normal leading-none tracking-[-0.02em]",

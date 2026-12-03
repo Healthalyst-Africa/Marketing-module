@@ -1,6 +1,6 @@
 # Shared interface components
 
-`@healthalyst/ui` owns all shadcn primitives in the client monorepo, including
+`@okrenahealth/ui` owns all shadcn primitives in the client monorepo, including
 components currently consumed by only one application. Keep tokens and primitive
 behavior product-neutral. Website branding and content belong in the application. Reusable visual
 structure belongs here, composed from these primitives and supplied with
@@ -12,117 +12,117 @@ application content and semantic theme values.
 
 shadcn registry primitives. Applications never import them; compositions in `components` do.
 
-- `@healthalyst/ui/primitives/button` (consumed only by `ActionButton` and `ActionLink`)
-- `@healthalyst/ui/primitives/input`
-- `@healthalyst/ui/primitives/textarea`
-- `@healthalyst/ui/primitives/accordion`
-- `@healthalyst/ui/primitives/select`
-- `@healthalyst/ui/primitives/card`
-- `@healthalyst/ui/primitives/radio-group`
-- `@healthalyst/ui/primitives/field`
-- `@healthalyst/ui/primitives/label`
-- `@healthalyst/ui/primitives/separator`
-- `@healthalyst/ui/primitives/alert`
-- `@healthalyst/ui/primitives/tabs` (variants: `default`; `pills` list with
+- `@okrenahealth/ui/primitives/button` (consumed only by `ActionButton` and `ActionLink`)
+- `@okrenahealth/ui/primitives/input`
+- `@okrenahealth/ui/primitives/textarea`
+- `@okrenahealth/ui/primitives/accordion`
+- `@okrenahealth/ui/primitives/select`
+- `@okrenahealth/ui/primitives/card`
+- `@okrenahealth/ui/primitives/radio-group`
+- `@okrenahealth/ui/primitives/field`
+- `@okrenahealth/ui/primitives/label`
+- `@okrenahealth/ui/primitives/separator`
+- `@okrenahealth/ui/primitives/alert`
+- `@okrenahealth/ui/primitives/tabs` (variants: `default`; `pills` list with
   `inversePill` triggers for brand-coloured bands)
-- `@healthalyst/ui/primitives/carousel` (shadcn carousel on Embla, adapted to
+- `@okrenahealth/ui/primitives/carousel` (shadcn carousel on Embla, adapted to
   the naming rule and `ActionButton` controls)
-- `@healthalyst/ui/primitives/sheet`
-- `@healthalyst/ui/primitives/breadcrumb`
-- `@healthalyst/ui/primitives/navigation-menu`
+- `@okrenahealth/ui/primitives/sheet`
+- `@okrenahealth/ui/primitives/breadcrumb`
+- `@okrenahealth/ui/primitives/navigation-menu`
 
 ### Compositions (`src/components`)
 
 Dedicated visual components built from the primitives. Private helpers of one composition live in a folder named after it, such as `components/marketing-hub-diagram/`.
 
-- `@healthalyst/ui/components/action-button`
-- `@healthalyst/ui/components/action-link`
-- `@healthalyst/ui/components/dynamic-form-fields`
-- `@healthalyst/ui/components/color-swatch`
-- `@healthalyst/ui/components/palette-selector`
-- `@healthalyst/ui/components/design-preview`
-- `@healthalyst/ui/components/design-control-panel`
-- `@healthalyst/ui/components/theme-preference-provider`
-- `@healthalyst/ui/components/marketing-section`
-- `@healthalyst/ui/components/marketing-navigation` (sticky header; the
+- `@okrenahealth/ui/components/action-button`
+- `@okrenahealth/ui/components/action-link`
+- `@okrenahealth/ui/components/dynamic-form-fields`
+- `@okrenahealth/ui/components/color-swatch`
+- `@okrenahealth/ui/components/palette-selector`
+- `@okrenahealth/ui/components/design-preview`
+- `@okrenahealth/ui/components/design-control-panel`
+- `@okrenahealth/ui/components/theme-preference-provider`
+- `@okrenahealth/ui/components/marketing-section`
+- `@okrenahealth/ui/components/marketing-navigation` (sticky header; the
   Solutions panel spans the screen and rolls down to open and up to close;
   menu items take an `illustration`, shown at 48 px, or an `icon`)
-- `@healthalyst/ui/components/marketing-faq`
-- `@healthalyst/ui/components/marketing-contact`
-- `@healthalyst/ui/components/marketing-footer`
-- `@healthalyst/ui/components/marketing-page-header`
-- `@healthalyst/ui/components/marketing-content-section`
-- `@healthalyst/ui/components/marketing-rotating-hero` (homepage hero: a
+- `@okrenahealth/ui/components/marketing-faq`
+- `@okrenahealth/ui/components/marketing-contact`
+- `@okrenahealth/ui/components/marketing-footer`
+- `@okrenahealth/ui/components/marketing-page-header`
+- `@okrenahealth/ui/components/marketing-content-section`
+- `@okrenahealth/ui/components/marketing-rotating-hero` (homepage hero: a
   rotating audience word with a matching background photograph that
   crossfades behind a brand wash)
-- `@healthalyst/ui/components/marketing-text-rotator` (a word that changes in
+- `@okrenahealth/ui/components/marketing-text-rotator` (a word that changes in
   place, self-timed or driven by `activeIndex`; hidden from assistive
   technology)
-- `@healthalyst/ui/components/marketing-motion-pause` (one pause state and
+- `@okrenahealth/ui/components/marketing-motion-pause` (one pause state and
   control shared by a section's moving parts)
-- `@healthalyst/ui/components/marketing-illustrated-link-row` (a caption over
+- `@okrenahealth/ui/components/marketing-illustrated-link-row` (a caption over
   linked cards, each an illustration above its label)
-- `@healthalyst/ui/components/marketing-scroll-story` (a pinned heading,
+- `@okrenahealth/ui/components/marketing-scroll-story` (a pinned heading,
   photograph and clipped text window; the chapters glide through the window
   with the scroll and the photograph follows; renders the section's `h2`)
-- `@healthalyst/ui/components/marketing-product-suite` (pill tabs by need over
+- `@okrenahealth/ui/components/marketing-product-suite` (pill tabs by need over
   product cards on a brand band; a product with an `illustration` shows it
   at 80 px in place of the ringed icon)
-- `@healthalyst/ui/components/marketing-numbered-steps` (outlined numerals and
+- `@okrenahealth/ui/components/marketing-numbered-steps` (outlined numerals and
   ringed icons that rise in order)
-- `@healthalyst/ui/components/marketing-reveal` (marks content revealed when it
+- `@okrenahealth/ui/components/marketing-reveal` (marks content revealed when it
   scrolls into view; visible before scripts run)
-- `@healthalyst/ui/components/marketing-feature-carousel` (a carousel of
+- `@okrenahealth/ui/components/marketing-feature-carousel` (a carousel of
   feature cards with previous and next controls; a feature with an `illustration` shows it at
   80 px in place of the ringed icon)
-- `@healthalyst/ui/components/marketing-testimonials` (one oversized
+- `@okrenahealth/ui/components/marketing-testimonials` (one oversized
   quotation at a time whose words light up as it scrolls, with a floating
   avatar, attribution and previous and next buttons)
-- `@healthalyst/ui/components/marketing-arrow-link` (text link with an accent
+- `@okrenahealth/ui/components/marketing-arrow-link` (text link with an accent
   arrow; `tone="inverse"` on brand bands; `stretched` covers its card)
-- `@healthalyst/ui/components/marketing-icon-badge` (the site's single
+- `@okrenahealth/ui/components/marketing-icon-badge` (the site's single
   treatment for product, feature and contact icons: a thin ring, no fill)
-- `@healthalyst/ui/components/marketing-hub-diagram` (a hub joined to six
+- `@okrenahealth/ui/components/marketing-hub-diagram` (a hub joined to six
   linked destinations, with a looping signal and a pause control; server
   markup with the client layer `marketing-hub-diagram-motion`; a node with an
   `illustration` shows it at 48 px, and its disc turns gold with the signal)
-- `@healthalyst/ui/components/marketing-location-map` (an address card beside
+- `@okrenahealth/ui/components/marketing-location-map` (an address card beside
   an embedded map, loaded lazily)
-- `@healthalyst/ui/components/marketing-job-list` (open roles as a job board:
+- `@okrenahealth/ui/components/marketing-job-list` (open roles as a job board:
   a count, team headings, and rows with title, location and contract type in
   columns; the whole row links to the role)
-- `@healthalyst/ui/components/marketing-team` (white cards on a tinted band:
+- `@okrenahealth/ui/components/marketing-team` (white cards on a tinted band:
   an inset portrait with a round LinkedIn badge on its bottom-right edge, then
   the name, role and an optional line of background; two across, four on wide
   screens)
-- `@healthalyst/ui/components/marketing-task-layout`
-- `@healthalyst/ui/components/marketing-sequence`
-- `@healthalyst/ui/components/marketing-record-list` (entries may take an
+- `@okrenahealth/ui/components/marketing-task-layout`
+- `@okrenahealth/ui/components/marketing-sequence`
+- `@okrenahealth/ui/components/marketing-record-list` (entries may take an
   `illustration` or a ringed `icon`; links line up when laid out in columns)
-- `@healthalyst/ui/components/marketing-scroll-to-top` (a small green, shadowed
+- `@okrenahealth/ui/components/marketing-scroll-to-top` (a small green, shadowed
   button fixed bottom right that returns to the top once the page has scrolled
   a screen; focus moves to `focusTargetIdentifier`)
-- `@healthalyst/ui/components/marketing-question-assistant` (an AI question
+- `@okrenahealth/ui/components/marketing-question-assistant` (an AI question
   box for under an FAQ: posts one question to `endpoint` and shows the answer
   with a contact link; pass it to `MarketingFAQ` as `assistant`)
-- `@healthalyst/ui/components/marketing-figure`
-- `@healthalyst/ui/components/marketing-closing-band`
+- `@okrenahealth/ui/components/marketing-figure`
+- `@okrenahealth/ui/components/marketing-closing-band`
 
 ### Illustrations (`src/illustrations`)
 
 Decorative SVG artwork, hidden from assistive technology. Use these as focal or background pictures, never as interface icons.
 
-- `@healthalyst/ui/illustrations/contour-pattern-illustration`
-- `@healthalyst/ui/illustrations/care-network-illustration` (decorative hero pattern
+- `@okrenahealth/ui/illustrations/contour-pattern-illustration`
+- `@okrenahealth/ui/illustrations/care-network-illustration` (decorative hero pattern
   for `MarketingPageHeader`'s `decoration` slot)
-- `@healthalyst/ui/illustrations/hospital-illustration`,
+- `@okrenahealth/ui/illustrations/hospital-illustration`,
   `laboratory-illustration`, `pharmacy-illustration`, `dental-illustration`,
   `imaging-illustration` and `medical-supply-illustration`: one for each
   institution type, drawn on a 144 px canvas in the GitLab SVGs style with a
   background disc. Show them at 48 px or larger. Their colours come from
   theme tokens in `illustration-colours.ts`, which also keeps the MIT notice;
   a container can set `--illustration-base` to recolour the disc.
-- `@healthalyst/ui/illustrations/offline-illustration`,
+- `@okrenahealth/ui/illustrations/offline-illustration`,
   `low-bandwidth-illustration`, `text-message-illustration`,
   `multilingual-illustration` and `facility-scale-illustration`: the same
   style, one for each operating condition the products are built for.
@@ -139,20 +139,20 @@ or import it, and never copy GitLab's logo or any third-party brand logo.
 
 ### Types, forms, configuration and utilities
 
-- `@healthalyst/ui/lib/theme-preference`
-- `@healthalyst/ui/lib/form-control-variants` holds the surface, focus and
+- `@okrenahealth/ui/lib/theme-preference`
+- `@okrenahealth/ui/lib/form-control-variants` holds the surface, focus and
   height variants shared by the input, text area and select trigger.
-- `@healthalyst/ui/types/form-definition` describes form fields and their groups
-- `@healthalyst/ui/types/marketing-question-assistant` is the request and
+- `@okrenahealth/ui/types/form-definition` describes form fields and their groups
+- `@okrenahealth/ui/types/marketing-question-assistant` is the request and
   response contract between the question assistant and its route
   for `DynamicFormFields`.
-- `@healthalyst/ui/forms/form-field-validation` checks defined fields against
+- `@okrenahealth/ui/forms/form-field-validation` checks defined fields against
   their controls and returns a message for each one that fails.
-- `@healthalyst/ui/lib/utilities` exports the approved `cn` helper.
-- `@healthalyst/ui/styles.css` provides neutral theme variables.
-- `@healthalyst/ui/forms/marketing-enquiry` records the request and response
+- `@okrenahealth/ui/lib/utilities` exports the approved `cn` helper.
+- `@okrenahealth/ui/styles.css` provides neutral theme variables.
+- `@okrenahealth/ui/forms/marketing-enquiry` records the request and response
   contract shared by `MarketingEnquiryForm` and the website endpoint.
-- `@healthalyst/ui/config/motion-controls` exports `SHOW_MOTION_CONTROLS`.
+- `@okrenahealth/ui/config/motion-controls` exports `SHOW_MOTION_CONTROLS`.
 
 The input, textarea, and accordion sources were installed from the official
 `new-york` shadcn registry for Tailwind 3. The breadcrumb and navigation menu sources
@@ -160,7 +160,7 @@ were taken from the official `new-york` components and adapted to the naming
 rules; the navigation menu depends on `@radix-ui/react-navigation-menu`. The
 select was installed with the shadcn CLI from the official `new-york` registry
 and depends on `@radix-ui/react-select`. Its names follow the repository rules,
-its icons come from `@healthalyst/icons`, and its trigger uses the shared form
+its icons come from `@okrenahealth/icons`, and its trigger uses the shared form
 control variants. Dependencies are declared in this package.
 
 ## Adding components
@@ -168,9 +168,9 @@ control variants. Dependencies are declared in this package.
 From the monorepo root, inspect the existing installation and planned changes:
 
 ```sh
-pnpm dlx shadcn@latest info --cwd apps/healthalyst-website --json
-pnpm dlx shadcn@latest add <component-name> --cwd apps/healthalyst-website --dry-run
-pnpm dlx shadcn@latest add <component-name> --cwd apps/healthalyst-website
+pnpm dlx shadcn@latest info --cwd apps/okrenahealth-website --json
+pnpm dlx shadcn@latest add <component-name> --cwd apps/okrenahealth-website --dry-run
+pnpm dlx shadcn@latest add <component-name> --cwd apps/okrenahealth-website
 ```
 
 Application aliases direct primitives and the class utility into this package.
@@ -227,7 +227,7 @@ spacing.
   shown as a closing column.
 
 The accordion trigger's `showIndicator` option lets a composition supply its own
-indicator. Icons come from `@healthalyst/icons`.
+indicator. Icons come from `@okrenahealth/icons`.
 
 Applications must load the shared stylesheet, transpile this package through
 Next.js, and include its source in Tailwind scanning. Import through package
@@ -290,7 +290,7 @@ owns the field definitions, server validation, storage and copy.
 
 Pause and play controls (`MarketingMotionPauseButton`, the hub diagram's
 pause button and the care network's button) render only when
-`SHOW_MOTION_CONTROLS` from `@healthalyst/ui/config/motion-controls` is true,
+`SHOW_MOTION_CONTROLS` from `@okrenahealth/ui/config/motion-controls` is true,
 which is in development. Production builds show no animation control; see
 `docs/website-revamp.md` for the accessibility trade-off.
 

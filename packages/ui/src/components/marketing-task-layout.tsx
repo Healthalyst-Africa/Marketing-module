@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { MarketingContainer } from "@healthalyst/ui/components/marketing-section";
+import { MarketingContainer } from "@okrenahealth/ui/components/marketing-section";
 
 /** A titled block of supporting information beside the main task. */
 export interface MarketingTaskAside {

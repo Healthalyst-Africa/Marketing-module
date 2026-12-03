@@ -1,5 +1,5 @@
 import { cloneElement, type ReactElement, type ReactNode } from "react";
-import { LinkedInIcon } from "@healthalyst/icons";
+import { LinkedInIcon } from "@okrenahealth/icons";
 
 /** One person in a team grid. */
 export interface MarketingTeamMember {

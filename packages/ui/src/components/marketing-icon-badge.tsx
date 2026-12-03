@@ -3,7 +3,7 @@ import {
   cva as createClassVariants,
   type VariantProps as VariantProperties,
 } from "class-variance-authority";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 const iconBadgeVariants = createClassVariants(
   "inline-flex shrink-0 items-center justify-center rounded-full border bg-transparent transition-colors duration-500 ease-out motion-reduce:transition-none [&_svg]:shrink-0",

@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from "react";
-import { LocationIcon } from "@healthalyst/icons";
-import { MarketingIconBadge } from "@healthalyst/ui/components/marketing-icon-badge";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { LocationIcon } from "@okrenahealth/icons";
+import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
  * An embedded map of a place beside an address card. On wide screens the card

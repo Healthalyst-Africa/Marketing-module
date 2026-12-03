@@ -26,13 +26,13 @@ diagnosing a failure.
 
 ## Commands
 
-| Purpose                 | Command                                         | Healthy result                    |
-| ----------------------- | ----------------------------------------------- | --------------------------------- |
-| Types for one workspace | `pnpm --filter @healthalyst/<name> check-types` | Exit code 0, no errors            |
-| Lint                    | `pnpm lint`                                     | `Tasks: N successful, N total`    |
-| Repository scripts      | `pnpm test-scripts`                             | `fail 0`                          |
-| Every gate              | `pnpm test-all`                                 | Exit code 0 after the build       |
-| Dev server              | `.claude/launch.json`: port 3000                | Page loads with no console errors |
+| Purpose                 | Command                                          | Healthy result                    |
+| ----------------------- | ------------------------------------------------ | --------------------------------- |
+| Types for one workspace | `pnpm --filter @okrenahealth/<name> check-types` | Exit code 0, no errors            |
+| Lint                    | `pnpm lint`                                      | `Tasks: N successful, N total`    |
+| Repository scripts      | `pnpm test-scripts`                              | `fail 0`                          |
+| Every gate              | `pnpm test-all`                                  | Exit code 0 after the build       |
+| Dev server              | `.claude/launch.json`: port 3000                 | Page loads with no console errors |
 
 ## Verifying your work
 
@@ -63,8 +63,8 @@ never in git.
 
 - Pull requests target `dev`, never `main`.
 - Screenshots go to Slack, never into the repository.
-- Applications never import `@healthalyst/ui/primitives/*`; reusable visuals
-  live in `packages/ui` and are consumed through `@healthalyst/ui` exports.
+- Applications never import `@okrenahealth/ui/primitives/*`; reusable visuals
+  live in `packages/ui` and are consumed through `@okrenahealth/ui` exports.
 - Buttons are `ActionButton`; button-styled navigation is `ActionLink`.
 - Primitives are styled through their variants, never class strings at the
   call site.
