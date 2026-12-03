@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 
 const SOURCE_FILE =
-  "apps/healthalyst-website/src/shared/text/estimate-reading-time.ts";
+  "apps/okrenahealth-website/src/shared/text/estimate-reading-time.ts";
 const SHORTHAND_NAMES = [
   "e",
   "i",

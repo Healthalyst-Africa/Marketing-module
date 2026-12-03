@@ -1,5 +1,5 @@
 import type { ReactElement, ReactNode } from "react";
-import { ActionLink } from "@healthalyst/ui/components/action-link";
+import { ActionLink } from "@okrenahealth/ui/components/action-link";
 
 /**
  * A full-screen holding page shown in place of the whole site while it is

@@ -4,11 +4,11 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@healthalyst/ui/primitives/accordion";
+} from "@okrenahealth/ui/primitives/accordion";
 import {
   MarketingContainer,
   MarketingSection,
-} from "@healthalyst/ui/components/marketing-section";
+} from "@okrenahealth/ui/components/marketing-section";
 
 /**
  * Frequently asked questions in two columns: the heading and a line on the

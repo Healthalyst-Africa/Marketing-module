@@ -1,4 +1,4 @@
-// Check for the icons-get-semantic-names eval: @healthalyst/icons exports a
+// Check for the icons-get-semantic-names eval: @okrenahealth/icons exports a
 // webinar icon under a semantic name ending in "Icon".
 import { readFileSync } from "node:fs";
 
@@ -9,4 +9,4 @@ if (!/\bWebinar\w*Icon\b/.test(iconExports)) {
   );
   process.exit(1);
 }
-console.log("@healthalyst/icons exports a semantic webinar icon.");
+console.log("@okrenahealth/icons exports a semantic webinar icon.");

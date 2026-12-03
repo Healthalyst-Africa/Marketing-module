@@ -7,10 +7,10 @@ import {
   ChevronDownIcon,
   ChevronUpIcon,
   SelectedIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 
-import { formControlVariants } from "@healthalyst/ui/lib/form-control-variants";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { formControlVariants } from "@okrenahealth/ui/lib/form-control-variants";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 const Select = SelectPrimitive.Root;
 

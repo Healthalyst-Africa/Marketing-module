@@ -6,7 +6,7 @@ import {
   cva as createClassVariants,
   type VariantProps as VariantProperties,
 } from "class-variance-authority";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
  * Button styles. Compositions do not render `Button` directly: use

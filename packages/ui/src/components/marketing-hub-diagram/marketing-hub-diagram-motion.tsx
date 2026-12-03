@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { PauseIcon, PlayIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
+import { PauseIcon, PlayIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import {
   HUB_BOX_CLASSES,
   HUB_CANVAS_VIEW_BOX,
   HUB_CONNECTOR_PATHS,
 } from "./hub-diagram-geometry";
-import { SHOW_MOTION_CONTROLS } from "@healthalyst/ui/config/motion-controls";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { SHOW_MOTION_CONTROLS } from "@okrenahealth/ui/config/motion-controls";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** Time between pulses; each pulse reaches all six destinations at once. */
 const PULSE_INTERVAL_IN_MILLISECONDS = 2400;

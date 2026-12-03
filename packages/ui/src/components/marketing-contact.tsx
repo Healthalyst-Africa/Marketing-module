@@ -3,21 +3,21 @@
 import type { FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 
-import { SuccessIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { Alert, AlertDescription } from "@healthalyst/ui/primitives/alert";
-import { Card } from "@healthalyst/ui/primitives/card";
+import { SuccessIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { Alert, AlertDescription } from "@okrenahealth/ui/primitives/alert";
+import { Card } from "@okrenahealth/ui/primitives/card";
 import {
   createFormFieldIdentifier,
   DynamicFormFields,
-} from "@healthalyst/ui/components/dynamic-form-fields";
-import type { FormFieldGroup } from "@healthalyst/ui/types/form-definition";
-import { findFormFieldErrors } from "@healthalyst/ui/forms/form-field-validation";
+} from "@okrenahealth/ui/components/dynamic-form-fields";
+import type { FormFieldGroup } from "@okrenahealth/ui/types/form-definition";
+import { findFormFieldErrors } from "@okrenahealth/ui/forms/form-field-validation";
 import {
   MARKETING_ENQUIRY_WEBSITE_FIELD_NAME,
   type MarketingEnquirySubmissionStatus,
   type MarketingEnquirySubmissionResponse,
-} from "@healthalyst/ui/forms/marketing-enquiry";
+} from "@okrenahealth/ui/forms/marketing-enquiry";
 
 interface MarketingEnquiryFormProperties {
   /** Identifier of the panel, so links can scroll straight to the form. */

@@ -8,9 +8,9 @@ import {
   CarouselNext,
   CarouselPrevious,
   type CarouselController,
-} from "@healthalyst/ui/primitives/carousel";
-import { MarketingIconBadge } from "@healthalyst/ui/components/marketing-icon-badge";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/carousel";
+import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** One feature card: an illustration or ringed icon, a short title and a sentence. */
 export interface MarketingFeature {
@@ -18,7 +18,7 @@ export interface MarketingFeature {
   description: string;
   icon: ReactNode;
   /**
-   * Optional illustration from `@healthalyst/ui/illustrations`, shown at
+   * Optional illustration from `@okrenahealth/ui/illustrations`, shown at
    * 80 px in place of the ringed icon.
    */
   illustration?: ReactNode;

@@ -1,5 +1,5 @@
 import { cloneElement, type ReactElement, type ReactNode } from "react";
-import { MarketingIconBadge } from "@healthalyst/ui/components/marketing-icon-badge";
+import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
 import { MarketingHubDiagramMotion } from "./marketing-hub-diagram/marketing-hub-diagram-motion";
 import {
   HUB_BOX_CLASSES,
@@ -7,7 +7,7 @@ import {
   HUB_CONNECTOR_ENDS,
   HUB_CONNECTOR_PATHS,
 } from "./marketing-hub-diagram/hub-diagram-geometry";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** One destination around the hub: an icon, a title, a detail and a link. */
 export interface MarketingHubNode {
@@ -16,7 +16,7 @@ export interface MarketingHubNode {
   detail: string;
   icon: ReactNode;
   /**
-   * Optional illustration from `@healthalyst/ui/illustrations`, shown at
+   * Optional illustration from `@okrenahealth/ui/illustrations`, shown at
    * 48 px in place of the ringed icon.
    */
   illustration?: ReactNode;

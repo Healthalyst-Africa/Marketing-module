@@ -7,10 +7,10 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { ArrowRightIcon, MenuIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ActionLink } from "@healthalyst/ui/components/action-link";
-import { MarketingContainer } from "@healthalyst/ui/components/marketing-section";
+import { ArrowRightIcon, MenuIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ActionLink } from "@okrenahealth/ui/components/action-link";
+import { MarketingContainer } from "@okrenahealth/ui/components/marketing-section";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -19,7 +19,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
-} from "@healthalyst/ui/primitives/navigation-menu";
+} from "@okrenahealth/ui/primitives/navigation-menu";
 import {
   Sheet,
   SheetContent,
@@ -27,9 +27,9 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@healthalyst/ui/primitives/sheet";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import { MarketingIconBadge } from "@healthalyst/ui/components/marketing-icon-badge";
+} from "@okrenahealth/ui/primitives/sheet";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
 
 /** A destination in the header's dropdown, shown with a one-line description. */
 export interface MarketingMenuItem {
@@ -38,7 +38,7 @@ export interface MarketingMenuItem {
   /** Optional icon, shown in a thin ring beside the title. */
   icon?: ReactNode;
   /**
-   * Optional illustration from `@healthalyst/ui/illustrations`, shown at
+   * Optional illustration from `@okrenahealth/ui/illustrations`, shown at
    * 48 px beside the title in place of the icon.
    */
   illustration?: ReactNode;

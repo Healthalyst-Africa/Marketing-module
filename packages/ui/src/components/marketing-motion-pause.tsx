@@ -1,10 +1,10 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { PauseIcon, PlayIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { SHOW_MOTION_CONTROLS } from "@healthalyst/ui/config/motion-controls";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { PauseIcon, PlayIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { SHOW_MOTION_CONTROLS } from "@okrenahealth/ui/config/motion-controls";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 interface MarketingMotionPauseValue {
   isPaused: boolean;

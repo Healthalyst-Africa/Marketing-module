@@ -1,4 +1,4 @@
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /*
  * Contour rings generated once from two off-canvas centres (top right and

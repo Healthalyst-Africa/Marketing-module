@@ -26,23 +26,23 @@ deployments and locally.
 
 ## Files that change
 
-| File                                                                                          | Change                                                                                                  |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `packages/ui/src/components/marketing-holding-page.tsx`                                       | New brand-neutral composition: brand, optional status, heading, description and up to two `ActionLink`s |
-| `apps/healthalyst-website/src/features/site-maintenance/config/site-maintenance.ts`           | The switch (`isSiteUnderMaintenance`), the route, the retry interval and the copy                       |
-| `apps/healthalyst-website/src/features/site-maintenance/components/site-maintenance-page.tsx` | Composes the holding page with the Healthalyst brand mark and the company WhatsApp line                 |
-| `apps/healthalyst-website/src/app/maintenance/page.tsx`                                       | Thin route; renders on each request and answers "not found" while the switch is off                     |
-| `apps/healthalyst-website/src/proxy.ts`                                                       | Next.js 16 proxy: rewrites every page to `/maintenance` and refuses API requests, both with 503         |
-| `turbo.json`                                                                                  | `MAINTENANCE_MODE` in `globalEnv`, because Turborepo's strict mode filters undeclared variables         |
-| `apps/healthalyst-website/.env.example`, `apps/healthalyst-website/README.md`                 | Document the variable and how to turn maintenance mode on and off                                       |
-| `AGENTS.md`                                                                                   | Lists the new `site-maintenance` feature                                                                |
-| `docs/screenshots/site-maintenance-mode/`                                                     | Desktop and mobile screenshots of the holding page                                                      |
+| File                                                                                           | Change                                                                                                  |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `packages/ui/src/components/marketing-holding-page.tsx`                                        | New brand-neutral composition: brand, optional status, heading, description and up to two `ActionLink`s |
+| `apps/okrenahealth-website/src/features/site-maintenance/config/site-maintenance.ts`           | The switch (`isSiteUnderMaintenance`), the route, the retry interval and the copy                       |
+| `apps/okrenahealth-website/src/features/site-maintenance/components/site-maintenance-page.tsx` | Composes the holding page with the Healthalyst brand mark and the company WhatsApp line                 |
+| `apps/okrenahealth-website/src/app/maintenance/page.tsx`                                       | Thin route; renders on each request and answers "not found" while the switch is off                     |
+| `apps/okrenahealth-website/src/proxy.ts`                                                       | Next.js 16 proxy: rewrites every page to `/maintenance` and refuses API requests, both with 503         |
+| `turbo.json`                                                                                   | `MAINTENANCE_MODE` in `globalEnv`, because Turborepo's strict mode filters undeclared variables         |
+| `apps/okrenahealth-website/.env.example`, `apps/okrenahealth-website/README.md`                | Document the variable and how to turn maintenance mode on and off                                       |
+| `AGENTS.md`                                                                                    | Lists the new `site-maintenance` feature                                                                |
+| `docs/screenshots/site-maintenance-mode/`                                                      | Desktop and mobile screenshots of the holding page                                                      |
 
 ## Order of work
 
 1. Add the shared composition and the website feature — proof:
-   `pnpm --filter @healthalyst/website check-types` and
-   `pnpm --filter @healthalyst/ui check-types` exit 0.
+   `pnpm --filter @okrenahealth/website check-types` and
+   `pnpm --filter @okrenahealth/ui check-types` exit 0.
 2. Add the proxy and declare the variable — proof: with `MAINTENANCE_MODE=on`,
    `/`, `/about`, `/careers`, an unknown path and `/control-panel` answer 503
    with the holding page; the API routes answer 503 JSON; `/logo.jpg` still

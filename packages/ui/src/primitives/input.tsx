@@ -3,8 +3,8 @@
 import * as React from "react";
 import type { VariantProps as VariantProperties } from "class-variance-authority";
 
-import { formControlVariants } from "@healthalyst/ui/lib/form-control-variants";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { formControlVariants } from "@okrenahealth/ui/lib/form-control-variants";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type InputProperties = React.ComponentProps<"input"> &
   VariantProperties<typeof formControlVariants>;

@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { PauseIcon, PlayIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { useMarketingMotionPause } from "@healthalyst/ui/components/marketing-motion-pause";
-import { SHOW_MOTION_CONTROLS } from "@healthalyst/ui/config/motion-controls";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { PauseIcon, PlayIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { useMarketingMotionPause } from "@okrenahealth/ui/components/marketing-motion-pause";
+import { SHOW_MOTION_CONTROLS } from "@okrenahealth/ui/config/motion-controls";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 interface NetworkPoint {
   horizontal: number;

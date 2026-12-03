@@ -10,7 +10,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import type { ThemePreferenceConfiguration } from "@healthalyst/ui/lib/theme-preference";
+import type { ThemePreferenceConfiguration } from "@okrenahealth/ui/lib/theme-preference";
 
 interface ThemePreferenceValue {
   selectedIdentifier: string;

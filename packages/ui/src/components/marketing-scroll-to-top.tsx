@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { ArrowUpIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
  * A small round button that returns to the top of the page, placed inside

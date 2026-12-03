@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { MarketingContainer } from "@healthalyst/ui/components/marketing-section";
+import { MarketingContainer } from "@okrenahealth/ui/components/marketing-section";
 import {
   MarketingMotionPauseButton,
   MarketingMotionPauseProvider,
   useMarketingMotionPause,
-} from "@healthalyst/ui/components/marketing-motion-pause";
-import { MarketingTextRotator } from "@healthalyst/ui/components/marketing-text-rotator";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/components/marketing-motion-pause";
+import { MarketingTextRotator } from "@okrenahealth/ui/components/marketing-text-rotator";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** Time each audience, and its photograph, stays before the next. */
 const SLIDE_DURATION_IN_MILLISECONDS = 3600;

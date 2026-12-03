@@ -4,7 +4,7 @@
   "rsc": true,
   "tsx": true,
   "tailwind": {
-    "config": "../../apps/healthalyst-website/tailwind.config.ts",
+    "config": "../../apps/okrenahealth-website/tailwind.config.ts",
     "css": "src/styles.css",
     "baseColor": "neutral",
     "cssVariables": true,
@@ -12,10 +12,10 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@healthalyst/ui/components",
-    "utils": "@healthalyst/ui/lib/utilities",
-    "hooks": "@healthalyst/ui/hooks",
-    "lib": "@healthalyst/ui/lib",
-    "ui": "@healthalyst/ui/primitives"
+    "components": "@okrenahealth/ui/components",
+    "utils": "@okrenahealth/ui/lib/utilities",
+    "hooks": "@okrenahealth/ui/hooks",
+    "lib": "@okrenahealth/ui/lib",
+    "ui": "@okrenahealth/ui/primitives"
   }
 }

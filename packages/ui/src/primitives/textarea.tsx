@@ -2,8 +2,8 @@
 
 import * as React from "react";
 
-import { FORM_CONTROL_CLASS_NAME } from "@healthalyst/ui/lib/form-control-variants";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { FORM_CONTROL_CLASS_NAME } from "@okrenahealth/ui/lib/form-control-variants";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** Multi-line text control. Set its visible height with the `rows` attribute. */
 const Textarea = React.forwardRef<
