@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ActionLink } from "@healthalyst/ui/components/action-link";
+import { ActionLink } from "@okrenahealth/ui/components/action-link";
 
 /**
  * A round floating link to another service, such as a chat app, for use inside

@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRightIcon, PreviousIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { MarketingContainer } from "@healthalyst/ui/components/marketing-section";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { ArrowRightIcon, PreviousIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { MarketingContainer } from "@okrenahealth/ui/components/marketing-section";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** Opacity of a word that the scroll has not yet reached. */
 const DIMMED_WORD_CLASS = "opacity-20";

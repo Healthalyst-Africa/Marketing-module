@@ -1,9 +1,9 @@
 import type { ReactElement, ReactNode } from "react";
-import { ActionLink } from "@healthalyst/ui/components/action-link";
+import { ActionLink } from "@okrenahealth/ui/components/action-link";
 import {
   MarketingContainer,
   MarketingSection,
-} from "@healthalyst/ui/components/marketing-section";
+} from "@okrenahealth/ui/components/marketing-section";
 
 /**
  * The closing band of a page: a brand-colour card with the next step, a main

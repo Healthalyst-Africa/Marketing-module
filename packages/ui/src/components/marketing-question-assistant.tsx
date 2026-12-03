@@ -9,14 +9,14 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { ArrowRightIcon, InformationIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { MarketingArrowLink } from "@healthalyst/ui/components/marketing-arrow-link";
-import { Textarea } from "@healthalyst/ui/primitives/textarea";
+import { ArrowRightIcon, InformationIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { MarketingArrowLink } from "@okrenahealth/ui/components/marketing-arrow-link";
+import { Textarea } from "@okrenahealth/ui/primitives/textarea";
 import type {
   MarketingQuestionAssistantRequest,
   MarketingQuestionAssistantResponse,
-} from "@healthalyst/ui/types/marketing-question-assistant";
+} from "@okrenahealth/ui/types/marketing-question-assistant";
 
 type AssistantState =
   | { status: "idle" }

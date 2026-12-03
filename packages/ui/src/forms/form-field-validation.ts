@@ -1,7 +1,7 @@
 import type {
   FormFieldDefinition,
   FormFieldGroup,
-} from "@healthalyst/ui/types/form-definition";
+} from "@okrenahealth/ui/types/form-definition";
 
 type FormControlElement =
   HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;

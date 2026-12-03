@@ -1,6 +1,6 @@
 import { cloneElement, type ReactElement, type ReactNode } from "react";
-import { ArrowRightIcon } from "@healthalyst/icons";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { ArrowRightIcon } from "@okrenahealth/icons";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
  * Styles a link element, such as a Next.js `Link`, as a text link with a

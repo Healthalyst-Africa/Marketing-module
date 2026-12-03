@@ -1,4 +1,4 @@
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** One stage in an ordered sequence. */
 export interface MarketingSequenceStep {

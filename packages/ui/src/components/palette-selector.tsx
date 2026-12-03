@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { ColorSwatch } from "@healthalyst/ui/components/color-swatch";
+import { ColorSwatch } from "@okrenahealth/ui/components/color-swatch";
 import {
   Field,
   FieldContent,
@@ -10,11 +10,11 @@ import {
   FieldLabel,
   FieldLegend,
   FieldSet,
-} from "@healthalyst/ui/primitives/field";
+} from "@okrenahealth/ui/primitives/field";
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@healthalyst/ui/primitives/radio-group";
+} from "@okrenahealth/ui/primitives/radio-group";
 
 export interface DesignPaletteOption {
   identifier: string;

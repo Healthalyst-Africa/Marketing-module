@@ -67,8 +67,8 @@ another working directory is explicitly stated.
 
 ```sh
 pnpm install --frozen-lockfile
-cp -n apps/healthalyst-website/.env.example apps/healthalyst-website/.env.local
-pnpm dev --filter @healthalyst/website
+cp -n apps/okrenahealth-website/.env.example apps/okrenahealth-website/.env.local
+pnpm dev --filter @okrenahealth/website
 ```
 
 Open [the local website](http://localhost:3000). A frozen installation should work
@@ -91,15 +91,15 @@ environment declarations when introducing a variable that affects a build.
 
 ### Useful commands
 
-| Command                                    | Purpose                                               |
-| ------------------------------------------ | ----------------------------------------------------- |
-| `pnpm dev --filter @healthalyst/website`   | Run the website development server                    |
-| `pnpm check-format`                        | Check repository formatting                           |
-| `pnpm lint`                                | Run workspace lint tasks                              |
-| `pnpm check-types`                         | Check workspace TypeScript types                      |
-| `pnpm build`                               | Produce production builds                             |
-| `pnpm test-all`                            | Run formatting, lint, type checks, and builds         |
-| `pnpm --filter @healthalyst/website start` | Start the website after a successful production build |
+| Command                                     | Purpose                                               |
+| ------------------------------------------- | ----------------------------------------------------- |
+| `pnpm dev --filter @okrenahealth/website`   | Run the website development server                    |
+| `pnpm check-format`                         | Check repository formatting                           |
+| `pnpm lint`                                 | Run workspace lint tasks                              |
+| `pnpm check-types`                          | Check workspace TypeScript types                      |
+| `pnpm build`                                | Produce production builds                             |
+| `pnpm test-all`                             | Run formatting, lint, type checks, and builds         |
+| `pnpm --filter @okrenahealth/website start` | Start the website after a successful production build |
 
 To format a contribution, pass only the files you changed to
 `pnpm exec prettier --write`. Avoid rewriting unrelated files with a repository-wide
@@ -108,7 +108,7 @@ format command.
 ## Repository structure
 
 Paths beginning with `src/` below are relative to
-`apps/healthalyst-website/`.
+`apps/okrenahealth-website/`.
 
 | Path                            | Responsibility                                                                  |
 | ------------------------------- | ------------------------------------------------------------------------------- |
@@ -136,7 +136,7 @@ only one application. Brand tokens, marketing content, and product behavior stay
 in the website.
 
 Use `~/` for website source imports. Import another workspace through its declared
-package exports, such as `@healthalyst/ui/components/action-button`; do not use relative
+package exports, such as `@okrenahealth/ui/components/action-button`; do not use relative
 paths into another workspace's source. Applications must not import other
 applications.
 
@@ -255,9 +255,9 @@ Before adding a primitive, inspect the installed components and official
 component documentation. From the monorepo root:
 
 ```sh
-pnpm dlx shadcn@latest info --cwd apps/healthalyst-website --json
-pnpm dlx shadcn@latest add <component-name> --cwd apps/healthalyst-website --dry-run
-pnpm dlx shadcn@latest add <component-name> --cwd apps/healthalyst-website
+pnpm dlx shadcn@latest info --cwd apps/okrenahealth-website --json
+pnpm dlx shadcn@latest add <component-name> --cwd apps/okrenahealth-website --dry-run
+pnpm dlx shadcn@latest add <component-name> --cwd apps/okrenahealth-website
 ```
 
 Replace `<component-name>` with the required component. The aligned
@@ -531,7 +531,7 @@ calls for it:
 
 ```sh
 pnpm build
-pnpm --filter @healthalyst/website start
+pnpm --filter @okrenahealth/website start
 ```
 
 A local preview is not a production deployment. For an approved release, hand over
@@ -574,7 +574,7 @@ invent support channels or expose private information in public reports.
 
 - [Engineering rules](./AGENTS.md)
 - [Monorepo overview](./README.md)
-- [Website guide](./apps/healthalyst-website/README.md)
+- [Website guide](./apps/okrenahealth-website/README.md)
 - [Shared component guide](./packages/ui/README.md)
 - [Root commands and runtime requirements](./package.json)
 - [Configured continuous integration](./.github/workflows/ci.yml)

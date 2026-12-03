@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import {
   MarketingContainer,
   MarketingSection,
-} from "@healthalyst/ui/components/marketing-section";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/components/marketing-section";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
  * A section of an inner page on the white surface: a heading, an optional

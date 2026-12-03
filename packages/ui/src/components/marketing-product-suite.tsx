@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactElement, type ReactNode } from "react";
-import { CapabilityIcon } from "@healthalyst/icons";
+import { CapabilityIcon } from "@okrenahealth/icons";
 import {
   Carousel,
   CarouselContent,
@@ -9,17 +9,17 @@ import {
   CarouselNext,
   CarouselPrevious,
   type CarouselController,
-} from "@healthalyst/ui/primitives/carousel";
-import { ActionLink } from "@healthalyst/ui/components/action-link";
-import { MarketingArrowLink } from "@healthalyst/ui/components/marketing-arrow-link";
-import { MarketingIconBadge } from "@healthalyst/ui/components/marketing-icon-badge";
+} from "@okrenahealth/ui/primitives/carousel";
+import { ActionLink } from "@okrenahealth/ui/components/action-link";
+import { MarketingArrowLink } from "@okrenahealth/ui/components/marketing-arrow-link";
+import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@healthalyst/ui/primitives/tabs";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/tabs";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** A product shown in the suite. */
 export interface MarketingSuiteProduct {
@@ -28,7 +28,7 @@ export interface MarketingSuiteProduct {
   capabilities: readonly string[];
   icon: ReactNode;
   /**
-   * Optional illustration from `@healthalyst/ui/illustrations`, shown at
+   * Optional illustration from `@okrenahealth/ui/illustrations`, shown at
    * 80 px at the top of the card in place of the ringed icon.
    */
   illustration?: ReactNode;

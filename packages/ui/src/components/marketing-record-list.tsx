@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from "react";
-import { MarketingArrowLink } from "@healthalyst/ui/components/marketing-arrow-link";
-import { MarketingIconBadge } from "@healthalyst/ui/components/marketing-icon-badge";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { MarketingArrowLink } from "@okrenahealth/ui/components/marketing-arrow-link";
+import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** One labelled row in a record list. */
 export interface MarketingRecord {
@@ -10,12 +10,12 @@ export interface MarketingRecord {
   /** Optional link element whose visible text names where it goes. */
   action?: ReactElement<{ className?: string; children?: ReactNode }>;
   /**
-   * Optional illustration from `@healthalyst/ui/illustrations`, shown at
+   * Optional illustration from `@okrenahealth/ui/illustrations`, shown at
    * 80 px above the term.
    */
   illustration?: ReactNode;
   /**
-   * Optional icon from `@healthalyst/icons` in a ring to the left of the
+   * Optional icon from `@okrenahealth/icons` in a ring to the left of the
    * entry, such as for a contact detail.
    */
   icon?: ReactNode;

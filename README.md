@@ -6,7 +6,7 @@ This repository contains Okrena Health client applications. Other local reposito
 
 ```text
 apps/
-  healthalyst-website/       Official Okrena Health marketing website
+  okrenahealth-website/       Official Okrena Health marketing website
 packages/
   eslint-config/              Shared ESLint flat configurations
   test-utilities/             Shared Vitest setup (unused; testing is manual)
@@ -20,7 +20,7 @@ Add each independently deployable client application under `apps/`. Keep generic
 
 ```sh
 pnpm install
-pnpm dev --filter @healthalyst/website
+pnpm dev --filter @okrenahealth/website
 pnpm build
 pnpm lint
 pnpm check-types

@@ -1,11 +1,11 @@
-# `@healthalyst/icons`
+# `@okrenahealth/icons`
 
 Shared React icons for the Okrena Health website and the shared interface
 package. The package currently uses Lucide and exposes a small semantic API, so
 product code does not depend on the vendor's icon names.
 
 ```tsx
-import { ArrowRightIcon, LoaderIcon } from "@healthalyst/icons";
+import { ArrowRightIcon, LoaderIcon } from "@okrenahealth/icons";
 
 <ArrowRightIcon aria-hidden="true" />
 <LoaderIcon aria-hidden="true" className="animate-spin" />

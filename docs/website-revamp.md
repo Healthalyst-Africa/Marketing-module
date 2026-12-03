@@ -40,7 +40,7 @@ patient booking, patient accounts and clinical dashboards are outside its scope.
 - Use meaningful imagery, deliberate typography and varied section compositions.
   Avoid unnecessary badges, decorative tags, emoji and mixed colourful bullets.
 - Every new or reworked reusable visual component must come through the shared
-  `@healthalyst/ui` package and compose the shared shadcn foundation.
+  `@okrenahealth/ui` package and compose the shared shadcn foundation.
 - Use the existing Next.js application for server-side work. Add only dependencies
   required by the authorised slice.
 - Experiments remain subject to the product designer's final decision.
@@ -52,7 +52,7 @@ The working tree was clean when Slice 1 started. The baseline revision is
 even after sections move or components are replaced. For example:
 
 ```sh
-git show b728a6604226b07b833f61b277168af79c6b03aa:apps/healthalyst-website/src/data/products.ts
+git show b728a6604226b07b833f61b277168af79c6b03aa:apps/okrenahealth-website/src/data/products.ts
 ```
 
 Source inspection establishes the implementation below; it does not establish
@@ -63,7 +63,7 @@ for this document.
 ### Content inventory
 
 All source paths in this table are relative to
-`apps/healthalyst-website/src`. Preserve complete source content at the baseline
+`apps/okrenahealth-website/src`. Preserve complete source content at the baseline
 revision, including content hidden behind product selections or accordions.
 
 | Content                     | Baseline source                                                                                                       | Preservation requirement                                                                                           |
@@ -166,7 +166,7 @@ must not import HealthAlyst content, database clients or application state.
 
 ### Installed foundation
 
-`pnpm dlx shadcn@latest info --cwd apps/healthalyst-website --json` confirmed:
+`pnpm dlx shadcn@latest info --cwd apps/okrenahealth-website --json` confirmed:
 
 - Next.js 16.3.8, React 19.2.4 from the application manifest, and Tailwind 3.
 - The existing shadcn configuration uses the `new-york` style, Radix foundation
@@ -190,7 +190,7 @@ Install only what the selected slice uses.
 | Palette selection             | Shared RadioGroup with labels, plus Button for reset                                          | RadioGroup; reusable palette selector                         |
 | Visual separators             | Shared Separator                                                                              | Separator when a visible divider is needed                    |
 
-Every new reusable visual composition is exported from `@healthalyst/ui`, even
+Every new reusable visual composition is exported from `@okrenahealth/ui`, even
 when it initially has one consumer. Shared Button, Card and form semantics must
 remain appropriate: a product summary card contains an action rather than wrapping
 multiple interactive controls in one button.
@@ -346,7 +346,7 @@ company direction; do not invent budget, patient-data or qualification requests.
 
 Use shared visual form components for both journeys and keep their application
 content and server integration separate. Routes and server code remain inside
-`apps/healthalyst-website`. A shared server-side enquiry operation can validate
+`apps/okrenahealth-website`. A shared server-side enquiry operation can validate
 input, distinguish enquiry type and write to Neon; choose its exact Server Action
 or Route Handler implementation in Slice 6.
 
@@ -633,7 +633,7 @@ external service, webhook or separate server.
   Server Action, so the request and response contract is explicit and can be
   exercised from outside the application.
 - The schema is applied by hand from
-  `apps/healthalyst-website/db/contact-enquiries.sql`. The application never
+  `apps/okrenahealth-website/db/contact-enquiries.sql`. The application never
   creates or alters tables, and the statements are reviewed by a person.
 - Abuse handling is a hidden field that automated submissions fill, an
   in-memory per-address throttle of five attempts in ten minutes, server-side
@@ -654,16 +654,16 @@ external service, webhook or separate server.
 
 ### Where the work lives
 
-| Concern                                      | Location                                                         |
-| -------------------------------------------- | ---------------------------------------------------------------- |
-| Field names, labels, limits and requirements | `apps/healthalyst-website/src/data/contact-enquiry-fields.ts`    |
-| Validation and normalisation                 | `apps/healthalyst-website/src/lib/contact-enquiry-validation.ts` |
-| Neon write and duplicate detection           | `apps/healthalyst-website/src/lib/contact-enquiry-storage.ts`    |
-| Per-address throttle                         | `apps/healthalyst-website/src/lib/contact-enquiry-throttle.ts`   |
-| Route handler                                | `apps/healthalyst-website/src/app/api/contact/route.ts`          |
-| Schema                                       | `apps/healthalyst-website/db/contact-enquiries.sql`              |
-| Form states, submission and field errors     | `packages/ui/src/components/marketing-contact.tsx`               |
-| Request and response contract                | `packages/ui/src/lib/marketing-enquiry.ts`                       |
+| Concern                                      | Location                                                          |
+| -------------------------------------------- | ----------------------------------------------------------------- |
+| Field names, labels, limits and requirements | `apps/okrenahealth-website/src/data/contact-enquiry-fields.ts`    |
+| Validation and normalisation                 | `apps/okrenahealth-website/src/lib/contact-enquiry-validation.ts` |
+| Neon write and duplicate detection           | `apps/okrenahealth-website/src/lib/contact-enquiry-storage.ts`    |
+| Per-address throttle                         | `apps/okrenahealth-website/src/lib/contact-enquiry-throttle.ts`   |
+| Route handler                                | `apps/okrenahealth-website/src/app/api/contact/route.ts`          |
+| Schema                                       | `apps/okrenahealth-website/db/contact-enquiries.sql`              |
+| Form states, submission and field errors     | `packages/ui/src/components/marketing-contact.tsx`                |
+| Request and response contract                | `packages/ui/src/lib/marketing-enquiry.ts`                        |
 
 The shared form stays product-neutral: the application supplies the endpoint,
 the field definitions and every visible message, while the shared package
@@ -774,14 +774,14 @@ review. Each page starts only after the previous one is approved.
 - The logo links to `/` with the name "Healthalyst Africa home". A space
   between the wordmark and subtitle makes the visible name part of the
   accessible name.
-- New shared compositions in `@healthalyst/ui`: `breadcrumb` (shadcn
+- New shared compositions in `@okrenahealth/ui`: `breadcrumb` (shadcn
   primitive), `marketing-page-header`, `marketing-task-layout`,
   `marketing-sequence`, `marketing-record-list`, `marketing-figure` and
   `marketing-closing-band`. The shadcn CLI could not reach the registry from
   this session's sandbox, so the breadcrumb source was read from the official
   `new-york` registry entry and adapted to the naming rules (and the upstream
   `BreadcrumbElipssis` display name spelling corrected). Running
-  `pnpm dlx shadcn@latest add breadcrumb --cwd apps/healthalyst-website --dry-run`
+  `pnpm dlx shadcn@latest add breadcrumb --cwd apps/okrenahealth-website --dry-run`
   locally will confirm it matches.
 - `ProductDetails` and `MarketingProcess` no longer hard-code `#contact`; the
   application supplies the destination.
@@ -893,7 +893,7 @@ reference study. `DESIGN.md` now records the resulting direction.
   "Talk to our team". Choosing one opens that product on the homepage. The
   shadcn CLI could not reach the registry from the sandbox, so the source was
   written from the official `new-york` component and adapted to the naming
-  rules; `pnpm dlx shadcn@latest add navigation-menu --cwd apps/healthalyst-website --dry-run`
+  rules; `pnpm dlx shadcn@latest add navigation-menu --cwd apps/okrenahealth-website --dry-run`
   will confirm it locally.
 - **Contact page**: forest-green page header with the plain heading "Contact
   us"; the form panel rises into it; "Other ways to reach us" (partnership and
@@ -952,7 +952,7 @@ reference study. `DESIGN.md` now records the resulting direction.
 - `pnpm install` is needed locally for the new Radix dependency. The lockfile
   also re-resolved one existing Vitest peer entry.
 - Unused files that this session cannot delete:
-  `apps/healthalyst-website/src/hooks/use-reveal.ts`. Remove with `git rm`.
+  `apps/okrenahealth-website/src/hooks/use-reveal.ts`. Remove with `git rm`.
 
 ## Shared components aligned with HealthSchedule — 19 October 2026
 
@@ -969,7 +969,7 @@ generations with different focus rings. The fix follows the practices of the
 - `ActionButton` is the only renderer of the shadcn `Button` for actions, with
   shared loading, busy, disabled and icon behaviour. This site adds
   `ActionLink` for navigation that looks like a button.
-- Icons come from the `@healthalyst/icons` workspace package with
+- Icons come from the `@okrenahealth/icons` workspace package with
   purpose-based names; only that package imports Lucide.
 - Forms sit in a shadcn `Card`.
 
@@ -1044,7 +1044,7 @@ predates the refactor.
 - Restyling classes still passed to `ActionLink` and `ActionButton` in the
   homepage compositions (hero secondary link, about, process, product
   navigation) and the palette preview go when the homepage is reworked.
-- `apps/healthalyst-website/src/components/ui/{accordion,button,input,select,textarea}.tsx`
+- `apps/okrenahealth-website/src/components/ui/{accordion,button,input,select,textarea}.tsx`
   are unused wrappers in the old style, and `button.tsx` still uses
   `variant="unstyled"`. This session cannot delete files; remove them with
   `git rm`.
@@ -1060,16 +1060,16 @@ clean-up that earlier sessions could not do.
 
 - **Defect fixed:** `marketing-contact.tsx` rendered `SuccessIcon` in the sent
   confirmation without importing it, so type checking, the build and the
-  sent-state tests failed. It now imports the icon from `@healthalyst/icons`.
+  sent-state tests failed. It now imports the icon from `@okrenahealth/icons`.
 - **Removed:** the unused wrappers
-  `apps/healthalyst-website/src/components/ui/{accordion,button,input,select,textarea}.tsx`
+  `apps/okrenahealth-website/src/components/ui/{accordion,button,input,select,textarea}.tsx`
   (including the last `variant="unstyled"` call site) and
-  `apps/healthalyst-website/src/hooks/use-reveal.ts`. Nothing imported them.
+  `apps/okrenahealth-website/src/hooks/use-reveal.ts`. Nothing imported them.
   The website README no longer lists them.
 - **Registry check:** `shadcn add breadcrumb --diff` and
   `shadcn add navigation-menu --diff` against the official registry show only
   the expected local changes: descriptive names, icons from
-  `@healthalyst/icons`, the corrected `BreadcrumbEllipsis` display name, the
+  `@okrenahealth/icons`, the corrected `BreadcrumbEllipsis` display name, the
   navigation menu's `"use client"` boundary and its `tone` variant and
   restyled trigger.
 
@@ -1123,7 +1123,7 @@ schema.
 
 | Area               | Change                                                                                                                                                                                                                                                                                                                 |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Select primitive   | `select.tsx` installed with `shadcn add select` (new-york, `@radix-ui/react-select` 2.4.1) and adapted: descriptive names, icons from `@healthalyst/icons` (new `SelectedIcon` and `ChevronUpIcon`), the shared form control surface and `controlSize`, 44 px options highlighted with the `secondary` tint.           |
+| Select primitive   | `select.tsx` installed with `shadcn add select` (new-york, `@radix-ui/react-select` 2.4.1) and adapted: descriptive names, icons from `@okrenahealth/icons` (new `SelectedIcon` and `ChevronUpIcon`), the shared form control surface and `controlSize`, 44 px options highlighted with the `secondary` tint.          |
 | Field definitions  | `packages/ui/src/lib/form-definition.ts`: `FormFieldDefinition` with a `kind` of `text`, `email`, `tel`, `textarea` or `select`, and `FormFieldGroup`. The website's `ContactEnquiryField` builds on it; `type`, `multiline` and `optionPrompt` became `kind` and `placeholder`.                                       |
 | Field renderer     | `packages/ui/src/components/dynamic-form-fields.tsx` renders the fieldsets, labels, guidance, controls and error messages from the definition, following HealthSchedule's `DynamicFormFields`. The enquiry form uses it.                                                                                               |
 | Validation in page | The form sets `noValidate` and checks the fields before sending (`lib/form-field-validation.ts`). Messages appear below each field and focus moves to the first one, with no browser pop-ups. A field's message clears when it changes. Required fields carry the server's existing messages, so wording is unchanged. |
@@ -1317,7 +1317,7 @@ At the user's request:
 
 The user found supporting text too heavy (it was already regular, 400). All
 paragraphs and description-list descriptions (`p`, `dd`) are now light (300)
-through a base rule in `apps/healthalyst-website/src/app/globals.css`. Inter
+through a base rule in `apps/okrenahealth-website/src/app/globals.css`. Inter
 loads as a variable font, so no new font file is needed. Elements with a weight
 utility (headings, labels, links, `font-medium` lines) are unchanged. The field
 guidance text (`FieldDescription` in `packages/ui`) set its own regular
@@ -1495,7 +1495,7 @@ patterns that represent a healthcare system.
   `<MarketingCareNetwork reserveLowerSpace />` so the network stays above the
   overlapping form.
 - Pause control: an `ActionButton` with the new `inverseGhost` variant and
-  `PauseIcon` / `PlayIcon` (added to `@healthalyst/icons`), labelled "Pause
+  `PauseIcon` / `PlayIcon` (added to `@okrenahealth/icons`), labelled "Pause
   background animation" / "Play background animation", in the card's top
   right corner. It pauses the SVG's animations.
 - Reduced motion: animated elements and the pause control are hidden, leaving
@@ -1583,7 +1583,7 @@ one at a time with a fade, instead of the stepper.
 The ten unDraw illustrations proposed above for the institution cards and the
 implementation steps are now in the page, as React components in
 `packages/icons/src/illustrations` (new export
-`@healthalyst/icons/illustrations`). `MarketingCardGrid` and
+`@okrenahealth/icons/illustrations`). `MarketingCardGrid` and
 `MarketingStepShowcase` colour them with the primary green and set
 `--illustration-accent` to the theme gold. The "Doctor" illustration (Dental
 practices card) still had unDraw's light skin tones and pale hair; they now
@@ -1702,7 +1702,7 @@ and Google's keyless embed (no API key).
 
 - New shared composition `marketing-location-map` (`packages/ui`): an address
   column and the map frame in one card; new `LocationIcon` in
-  `@healthalyst/icons` (lucide `MapPin`).
+  `@okrenahealth/icons` (lucide `MapPin`).
 - Contact page: a last section, "Visit our office", using
   `MarketingContentSection`, so it sits directly above the footer.
 - Data: `COMPANY_OFFICE_ADDRESS.mapQuery` ("11 Adenubi Close, Ikeja, Lagos,
@@ -1897,7 +1897,7 @@ user's screenshot.
 - Removed from the About page: the institution cards and their
   illustrations, the step showcase and `ABOUT_APPROACH_STEPS`. The shared
   components `marketing-card-grid` and `marketing-step-showcase`, the Tabs
-  variants and the illustrations in `@healthalyst/icons/illustrations` are
+  variants and the illustrations in `@okrenahealth/icons/illustrations` are
   no longer used anywhere; they are kept until the user decides whether to
   remove them.
 
@@ -1940,7 +1940,7 @@ be used instead.
   and product panel, and the office map card. Product icons now come from one
   map, `src/components/product-icons.tsx`.
 - **Removed:** `packages/icons/src/illustrations` (all unDraw-based art and
-  the adapted dental scene) and its `@healthalyst/icons/illustrations`
+  the adapted dental scene) and its `@okrenahealth/icons/illustrations`
   export; `public/images/healthcare-collaboration.webp` (AI-generated, not
   displayed). `docs/website-assets.md` records both removals.
 - **Not yet done:** choosing and downloading replacement photographs, which
@@ -1978,7 +1978,7 @@ About and Contact pages, as the user asked.
 Also: `MarketingContentSection` gained `tone` (`brand`, `subtle`);
 `MarketingArrowLink` gained `tone="inverse"`; `MarketingCareNetwork` gained
 `showNetwork={false}` (cross pattern only, used where text is centred) and
-follows a shared pause provider; new icons in `@healthalyst/icons`
+follows a shared pause provider; new icons in `@okrenahealth/icons`
 (`OfflineIcon`, `InteroperabilityIcon`, `SecurityIcon`, `PartnershipIcon`,
 `DiscoveryIcon`, `ConfigurationIcon`, `IntegrationIcon`, `TrainingIcon`,
 `LowBandwidthIcon`, `TextMessageIcon`, `MultilingualIcon`,
@@ -1989,7 +1989,7 @@ follows a shared pause provider; new icons in `@healthalyst/icons`
 `pnpm dlx shadcn@latest add carousel --dry-run` would have overwritten the
 customised `button.tsx`, so only `carousel.tsx` was taken from the registry
 and adapted by hand (naming rule: `options`, `carouselReference`,
-`CarouselController`; icons from `@healthalyst/icons`; controls through
+`CarouselController`; icons from `@okrenahealth/icons`; controls through
 `ActionButton`; `reInit` listener cleaned up). `embla-carousel-react` ^8.6.0
 is declared in `packages/ui`. The feature carousel uses
 `containScroll: "keepSnaps"` so each chip maps to one card.

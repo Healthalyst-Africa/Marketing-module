@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { MarketingContainer } from "@healthalyst/ui/components/marketing-section";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { MarketingContainer } from "@okrenahealth/ui/components/marketing-section";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
  * Opening of an inner page: the page's only first-level heading, a lede and

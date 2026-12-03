@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useMarketingMotionPause } from "@healthalyst/ui/components/marketing-motion-pause";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { useMarketingMotionPause } from "@okrenahealth/ui/components/marketing-motion-pause";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** Time each word stays before the next one slides in. */
 const WORD_DURATION_IN_MILLISECONDS = 2400;

@@ -1,5 +1,5 @@
 import type { ComponentProps as ComponentProperties, ReactNode } from "react";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 export interface MarketingSectionContent {
   heading: ReactNode;

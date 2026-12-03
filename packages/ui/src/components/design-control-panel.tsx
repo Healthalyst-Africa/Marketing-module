@@ -1,44 +1,44 @@
 "use client";
 
 import { useId, type ReactElement } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ActionLink } from "@healthalyst/ui/components/action-link";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ActionLink } from "@okrenahealth/ui/components/action-link";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@healthalyst/ui/primitives/card";
-import { ColorSwatch } from "@healthalyst/ui/components/color-swatch";
+} from "@okrenahealth/ui/primitives/card";
+import { ColorSwatch } from "@okrenahealth/ui/components/color-swatch";
 import {
   DesignPreview,
   type DesignPreviewContent,
-} from "@healthalyst/ui/components/design-preview";
+} from "@okrenahealth/ui/components/design-preview";
 import {
   PaletteSelector,
   type DesignPaletteOption,
-} from "@healthalyst/ui/components/palette-selector";
+} from "@okrenahealth/ui/components/palette-selector";
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@healthalyst/ui/primitives/field";
-import { Input } from "@healthalyst/ui/primitives/input";
-import { Textarea } from "@healthalyst/ui/primitives/textarea";
+} from "@okrenahealth/ui/primitives/field";
+import { Input } from "@okrenahealth/ui/primitives/input";
+import { Textarea } from "@okrenahealth/ui/primitives/textarea";
 import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@healthalyst/ui/primitives/alert";
+} from "@okrenahealth/ui/primitives/alert";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@healthalyst/ui/primitives/accordion";
-import { useThemePreference } from "@healthalyst/ui/components/theme-preference-provider";
+} from "@okrenahealth/ui/primitives/accordion";
+import { useThemePreference } from "@okrenahealth/ui/components/theme-preference-provider";
 
 export function DesignControlPanel({
   palettes,
