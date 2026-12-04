@@ -1,3 +1,9 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# @tailwindcss/typography 0.5.20 (its latest release) pins
+# postcss-selector-parser 6.0.10, which has a security advisory fixed in
+# 6.1.5. Remove this once typography depends on a fixed version.
+overrides:
+  "@tailwindcss/typography>postcss-selector-parser": ^6.1.6
