@@ -11,7 +11,7 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@testing-library/jest-dom": "~6.9.1"
+    "@testing-library/jest-dom": "~8.0.0"
   },
   "peerDependencies": {
     "vitest": ">=5"
