@@ -18,13 +18,14 @@ import { MarketingLogoWall } from "@okrenahealth/ui/components/marketing-logo-wa
 import { MarketingProductStack } from "@okrenahealth/ui/components/marketing-product-stack";
 import { MarketingSectionHeading } from "@okrenahealth/ui/components/marketing-section-heading";
 import { MarketingSurfaceCard } from "@okrenahealth/ui/components/marketing-surface-card";
-import { CareNetworkIllustration } from "@okrenahealth/ui/illustrations/care-network-illustration";
+
 import { DentalIllustration } from "@okrenahealth/ui/illustrations/dental-illustration";
 import { FacilityScaleIllustration } from "@okrenahealth/ui/illustrations/facility-scale-illustration";
 import { HospitalIllustration } from "@okrenahealth/ui/illustrations/hospital-illustration";
 import { ImagingIllustration } from "@okrenahealth/ui/illustrations/imaging-illustration";
 import { LaboratoryIllustration } from "@okrenahealth/ui/illustrations/laboratory-illustration";
 import { MedicalSupplyIllustration } from "@okrenahealth/ui/illustrations/medical-supply-illustration";
+import { PartnershipIllustration } from "@okrenahealth/ui/illustrations/partnership-illustration";
 import { PharmacyIllustration } from "@okrenahealth/ui/illustrations/pharmacy-illustration";
 import type { FormFieldGroup } from "@okrenahealth/ui/types/form-definition";
 import { PRODUCT_PHOTOGRAPHS_BY_NAME } from "~/shared/products/config/product-photographs";
@@ -92,7 +93,7 @@ const SAMPLE_AUDIENCES = [
   },
   {
     label: "Care networks",
-    illustration: <CareNetworkIllustration />,
+    illustration: <PartnershipIllustration />,
     tint: "slate",
   },
   {
