@@ -58,7 +58,25 @@ Dedicated visual components built from the primitives. Private helpers of one co
 - `@okrenahealth/ui/components/marketing-footer`
 - `@okrenahealth/ui/components/marketing-page-header`
 - `@okrenahealth/ui/components/marketing-content-section`
-- `@okrenahealth/ui/components/marketing-rotating-hero` (homepage hero: a
+- `@okrenahealth/ui/components/marketing-hero` (homepage hero: a centred
+  `h1`, lede and actions on a brand field that ends in a curved sweep, with a
+  wide product picture whose lower part, `mediaOverhang`, hangs below the
+  field; on phones the picture keeps 672 px, is cropped and centres the
+  point at `mediaFocus`)
+- `@okrenahealth/ui/components/marketing-floating-screens` (product screens
+  as separate floating cards, placed by percentage on a stage, with rounded
+  corners and a light, soft shadow; read as one image by its `label`)
+- `@okrenahealth/ui/components/marketing-form-replay` (a product form that
+  fills itself in, field by field, in sections, then may choose an option
+  card and press its submit button, with a notice; a few plays, then it
+  stays filled; hidden from assistive technology, still under reduced
+  motion, paused by `MarketingMotionPauseProvider`; scales with its card)
+- `@okrenahealth/ui/components/marketing-screen-tour` (a product screenshot
+  quietly used: a soft highlight steps through list rows or rings cards,
+  with an optional pointer that glides and presses; stops in percent of the
+  picture; a few rounds, then plain; hidden from assistive technology,
+  still under reduced motion, paused by `MarketingMotionPauseProvider`)
+- `@okrenahealth/ui/components/marketing-rotating-hero` (About page hero: a
   rotating audience word with a matching background photograph that
   crossfades behind a brand wash)
 - `@okrenahealth/ui/components/marketing-text-rotator` (a word that changes in
@@ -134,6 +152,9 @@ Dedicated visual components built from the primitives. Private helpers of one co
 Decorative SVG artwork, hidden from assistive technology. Use these as focal or background pictures, never as interface icons.
 
 - `@okrenahealth/ui/illustrations/contour-pattern-illustration`
+- `@okrenahealth/ui/illustrations/radiant-arcs-illustration` (faint
+  concentric arcs rising from below a brand field, in the current text
+  colour; the homepage hero's `decoration`)
 - `@okrenahealth/ui/illustrations/care-network-illustration` (decorative hero pattern
   for `MarketingPageHeader`'s `decoration` slot)
 - `@okrenahealth/ui/illustrations/hospital-illustration`,
@@ -215,7 +236,8 @@ spacing.
   `inverse` (primary action on a brand-coloured field), `inverseGhost` (a quiet
   control on a brand-coloured field, such as pausing decoration) and
   `inverseOutline`
-  (secondary action on a brand-coloured field). `size`: `small`, `default`,
+  (secondary action on a brand-coloured field) and `inverseText` (the same,
+  as text alone). `size`: `small`, `default`,
   `large` (44 px), `extraLarge` (48 px), `icon` and `largeIcon` (44 px).
   `shape`: `default` or `pill`. Hover tints use `secondary`, never `accent`.
   The `unstyled` variant and size remain only for branded wrappers in an

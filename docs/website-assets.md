@@ -77,20 +77,13 @@ encoded as WebP with the existing Sharp dependency. Licence:
 attribution required, no endorsement implied. None of them depicts
 Okrena Health staff, customers, offices or products.
 
-### Hero backgrounds (one per institution type)
+### Hero backgrounds (removed 8 December 2026)
 
-Decorative backgrounds behind the hero's rotating word (empty alternative
-text; the heading carries the meaning), 2000 × 1125 (16:9), under a
-brand-colour wash.
-
-| Asset                  | Word              | Crop from the original                                                                                                     | Source and photographer                                                                                                                                                         |
-| ---------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `hero-hospital.webp`   | hospitals         | 2400 × 1350 from y 125                                                                                                     | [RDNE Stock project, Pexels](https://www.pexels.com/photo/a-doctor-reading-a-document-6129198/)                                                                                 |
-| `hero-laboratory.webp` | laboratories      | 2000 × 1125 from y 450 (close-up)                                                                                          | [cottonbro studio, Pexels](https://www.pexels.com/photo/a-woman-looking-through-a-microscope-5721681/)                                                                          |
-| `hero-pharmacy.webp`   | pharmacies        | 2000 × 1125 from y 104                                                                                                     | [Ninthgrid, Pexels](https://www.pexels.com/photo/african-customers-shopping-in-lagos-pharmacy-30678215/) (Lagos)                                                                |
-| `hero-dental.webp`     | dental practices  | full frame                                                                                                                 | [Shedrack Salami, Pexels](https://www.pexels.com/photo/dentist-in-medical-uniform-curing-patient-teeth-in-clinic-16903641/) (Lagos clinic; the patient's face is mostly hidden) |
-| `hero-imaging.webp`    | imaging centres   | 2400 × 1350 from y 125                                                                                                     | [Tima Miroshnichenko, Pexels](https://www.pexels.com/photo/a-woman-operating-the-machine-6234990/)                                                                              |
-| `hero-supply.webp`     | medical suppliers | 1850 × 1040 from x 160, y 560, below the original's retailer signs (Walmart, Sams Mexico), so no third-party brand appears | [EqualStock IN, Pexels](https://www.pexels.com/photo/warehouse-worker-organizing-inventory-shelves-31112251/)                                                                   |
+Six backgrounds behind the old rotating hero, one per institution type
+(`hero-hospital`, `hero-laboratory`, `hero-pharmacy`, `hero-dental`,
+`hero-imaging` and `hero-supply`, all Pexels). The Figma hero replaced them
+(see "Hero product screens" below) and the files were deleted. The sources
+are still listed where crops of them remain in use.
 
 ### Section photographs
 
@@ -100,7 +93,7 @@ brand-colour wash.
 | `doctors-discussing.webp`       | 1600 × 1067, 93,600 | "Why Okrena Health", closing band | [Tima Miroshnichenko, Pexels](https://www.pexels.com/photo/men-in-white-coat-standing-beside-woman-in-white-coat-5452189/) |
 
 The Lagos pharmacy photograph shows customers, not pharmacy staff. "Why
-Okrena Health" also shows `hero-dental.webp` (infrastructure) and
+Okrena Health" also showed `hero-dental.webp` (infrastructure) and
 `clinician-tablet.webp` (security). The portrait crops made
 for the earlier three-photograph hero were removed with it.
 
@@ -193,3 +186,30 @@ openly licensed photographs instead of illustrations.
 not recorded above. The about-section alternative text and the Pexels entry
 for `clinical-team.webp` describe different scenes. Record the source, licence
 and photographer for both, or replace them, before release.
+
+## Hero product screens — 8 December 2026
+
+Four WebP screenshots in `public/images/hero-close-ups/`, taken from
+HealthSchedule (healthschedule.okrenahealth.com) in a signed-in browser at
+1.6× page zoom, cropped to a detail, and converted with the existing Sharp
+dependency at quality 92. They are served unresized (`unoptimized`), as
+resampling blurred their small text.
+
+| File                         | Shows                                                                                      | Size, bytes        |
+| ---------------------------- | ------------------------------------------------------------------------------------------ | ------------------ |
+| `overview-with-sidebar.webp` | The sidebar, "Welcome, Chioma" and two full rows of the three columns of "Your work today" | 1568 × 548, 60,644 |
+| `queue-with-triage.webp`     | The vital-signs queue: number, patient, status, triage                                     | 1007 × 390, 22,474 |
+| `cashier.webp`               | Waiting to pay: three bills still owed                                                     | 1412 × 602, 51,402 |
+| `calendars.webp`             | Three bookable calendars: two staff members and a room                                     | 1413 × 412, 36,532 |
+
+The queue's waiting-time column is left out: the sample data's waits run to
+hundreds of hours. The cashier's takings for the day (all ₦0.00) are left
+out too. The people and patient numbers shown are sample data in
+HealthSchedule; confirm that before release, and retake the screenshots when
+the product's screens change.
+
+The registration and vital-signs forms beside them are not pictures: they
+are drawn in code (`MarketingFormReplay`) after HealthSchedule's forms, with
+their labels, and fill themselves in with invented sample values (the
+patient Amina Okafor, the app's own example phone number) set in
+`homepage-content.ts`.

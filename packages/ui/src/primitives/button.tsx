@@ -52,6 +52,12 @@ const buttonVariants = createClassVariants(
         /** A secondary action on a brand-coloured field. */
         inverseOutline:
           "border border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 focus-visible:ring-primary-foreground focus-visible:ring-offset-primary",
+        /**
+         * A secondary action on a brand-coloured field shown as text alone,
+         * such as the hero's Explore Products; a soft fill on hover.
+         */
+        inverseText:
+          "bg-transparent text-primary-foreground hover:bg-primary-foreground/10 focus-visible:ring-primary-foreground focus-visible:ring-offset-primary",
       },
       size: {
         unstyled: "",
