@@ -28,9 +28,10 @@ site never shows half of the new page.
   glyph at 1.75 stroke. Illustrations keep the GitLab-style line artwork in
   `packages/ui/src/illustrations` (a soft disc, whole-shape fills, open
   outlines that stop short of closing). Where the Figma design shows tinted
-  icon squares or product photographs, the site uses these instead: product
-  cards carry their product illustration, audience cards their institution
-  illustration. New artwork is drawn in the same style.
+  icon squares, the site uses these instead: audience cards carry their
+  institution illustration. New artwork is drawn in the same style. Product
+  cards are the exception: they show Figma's photographs (owner decision,
+  2026-12-08).
 - **Placeholder logo.** Until the Figma logo SVGs arrive (see Blocked
   inputs), the logo is a hand-built SVG traced from the prototype: one file
   to swap.
@@ -50,6 +51,7 @@ These do not block pull requests 1–3 but do block the sections named.
 | Figma connector authorised (`/mcp`), to confirm values     | 1         | Product owner   |
 | Logo SVGs: lockup, mark, light and dark                    | 1 (swap)  | Product owner   |
 | Hero product screens exported from Figma                   | 4         | Designer        |
+| Payments product photograph: licensed, at least 1200 px    | 6         | Designer        |
 | Consent from the ten organisations, and their logo files   | 5         | Company owner   |
 | Payments product name (OkrenaWallet or HealthPay)          | 6, 9, 10  | Product owner   |
 | "DentaFlow" (current site) or "DentalFlow" (Figma)         | 6, 9, 10  | Product owner   |
@@ -78,25 +80,27 @@ These do not block pull requests 1–3 but do block the sections named.
 
 ### 2. Shared parts
 
-All in `packages/ui/src/components/`, each added to the `/control-panel` preview.
+In `packages/ui/src/`, each shown with sample content on `/control-panel`.
+Built as grids and stacks rather than one file per card, so each section
+passes a list. The header, footer, closing band and hub change in their own
+section pull requests (3, 11, 11 and 9), so existing pages change once.
 
-| File                                                      | Change                                                                                      |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `marketing-section-heading.tsx` (new)                     | Centred or split heading, eyebrow and lede                                                  |
-| `marketing-surface-card.tsx` (new)                        | Raised card; when it is a link, the hover lift and focus ring                               |
-| `marketing-icon-badge.tsx`                                | Kept as is: the ringed icon; only colour tokens follow the new palette                      |
-| `marketing-product-card.tsx` (new)                        | Product illustration, text panel, features list, Explore link; sticky stacking              |
-| `marketing-feature-item.tsx` (new)                        | Ringed icon (or illustration), title, description                                           |
-| `marketing-audience-card.tsx` (new)                       | Tinted card, institution illustration, label                                                |
-| `marketing-dark-panel.tsx` (new)                          | Rounded forest panel                                                                        |
-| `marketing-hub-diagram.tsx`, `marketing-hub-diagram/`     | Seven products around the logo, gold lines                                                  |
-| `marketing-logo-wall.tsx` (new)                           | Grid of logos; renders nothing for an empty list                                            |
-| `primitives/checkbox.tsx` (new, from the shadcn registry) | For the products-of-interest group and the updates box                                      |
-| `marketing-form-field.tsx` (new)                          | Label, control, helper, error, `aria-describedby`; text, email, tel, select, checkbox group |
-| `marketing-closing-band.tsx`                              | Mint gradient band, heading, lede, one action                                               |
-| `marketing-footer.tsx`                                    | Logo, statement, newsletter slot, link columns, divider, legal line, decorative wordmark    |
-| `marketing-navigation.tsx`                                | Sticky header with scrolled shadow, Solutions menu, phone link, main action, mobile sheet   |
-| `packages/icons/src/`                                     | Purpose-named icons the sections need                                                       |
+| File                                                                                                       | Change                                                                                          |
+| ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `components/marketing-section-heading.tsx` (new)                                                           | Section heading in Young Serif with optional lede; centred or split; default or inverse tone    |
+| `components/marketing-surface-card.tsx` (new)                                                              | Raised, flat or panel card; as a link, the hover lift and focus ring                            |
+| `components/marketing-dark-panel.tsx` (new)                                                                | Rounded forest panel with an optional decoration layer                                          |
+| `components/marketing-feature-grid.tsx` (new)                                                              | Ringed icon (the kept `MarketingIconBadge`), title, description; three columns                  |
+| `components/marketing-audience-grid.tsx` (new)                                                             | Tinted cards, each with a line illustration and label, optionally linked; five columns          |
+| `components/marketing-product-stack.tsx` (new)                                                             | Product cards: photograph, panel, key features, Explore link; sticky stacking, a list on phones |
+| `components/marketing-logo-wall.tsx` (new)                                                                 | Grid of named logos; renders nothing for an empty list                                          |
+| `primitives/checkbox.tsx` (new, from the shadcn registry)                                                  | For the products-of-interest group and the updates box                                          |
+| `types/form-definition.ts`, `components/dynamic-form-fields.tsx`                                           | `checkboxGroup` and `checkbox` field kinds, 44 px rows, linked guidance and errors              |
+| `forms/form-field-validation.ts`, `components/marketing-contact.tsx`                                       | A required group fails with none ticked; every ticked value is submitted, separated by commas   |
+| `components/design-control-panel.tsx`                                                                      | Takes further sections; `DesignPreviewSection` exported                                         |
+| `apps/okrenahealth-website/src/features/control-panel/components/` (new)                                   | `shared-parts-preview.tsx`: every part above with sample content                                |
+| `apps/okrenahealth-website/public/images/products/`, `shared/products/config/product-photographs.ts` (new) | Six product photographs from Figma, by product name; logged in `docs/website-assets.md`         |
+| `DESIGN.md`, `packages/ui/README.md`                                                                       | List the new parts                                                                              |
 
 ### 3–11. Sections
 
@@ -105,7 +109,7 @@ All in `packages/ui/src/components/`, each added to the `/control-panel` preview
 | 3. Header            | `features/site-navigation/components/site-header.tsx`, `config/site-navigation.ts` (Solutions, About, Contact us, phone from `config/company-phone.ts`, Join Waitlist → `/#waitlist`)                                                                                                                                                                                                                                    |
 | 4. Hero              | `features/homepage/components/hero.tsx`, `config/homepage-content.ts`, `public/images/hero/` (product screens, WebP)                                                                                                                                                                                                                                                                                                     |
 | 5. Logo wall         | `features/homepage/components/trusted-by.tsx` (new), `config/approved-organizations.ts` (new, empty until consent), `public/images/organizations/`                                                                                                                                                                                                                                                                       |
-| 6. Product cards     | `features/homepage/components/product-suite.tsx`, `shared/products/config/products.ts` (seven products, key features, Explore destination); a new illustration for the payments product                                                                                                                                                                                                                                  |
+| 6. Product cards     | `features/homepage/components/product-suite.tsx`, `shared/products/config/products.ts` (seven products, key features, Explore destination); the six product photographs from Figma, already in `public/images/products/` via `shared/products/config/product-photographs.ts`, plus the payments product's once replaced                                                                                                  |
 | 7. African realities | `features/homepage/components/african-conditions.tsx`, `config/homepage-content.ts`                                                                                                                                                                                                                                                                                                                                      |
 | 8. Audiences         | `features/homepage/components/built-for.tsx`, `shared/products/config/institutions.ts`                                                                                                                                                                                                                                                                                                                                   |
 | 9. Hub panel         | `features/homepage/components/ecosystem.tsx`                                                                                                                                                                                                                                                                                                                                                                             |
@@ -127,9 +131,10 @@ at 1440 × 900 and 375 × 812 with no console errors and no sideways scroll at
    the contrast tool); the current pages still render, with the new body
    weight. Screenshot of the preview.
 2. **Shared parts** — proof: every part in the table renders on
-   `/control-panel` with its states (hover, focus, error, empty logo wall,
-   reduced motion); keyboard alone opens and closes the Solutions menu and
-   the mobile sheet. Screenshot of the preview.
+   `/control-panel` with its states (linked-card hover and focus, sticky
+   stacking on laptops and a list on phones, checkboxes by keyboard with
+   every ticked value submitted). The Solutions menu and mobile sheet are
+   proved with the header in 3. Screenshot of the preview.
 3. **Header** — proof: on every page the header is sticky, gains its shadow
    after scrolling, the phone opens `tel:`, Join Waitlist goes to
    `/#waitlist`; the mobile menu traps and returns focus.

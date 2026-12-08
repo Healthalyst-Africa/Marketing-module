@@ -124,10 +124,9 @@ decision (2026-12-08) and overrides the Figma file wherever they differ.
 - **Illustrations:** the GitLab-style line artwork in
   `packages/ui/src/illustrations`: a soft disc behind the object, whole-shape
   fills in theme colours, and 2 px outlines drawn over them that stop a few
-  units short of closing. Product cards show their product illustration and
-  audience cards their institution illustration, in place of Figma's
-  photographs. New artwork (for example the payments product) is drawn in the
-  same style.
+  units short of closing. Audience cards show their institution
+  illustration. New artwork is drawn in the same style. Product cards show
+  Figma's photographs (owner decision, 2026-12-08).
 - Illustrations take their colours from theme tokens
   (`illustration-colours.ts`), so they follow the new palette without being
   redrawn.

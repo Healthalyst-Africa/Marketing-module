@@ -46,7 +46,11 @@ export interface DesignControlPanelLogo {
   surfaceClassName: string;
 }
 
-function PreviewSection({
+/**
+ * One titled section of the design system preview. Applications use it to add
+ * their own sections after the built-in ones.
+ */
+export function DesignPreviewSection({
   title,
   description,
   children,
@@ -80,7 +84,7 @@ const BUTTON_SAMPLES = [
 
 /**
  * The design system preview: every colour, type step, corner, shadow, button
- * and logo version, so each can be reviewed before a page uses it. The
+ * and logo version, then any sections the application adds, so each can be reviewed before a page uses it. The
  * application supplies its values; this component only lays them out.
  */
 export function DesignControlPanel({
@@ -93,6 +97,7 @@ export function DesignControlPanel({
   shadows,
   logos,
   brandFieldClassName,
+  children,
 }: {
   title: string;
   description: string;
@@ -104,6 +109,8 @@ export function DesignControlPanel({
   logos: readonly DesignControlPanelLogo[];
   /** Classes for a brand-coloured field, to show the buttons made for it. */
   brandFieldClassName: string;
+  /** Further sections, such as the application's shared parts. */
+  children?: ReactNode;
 }) {
   const fieldIdentifier = useId();
 
@@ -118,7 +125,7 @@ export function DesignControlPanel({
         <ActionLink variant="outline">{websiteLink}</ActionLink>
       </header>
 
-      <PreviewSection
+      <DesignPreviewSection
         title="Logo"
         description="The full logo for headers and footers, the mark alone for small spaces and diagrams."
       >
@@ -139,9 +146,9 @@ export function DesignControlPanel({
             </figure>
           ))}
         </div>
-      </PreviewSection>
+      </DesignPreviewSection>
 
-      <PreviewSection
+      <DesignPreviewSection
         title="Colour"
         description="Each colour has one job. Text colours meet WCAG 2.2 AA on the surfaces they are used on."
       >
@@ -160,9 +167,9 @@ export function DesignControlPanel({
             </ul>
           </div>
         ))}
-      </PreviewSection>
+      </DesignPreviewSection>
 
-      <PreviewSection
+      <DesignPreviewSection
         title="Type"
         description="Young Serif for headings, Inter for everything else. Sizes shrink smoothly from desktop to phone."
       >
@@ -182,9 +189,9 @@ export function DesignControlPanel({
             </li>
           ))}
         </ul>
-      </PreviewSection>
+      </DesignPreviewSection>
 
-      <PreviewSection
+      <DesignPreviewSection
         title="Buttons"
         description="Pills throughout, at least 44 px tall. Gold is the main action on a brand-coloured field."
       >
@@ -245,9 +252,9 @@ export function DesignControlPanel({
             </ActionButton>
           </div>
         </div>
-      </PreviewSection>
+      </DesignPreviewSection>
 
-      <PreviewSection
+      <DesignPreviewSection
         title="Corners and depth"
         description="Rounder as the surface grows. Shadows are soft and green-tinted, never grey."
       >
@@ -269,9 +276,9 @@ export function DesignControlPanel({
             </li>
           ))}
         </ul>
-      </PreviewSection>
+      </DesignPreviewSection>
 
-      <PreviewSection
+      <DesignPreviewSection
         title="Fields"
         description="Persistent labels, helper text and errors linked to the field. These fields send nothing."
       >
@@ -305,7 +312,8 @@ export function DesignControlPanel({
             </FieldError>
           </Field>
         </FieldGroup>
-      </PreviewSection>
+      </DesignPreviewSection>
+      {children}
     </main>
   );
 }

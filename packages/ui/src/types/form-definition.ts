@@ -40,10 +40,37 @@ export interface SelectFormFieldDefinition extends FormFieldBase {
   options: readonly string[];
 }
 
+/** One choice in a group of checkboxes: the submitted value and its label. */
+export interface FormChoiceOption {
+  value: string;
+  label: string;
+}
+
+/**
+ * Any number of choices from a list, each a checkbox. Every ticked option is
+ * submitted under the field's name. `label` is the group's legend.
+ */
+export interface CheckboxGroupFormFieldDefinition extends FormFieldBase {
+  kind: "checkboxGroup";
+  options: readonly FormChoiceOption[];
+  /** Columns from small screens up; phones always show one. */
+  columns?: 1 | 2;
+}
+
+/**
+ * A single checkbox, such as agreeing to receive updates. `label` sits beside
+ * the box; the field submits `"yes"` when ticked and nothing otherwise.
+ */
+export interface CheckboxFormFieldDefinition extends FormFieldBase {
+  kind: "checkbox";
+}
+
 export type FormFieldDefinition =
   | TextFormFieldDefinition
   | TextareaFormFieldDefinition
-  | SelectFormFieldDefinition;
+  | SelectFormFieldDefinition
+  | CheckboxGroupFormFieldDefinition
+  | CheckboxFormFieldDefinition;
 
 /** Related fields presented together, under a visible legend when one is given. */
 export interface FormFieldGroup<

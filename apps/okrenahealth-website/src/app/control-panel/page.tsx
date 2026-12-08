@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DesignControlPanel } from "@okrenahealth/ui/components/design-control-panel";
 import { OkrenaHealthLogo } from "~/components/ui/okrena-health-brand";
+import { SharedPartsPreview } from "~/features/control-panel/components/shared-parts-preview";
 import { DESIGN_COLOUR_GROUPS } from "~/config/design-palettes";
 import {
   DESIGN_CORNERS,
@@ -20,7 +21,7 @@ export default function ControlPanelPage() {
   return (
     <DesignControlPanel
       title="Okrena Health design system"
-      description="Every colour, type step, corner, shadow, button and logo version the website uses, so each can be reviewed before a page uses it. Values are measured from the Figma prototype until the Figma file confirms them."
+      description="Every colour, type step, corner, shadow, button and logo version the website uses, then the shared parts its pages are built from, so each can be reviewed before a page uses it. Values are measured from the Figma prototype until the Figma file confirms them."
       websiteLink={<Link href="/">View website</Link>}
       colourGroups={DESIGN_COLOUR_GROUPS}
       typeSteps={DESIGN_TYPE_STEPS}
@@ -49,6 +50,8 @@ export default function ControlPanelPage() {
           surfaceClassName: "bg-panel",
         },
       ]}
-    />
+    >
+      <SharedPartsPreview />
+    </DesignControlPanel>
   );
 }
