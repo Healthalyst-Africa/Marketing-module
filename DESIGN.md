@@ -187,7 +187,8 @@ social image in `public/brand/` are rendered from it.
   `extraLarge` 56 px), Inter 500 at 15 px, sentence case. Primary: forest
   fill (`variant="default"`). On a brand-coloured field the main action is
   gold with forest text (`variant="accent"`), the second a translucent white
-  outline (`variant="inverseOutline"`). A second action on light is
+  outline (`variant="inverseOutline"`), or text alone where Figma shows it
+  so, as in the hero (`variant="inverseText"`). A second action on light is
   `variant="outline"`; a text action is `variant="link"`. Hover changes the
   fill in 150 ms; focus shows a 2 px ring offset from the edge. Actions use
   `ActionButton`, links that look like buttons `ActionLink`.
@@ -229,6 +230,18 @@ social image in `public/brand/` are rendered from it.
   with reduced motion they are a plain list.
 - **Logo wall.** Named logos in a grid under a quiet label; absent from the
   page while the list is empty.
+- **Hero.** Figma's content with bamboohr.com's finish. On the hero green,
+  soft beams of light fall from both top corners (`LightRaysIllustration`)
+  and the field ends in a sweep, low on the left and rising to the right,
+  not a straight line. The Young Serif heading "A better way to deliver
+  healthcare.", the lede, the gold Join Waitlist pill (to `/#waitlist`) and
+  Explore Products as white text (to `/#products`), both 56 px tall and full
+  width on phones. Below them the five product screens from Figma float as
+  separate cards (`MarketingFloatingScreens`): rounded, with a soft deep
+  shadow, at different heights, overlapping a little, the consultation
+  screen in front. 40 % of the group rests on the white page. The group is
+  at most 1200 px wide and never under 672 px; on phones it is cropped and
+  the consultation screen is centred.
 - **Header.** As in Figma, but spanning the full screen width like
   bamboohr.com (20 px side margins on phones, 32 px on tablets, 48 px from
   1280 px): white, sticky, 64 px tall on phones and 72 px from

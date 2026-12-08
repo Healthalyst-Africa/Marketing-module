@@ -5,24 +5,60 @@ import { SOLUTION_GROUPS } from "~/shared/products/config/solution-groups";
  * headings, ledes and labels are drafts awaiting approval; the facts come
  * from approved content.
  */
+/** The hero, worded as in the Figma design. */
 export const HOMEPAGE_HERO_CONTENT = {
-  headingLead: "Digital infrastructure for",
-  /** Shown instead of the rotation under reduced motion. */
-  stillWord: "African healthcare",
-  spokenEnding:
-    "hospitals, laboratories, pharmacies, dental practices, imaging centres and medical suppliers",
-  lede: "Purpose-built products that run the daily work of the institutions delivering care across Africa.",
-  /** Beside Get started, which uses the shared sign-up label. */
-  secondaryAction: "Talk to our team",
-  /** Each institution type and the photograph shown behind it. */
-  slides: [
-    { word: "hospitals", source: "/images/hero-hospital.webp" },
-    { word: "laboratories", source: "/images/hero-laboratory.webp" },
-    { word: "pharmacies", source: "/images/hero-pharmacy.webp" },
-    { word: "dental practices", source: "/images/hero-dental.webp" },
-    { word: "imaging centres", source: "/images/hero-imaging.webp" },
-    { word: "medical suppliers", source: "/images/hero-supply.webp" },
-  ],
+  identifier: "hero",
+  heading: "A better way to deliver healthcare.",
+  lede: "Okrena Health brings your everyday healthcare operations together, making it easier to manage patients, coordinate care and stay connected with technology that keeps working even when the internet doesn't. Together, we're building a healthier, more connected Africa.",
+  /** Beside Join Waitlist, which the header shares. */
+  exploreAction: {
+    label: "Explore Products",
+    destination: "/#products",
+  },
+  /**
+   * The product screens from Figma, cut into separate cards and laid out as
+   * floating layers. Positions are percentages of a 1200 × 640 stage; the
+   * consultation screen sits in front.
+   */
+  productScreens: {
+    stageAspectRatio: 1200 / 640,
+    /** The consultation screen's middle, kept centred on phones. */
+    focus: 0.345,
+    label:
+      "Okrena Health product screens: registering a patient, a consultation with triage observations, the day's appointments, vital signs and team management.",
+    screens: [
+      {
+        source: "/images/hero/patient-registration.webp",
+        width: 448,
+        height: 1074,
+        position: { left: 3.5, top: 18, width: 16, layer: 2 },
+      },
+      {
+        source: "/images/hero/consultation-triage.webp",
+        width: 874,
+        height: 1074,
+        position: { left: 17.5, top: 4, width: 34, layer: 5 },
+      },
+      {
+        source: "/images/hero/appointments.webp",
+        width: 1068,
+        height: 509,
+        position: { left: 49.5, top: 0, width: 38, layer: 3 },
+      },
+      {
+        source: "/images/hero/vital-signs.webp",
+        width: 498,
+        height: 530,
+        position: { left: 53.5, top: 30, width: 20, layer: 4 },
+      },
+      {
+        source: "/images/hero/team-management.webp",
+        width: 539,
+        height: 530,
+        position: { left: 75.5, top: 36, width: 21, layer: 3 },
+      },
+    ],
+  },
 } as const;
 
 export const HOMEPAGE_BUILT_FOR_LABEL =

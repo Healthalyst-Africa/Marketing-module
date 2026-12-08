@@ -77,20 +77,13 @@ encoded as WebP with the existing Sharp dependency. Licence:
 attribution required, no endorsement implied. None of them depicts
 Okrena Health staff, customers, offices or products.
 
-### Hero backgrounds (one per institution type)
+### Hero backgrounds (removed 8 December 2026)
 
-Decorative backgrounds behind the hero's rotating word (empty alternative
-text; the heading carries the meaning), 2000 × 1125 (16:9), under a
-brand-colour wash.
-
-| Asset                  | Word              | Crop from the original                                                                                                     | Source and photographer                                                                                                                                                         |
-| ---------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `hero-hospital.webp`   | hospitals         | 2400 × 1350 from y 125                                                                                                     | [RDNE Stock project, Pexels](https://www.pexels.com/photo/a-doctor-reading-a-document-6129198/)                                                                                 |
-| `hero-laboratory.webp` | laboratories      | 2000 × 1125 from y 450 (close-up)                                                                                          | [cottonbro studio, Pexels](https://www.pexels.com/photo/a-woman-looking-through-a-microscope-5721681/)                                                                          |
-| `hero-pharmacy.webp`   | pharmacies        | 2000 × 1125 from y 104                                                                                                     | [Ninthgrid, Pexels](https://www.pexels.com/photo/african-customers-shopping-in-lagos-pharmacy-30678215/) (Lagos)                                                                |
-| `hero-dental.webp`     | dental practices  | full frame                                                                                                                 | [Shedrack Salami, Pexels](https://www.pexels.com/photo/dentist-in-medical-uniform-curing-patient-teeth-in-clinic-16903641/) (Lagos clinic; the patient's face is mostly hidden) |
-| `hero-imaging.webp`    | imaging centres   | 2400 × 1350 from y 125                                                                                                     | [Tima Miroshnichenko, Pexels](https://www.pexels.com/photo/a-woman-operating-the-machine-6234990/)                                                                              |
-| `hero-supply.webp`     | medical suppliers | 1850 × 1040 from x 160, y 560, below the original's retailer signs (Walmart, Sams Mexico), so no third-party brand appears | [EqualStock IN, Pexels](https://www.pexels.com/photo/warehouse-worker-organizing-inventory-shelves-31112251/)                                                                   |
+Six backgrounds behind the old rotating hero, one per institution type
+(`hero-hospital`, `hero-laboratory`, `hero-pharmacy`, `hero-dental`,
+`hero-imaging` and `hero-supply`, all Pexels). The Figma hero replaced them
+(see "Hero product screens" below) and the files were deleted. The sources
+are still listed where crops of them remain in use.
 
 ### Section photographs
 
@@ -100,7 +93,7 @@ brand-colour wash.
 | `doctors-discussing.webp`       | 1600 × 1067, 93,600 | "Why Okrena Health", closing band | [Tima Miroshnichenko, Pexels](https://www.pexels.com/photo/men-in-white-coat-standing-beside-woman-in-white-coat-5452189/) |
 
 The Lagos pharmacy photograph shows customers, not pharmacy staff. "Why
-Okrena Health" also shows `hero-dental.webp` (infrastructure) and
+Okrena Health" also showed `hero-dental.webp` (infrastructure) and
 `clinician-tablet.webp` (security). The portrait crops made
 for the earlier three-photograph hero were removed with it.
 
@@ -193,3 +186,25 @@ openly licensed photographs instead of illustrations.
 not recorded above. The about-section alternative text and the Pexels entry
 for `clinical-team.webp` describe different scenes. Record the source, licence
 and photographer for both, or replace them, before release.
+
+## Hero product screens — 8 December 2026
+
+Five WebP cards in `public/images/hero/`, cut with the existing Sharp
+dependency from the "Transparent Healthcare Dashboard Cards" image on the
+Figma landing page (exported at 2×, 2492 × 1104). Each crop starts 12 px
+inside the card's grey border, which the page replaces with rounded corners
+and a shadow; quality 86.
+
+| File                        | Size, bytes        |
+| --------------------------- | ------------------ |
+| `patient-registration.webp` | 448 × 1074, 27,886 |
+| `consultation-triage.webp`  | 874 × 1074, 58,036 |
+| `appointments.webp`         | 1068 × 509, 26,306 |
+| `vital-signs.webp`          | 498 × 530, 17,170  |
+| `team-management.webp`      | 539 × 530, 21,448  |
+
+They are mock-ups of product screens. The people named in them (Usman Hassan
+and three staff members) are invented sample data, not patients or staff.
+Like the product card photographs, they look AI-generated: one label reads
+"Retnitched record". Replace them with real product screenshots, using
+sample data only, when the designer supplies them.
