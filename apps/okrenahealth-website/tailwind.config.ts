@@ -103,8 +103,8 @@ const tailwindConfiguration = {
         // Young Serif for headings; Inter for everything else.
         serif: ["var(--font-heading)", "Georgia", "serif"],
         mono: ["var(--font-sans)"],
-        // Roboto Medium for phone numbers, as in the Figma design.
-        numeric: ["var(--font-numeric)", "var(--font-sans)", "sans-serif"],
+        // JetBrains Mono for phone numbers.
+        numeric: ["var(--font-numeric)", "ui-monospace", "monospace"],
       },
       /**
        * The type scale from DESIGN.md. Each step shrinks smoothly from its
