@@ -229,7 +229,12 @@ social image in `public/brand/` are rendered from it.
   16 px lower than the last, so they stack while scrolling; on phones and
   with reduced motion they are a plain list.
 - **Logo wall.** Named logos in a grid under a quiet label; absent from the
-  page while the list is empty.
+  page while the list is empty. On the homepage it follows the hero: a
+  centred `h2` in the label step and muted colour, "Healthcare
+  organisations working with Okrena Health" (a draft), then the logos, two
+  across on phones, three on tablets, five from laptops. The list is
+  `APPROVED_ORGANIZATIONS` and holds an organisation only once it has
+  agreed to appear, so for now the section does not render.
 - **Hero.** Figma's content with bamboohr.com's finish. On the hero green,
   faint concentric arcs rise from below (`RadiantArcsIllustration`), as in
   Figma, and the field ends in a sweep, low on the left and rising to the right,

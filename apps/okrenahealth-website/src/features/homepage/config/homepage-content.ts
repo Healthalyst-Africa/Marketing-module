@@ -220,6 +220,15 @@ export const HOMEPAGE_HERO_CONTENT = {
   },
 } as const;
 
+/**
+ * The logo wall after the hero, shown only with approved organisations. The
+ * heading is a draft: it claims no more than that these organisations work
+ * with the company, which their agreement confirms.
+ */
+export const HOMEPAGE_TRUSTED_BY_CONTENT = {
+  heading: "Healthcare organisations working with Okrena Health",
+} as const;
+
 export const HOMEPAGE_BUILT_FOR_LABEL =
   "Built for the institutions that deliver care";
 
