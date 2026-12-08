@@ -141,7 +141,7 @@ export function MarketingNavigation({
   secondaryAction?: ReactElement;
   /**
    * An optional `tel:` link whose text is the number. It sits before the
-   * actions with a phone icon and the Nigerian flag; on phones only the icons
+   * actions with the Nigerian flag and a phone icon; on phones only the icons
    * show, and the number stays its accessible name.
    */
   phoneLink?: ReactElement<{ className?: string; children?: ReactNode }>;
@@ -292,11 +292,11 @@ export function MarketingNavigation({
               ),
               children: (
                 <>
-                  <PhoneIcon aria-hidden="true" className="size-[18px]" />
                   <NigeriaFlagIcon
                     aria-hidden="true"
                     className="h-auto w-5 shrink-0"
                   />
+                  <PhoneIcon aria-hidden="true" className="size-[18px]" />
                   <span className="sr-only md:not-sr-only">
                     {phoneLink.props.children}
                   </span>
@@ -403,11 +403,11 @@ export function MarketingNavigation({
                     ),
                     children: (
                       <>
-                        <PhoneIcon aria-hidden="true" className="size-[18px]" />
                         <NigeriaFlagIcon
                           aria-hidden="true"
                           className="h-auto w-5 shrink-0"
                         />
+                        <PhoneIcon aria-hidden="true" className="size-[18px]" />
                         {phoneLink.props.children}
                       </>
                     ),
