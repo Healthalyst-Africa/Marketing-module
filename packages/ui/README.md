@@ -121,8 +121,8 @@ Dedicated visual components built from the primitives. Private helpers of one co
   title and description, up to three columns)
 - `@okrenahealth/ui/components/marketing-audience-grid` (tinted cards, each a
   line illustration and a label, optionally linked)
-- `@okrenahealth/ui/components/marketing-product-stack` (product cards that
-  stack while scrolling on laptops and form a list on phones and with reduced
+- `@okrenahealth/ui/components/marketing-product-stack` (product cards with a
+  photograph beside the text, that stack while scrolling on laptops and form a list on phones and with reduced
   motion)
 - `@okrenahealth/ui/components/marketing-logo-wall` (named logos in a grid;
   renders nothing for an empty list)

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ConfigurationIcon,
@@ -26,7 +27,6 @@ import { LaboratoryIllustration } from "@okrenahealth/ui/illustrations/laborator
 import { MedicalSupplyIllustration } from "@okrenahealth/ui/illustrations/medical-supply-illustration";
 import { PharmacyIllustration } from "@okrenahealth/ui/illustrations/pharmacy-illustration";
 import type { FormFieldGroup } from "@okrenahealth/ui/types/form-definition";
-import { PRODUCT_ILLUSTRATIONS_BY_NAME } from "~/shared/products/config/product-illustrations";
 import { PRODUCTS } from "~/shared/products/config/products";
 
 const SAMPLE_FEATURES = [
@@ -112,11 +112,25 @@ const SAMPLE_AUDIENCES = [
   },
 ] as const;
 
+/** Sample photographs from the current site, until Figma's are exported. */
+const SAMPLE_PRODUCT_PHOTOGRAPHS: Readonly<Record<string, string>> = {
+  HealthSchedule: "/images/hero-hospital.webp",
+  LabConnect: "/images/hero-laboratory.webp",
+  PharmaDesk: "/images/hero-pharmacy.webp",
+};
+
 const SAMPLE_PRODUCTS = PRODUCTS.slice(0, 3).map((product) => ({
   name: product.name,
   summary: product.supportingHeadline,
   features: product.capabilities.slice(0, 4),
-  illustration: PRODUCT_ILLUSTRATIONS_BY_NAME[product.name],
+  image: (
+    <Image
+      src={SAMPLE_PRODUCT_PHOTOGRAPHS[product.name] ?? ""}
+      alt=""
+      fill
+      sizes="(min-width: 1024px) 480px, 100vw"
+    />
+  ),
   exploreLink: <Link href="/contact">Explore {product.name}</Link>,
 }));
 
@@ -229,7 +243,7 @@ export function SharedPartsPreview() {
 
       <DesignPreviewSection
         title="Product stack"
-        description="Product cards that stack as you scroll on laptops and sit one after another on phones and with reduced motion."
+        description="Product cards with a photograph on the left that stack as you scroll on laptops and sit one after another on phones and with reduced motion."
       >
         <MarketingProductStack
           label="Sample products"

@@ -28,9 +28,10 @@ site never shows half of the new page.
   glyph at 1.75 stroke. Illustrations keep the GitLab-style line artwork in
   `packages/ui/src/illustrations` (a soft disc, whole-shape fills, open
   outlines that stop short of closing). Where the Figma design shows tinted
-  icon squares or product photographs, the site uses these instead: product
-  cards carry their product illustration, audience cards their institution
-  illustration. New artwork is drawn in the same style.
+  icon squares, the site uses these instead: audience cards carry their
+  institution illustration. New artwork is drawn in the same style. Product
+  cards are the exception: they show Figma's photographs (owner decision,
+  2026-12-08).
 - **Placeholder logo.** Until the Figma logo SVGs arrive (see Blocked
   inputs), the logo is a hand-built SVG traced from the prototype: one file
   to swap.
@@ -50,6 +51,7 @@ These do not block pull requests 1–3 but do block the sections named.
 | Figma connector authorised (`/mcp`), to confirm values     | 1         | Product owner   |
 | Logo SVGs: lockup, mark, light and dark                    | 1 (swap)  | Product owner   |
 | Hero product screens exported from Figma                   | 4         | Designer        |
+| Product card photographs exported from Figma               | 6         | Designer        |
 | Consent from the ten organisations, and their logo files   | 5         | Company owner   |
 | Payments product name (OkrenaWallet or HealthPay)          | 6, 9, 10  | Product owner   |
 | "DentaFlow" (current site) or "DentalFlow" (Figma)         | 6, 9, 10  | Product owner   |
@@ -83,21 +85,21 @@ Built as grids and stacks rather than one file per card, so each section
 passes a list. The header, footer, closing band and hub change in their own
 section pull requests (3, 11, 11 and 9), so existing pages change once.
 
-| File                                                                     | Change                                                                                            |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| `components/marketing-section-heading.tsx` (new)                         | Section heading in Young Serif with optional lede; centred or split; default or inverse tone      |
-| `components/marketing-surface-card.tsx` (new)                            | Raised, flat or panel card; as a link, the hover lift and focus ring                              |
-| `components/marketing-dark-panel.tsx` (new)                              | Rounded forest panel with an optional decoration layer                                            |
-| `components/marketing-feature-grid.tsx` (new)                            | Ringed icon (the kept `MarketingIconBadge`), title, description; three columns                    |
-| `components/marketing-audience-grid.tsx` (new)                           | Tinted cards, each with a line illustration and label, optionally linked; five columns            |
-| `components/marketing-product-stack.tsx` (new)                           | Product cards: illustration, panel, key features, Explore link; sticky stacking, a list on phones |
-| `components/marketing-logo-wall.tsx` (new)                               | Grid of named logos; renders nothing for an empty list                                            |
-| `primitives/checkbox.tsx` (new, from the shadcn registry)                | For the products-of-interest group and the updates box                                            |
-| `types/form-definition.ts`, `components/dynamic-form-fields.tsx`         | `checkboxGroup` and `checkbox` field kinds, 44 px rows, linked guidance and errors                |
-| `forms/form-field-validation.ts`, `components/marketing-contact.tsx`     | A required group fails with none ticked; every ticked value is submitted, separated by commas     |
-| `components/design-control-panel.tsx`                                    | Takes further sections; `DesignPreviewSection` exported                                           |
-| `apps/okrenahealth-website/src/features/control-panel/components/` (new) | `shared-parts-preview.tsx`: every part above with sample content                                  |
-| `DESIGN.md`, `packages/ui/README.md`                                     | List the new parts                                                                                |
+| File                                                                     | Change                                                                                          |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `components/marketing-section-heading.tsx` (new)                         | Section heading in Young Serif with optional lede; centred or split; default or inverse tone    |
+| `components/marketing-surface-card.tsx` (new)                            | Raised, flat or panel card; as a link, the hover lift and focus ring                            |
+| `components/marketing-dark-panel.tsx` (new)                              | Rounded forest panel with an optional decoration layer                                          |
+| `components/marketing-feature-grid.tsx` (new)                            | Ringed icon (the kept `MarketingIconBadge`), title, description; three columns                  |
+| `components/marketing-audience-grid.tsx` (new)                           | Tinted cards, each with a line illustration and label, optionally linked; five columns          |
+| `components/marketing-product-stack.tsx` (new)                           | Product cards: photograph, panel, key features, Explore link; sticky stacking, a list on phones |
+| `components/marketing-logo-wall.tsx` (new)                               | Grid of named logos; renders nothing for an empty list                                          |
+| `primitives/checkbox.tsx` (new, from the shadcn registry)                | For the products-of-interest group and the updates box                                          |
+| `types/form-definition.ts`, `components/dynamic-form-fields.tsx`         | `checkboxGroup` and `checkbox` field kinds, 44 px rows, linked guidance and errors              |
+| `forms/form-field-validation.ts`, `components/marketing-contact.tsx`     | A required group fails with none ticked; every ticked value is submitted, separated by commas   |
+| `components/design-control-panel.tsx`                                    | Takes further sections; `DesignPreviewSection` exported                                         |
+| `apps/okrenahealth-website/src/features/control-panel/components/` (new) | `shared-parts-preview.tsx`: every part above with sample content                                |
+| `DESIGN.md`, `packages/ui/README.md`                                     | List the new parts                                                                              |
 
 ### 3–11. Sections
 
@@ -106,7 +108,7 @@ section pull requests (3, 11, 11 and 9), so existing pages change once.
 | 3. Header            | `features/site-navigation/components/site-header.tsx`, `config/site-navigation.ts` (Solutions, About, Contact us, phone from `config/company-phone.ts`, Join Waitlist → `/#waitlist`)                                                                                                                                                                                                                                    |
 | 4. Hero              | `features/homepage/components/hero.tsx`, `config/homepage-content.ts`, `public/images/hero/` (product screens, WebP)                                                                                                                                                                                                                                                                                                     |
 | 5. Logo wall         | `features/homepage/components/trusted-by.tsx` (new), `config/approved-organizations.ts` (new, empty until consent), `public/images/organizations/`                                                                                                                                                                                                                                                                       |
-| 6. Product cards     | `features/homepage/components/product-suite.tsx`, `shared/products/config/products.ts` (seven products, key features, Explore destination); a new illustration for the payments product                                                                                                                                                                                                                                  |
+| 6. Product cards     | `features/homepage/components/product-suite.tsx`, `shared/products/config/products.ts` (seven products, key features, Explore destination); the seven product photographs from Figma (WebP) in `public/images/products/`                                                                                                                                                                                                 |
 | 7. African realities | `features/homepage/components/african-conditions.tsx`, `config/homepage-content.ts`                                                                                                                                                                                                                                                                                                                                      |
 | 8. Audiences         | `features/homepage/components/built-for.tsx`, `shared/products/config/institutions.ts`                                                                                                                                                                                                                                                                                                                                   |
 | 9. Hub panel         | `features/homepage/components/ecosystem.tsx`                                                                                                                                                                                                                                                                                                                                                                             |

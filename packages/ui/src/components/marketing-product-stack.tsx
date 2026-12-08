@@ -8,14 +8,19 @@ import { ArrowRightIcon, CapabilityIcon } from "@okrenahealth/icons";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
-/** One product as a card: illustration, name, summary, features and a link. */
+/** One product as a card: photo, name, summary, features and a link. */
 export interface MarketingProduct {
   name: string;
   summary: string;
   /** Three to five short features, each a phrase. */
   features: readonly string[];
-  /** An illustration from `@okrenahealth/ui/illustrations`. */
-  illustration: ReactNode;
+  /**
+   * A photograph of the product in use, such as a Next.js `Image` with
+   * `fill`. It covers the card's media half and is cropped to fit, so keep
+   * the subject near the centre. Give it alternative text that adds to the
+   * card, or empty text if it only sets the scene.
+   */
+  image: ReactNode;
   /**
    * Where "Explore" goes, such as a Next.js `Link` whose text names the
    * product ("Explore DentalFlow"). An arrow is added after the text.
@@ -35,11 +40,8 @@ function MarketingProductCard({
 }) {
   return (
     <article className="grid overflow-hidden rounded-card-large border border-border bg-card shadow-raised lg:min-h-[26rem] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-      <div
-        aria-hidden="true"
-        className="flex items-center justify-center bg-accent-subtle p-8 sm:p-10 [&>svg]:size-36 sm:[&>svg]:size-44 lg:[&>svg]:size-52"
-      >
-        {product.illustration}
+      <div className="relative aspect-[4/3] bg-accent-subtle sm:aspect-[16/9] lg:aspect-auto [&>img]:absolute [&>img]:inset-0 [&>img]:size-full [&>img]:object-cover">
+        {product.image}
       </div>
       <div className="flex flex-col bg-secondary p-6 sm:p-8 lg:p-10">
         <h3 className="font-serif text-card-title font-normal text-ink">

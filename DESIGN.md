@@ -156,9 +156,9 @@ style stays, wherever the Figma file differs.
   fills in theme colours, and 2 px outlines drawn over them that stop a few
   units short of closing. They take their colours from theme tokens
   (`illustration-colours.ts`), so they follow the palette without being
-  redrawn. Product cards show their product illustration and audience cards
-  their institution illustration, in place of Figma's photographs. New
-  artwork is drawn in the same style.
+  redrawn. Audience cards show their institution illustration in place of Figma's
+  icon squares. New artwork is drawn in the same style. Product cards are the
+  one place for photographs, as in Figma.
 
 ## Logo
 
@@ -214,7 +214,8 @@ social image in `public/brand/` are rendered from it.
   the same hue's 800 step, every pair above 6:1. The illustration's disc turns
   white; 80 px illustration, label below. Five columns on laptops, two on
   phones.
-- **Product stack.** Each card: illustration on the accent tint on the left,
+- **Product stack.** Each card: a photograph of the product in use filling
+  the left half (cropped to fit; 4:3 above the text on phones),
   the panel on the right with the name in Young Serif, a summary, "Key
   features" with green ticks and an outline "Explore" pill with an arrow.
   From laptops up the cards pin under the header, each 16 px lower than the
