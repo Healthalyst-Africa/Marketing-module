@@ -6,6 +6,15 @@
   :root {
     --radius: 0.25rem;
     color-scheme: light;
+    /* The sticky header's height: product cards pin below it, and jumps to
+       a section stop clear of it. */
+    --site-header-height: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --site-header-height: 4.5rem;
+    }
   }
 
   * {
@@ -14,6 +23,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--site-header-height) + 1rem);
   }
 
   /* Body text is regular (400) in the warm copy colour. Headings inherit

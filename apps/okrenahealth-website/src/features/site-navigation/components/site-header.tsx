@@ -11,12 +11,13 @@ import {
   BRAND_HEADER_ROUTES,
   NAVIGATION_LINKS,
   SOLUTIONS_MENU_CONTENT,
+  WAITLIST_ACTION,
 } from "~/features/site-navigation/config/site-navigation";
 import { INSTITUTIONS } from "~/shared/products/config/institutions";
 import {
-  ORGANIZATION_APP_ACTIONS,
-  ORGANIZATION_APP_ROUTES,
-} from "~/config/organization-app";
+  COMPANY_PHONE_DESTINATION,
+  COMPANY_PHONE_LOCAL_NUMBER,
+} from "~/config/company-phone";
 import { SITE_ROUTES } from "~/config/routes";
 import { scrollToSamePageSection } from "~/shared/navigation/utilities/scroll-to-same-page-section";
 import { SOLUTION_GROUPS } from "~/shared/products/config/solution-groups";
@@ -108,15 +109,22 @@ export default function SiteHeader() {
           </Link>
         ),
       }))}
-      primaryAction={
-        <a href={ORGANIZATION_APP_ROUTES.signUp}>
-          {ORGANIZATION_APP_ACTIONS.signUpLabel}
-        </a>
+      phoneLink={
+        <a href={COMPANY_PHONE_DESTINATION}>{COMPANY_PHONE_LOCAL_NUMBER}</a>
       }
-      secondaryAction={
-        <a href={ORGANIZATION_APP_ROUTES.signIn}>
-          {ORGANIZATION_APP_ACTIONS.signInLabel}
-        </a>
+      primaryAction={
+        <Link
+          href={WAITLIST_ACTION.destination}
+          onClick={(clickEvent) =>
+            scrollToSamePageSection(
+              clickEvent,
+              WAITLIST_ACTION.destination,
+              currentPath
+            )
+          }
+        >
+          {WAITLIST_ACTION.label}
+        </Link>
       }
     />
   );

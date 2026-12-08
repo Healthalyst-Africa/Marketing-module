@@ -224,8 +224,17 @@ social image in `public/brand/` are rendered from it.
   with reduced motion they are a plain list.
 - **Logo wall.** Named logos in a grid under a quiet label; absent from the
   page while the list is empty.
-- **Still to land** with their sections: header (3), hub diagram (9), closing
-  band and footer (11).
+- **Header.** As in Figma: white, sticky, 64 px tall on phones and 72 px from
+  tablets (`--site-header-height`). The logo, then Solutions, About and
+  Contact us beside it; on the right the phone number with a phone icon (a
+  `tel:` link, shown as dialled in Nigeria) and the forest Join Waitlist pill,
+  which goes to `/#waitlist`. A 1 px edge at rest; the header shadow once the
+  page scrolls. On phones the bar keeps the logo, a 44 px phone icon and the
+  menu button; the menu sheet holds Solutions, the links, the phone number and
+  Join Waitlist, keeps focus inside while open and returns it to the button.
+  Jumps to a section stop clear of the header (`scroll-padding-top`).
+- **Still to land** with their sections: hub diagram (9), closing band and
+  footer (11).
 
 ## Rules this replaces
 
@@ -261,8 +270,8 @@ colours and type.
 #### Inner page with a task (contact page)
 
 ```
-white site header: wordmark, Solutions, About, FAQ, Contact us,
-                   Sign in (outline), Get started (filled)
+white site header: logo, Solutions, About, Contact us,
+                   phone number, Join Waitlist (filled)
 
 ╭────────────────────────────────────────────────────────────────────╮
 │ Contact us                 ← display, white on forest green        │
