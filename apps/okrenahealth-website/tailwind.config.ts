@@ -103,6 +103,8 @@ const tailwindConfiguration = {
         // Young Serif for headings; Inter for everything else.
         serif: ["var(--font-heading)", "Georgia", "serif"],
         mono: ["var(--font-sans)"],
+        // JetBrains Mono for phone numbers.
+        numeric: ["var(--font-numeric)", "ui-monospace", "monospace"],
       },
       /**
        * The type scale from DESIGN.md. Each step shrinks smoothly from its

@@ -90,6 +90,11 @@ class serves every width.
 | Label      | `text-label`      | 15 px           | 1.4         | Inter 500    | Buttons, navigation, field labels |
 | Small      | `text-small`      | 14 px           | 1.5         | Inter 400    | Helper text, legal, the footer    |
 
+Phone numbers are set in JetBrains Mono Medium (`font-numeric`), a
+monospaced, terminal-style face, at 15 px in the brand colour, so a number
+reads clearly digit by digit (chosen over Figma's Roboto). Numbers are
+written as dialled in Nigeria, grouped with hyphens: 0813-618-7042.
+
 Headings use −0.01em tracking, sentence case and at most 20 words. Colour
 names never repeat a type step's name, because both use the `text-` prefix
 (the body colour is `copy` for that reason).
@@ -224,8 +229,19 @@ social image in `public/brand/` are rendered from it.
   with reduced motion they are a plain list.
 - **Logo wall.** Named logos in a grid under a quiet label; absent from the
   page while the list is empty.
-- **Still to land** with their sections: header (3), hub diagram (9), closing
-  band and footer (11).
+- **Header.** As in Figma, but spanning the full screen width like
+  bamboohr.com (20 px side margins on phones, 32 px on tablets, 48 px from
+  1280 px): white, sticky, 64 px tall on phones and 72 px from
+  tablets (`--site-header-height`). The logo, then Solutions, About and
+  Contact us beside it; on the right the phone number after the Nigerian flag and a phone icon (a
+  `tel:` link, shown as dialled in Nigeria) and the forest Join Waitlist pill,
+  which goes to `/#waitlist`. A 1 px edge at rest; the header shadow once the
+  page scrolls. On phones the bar keeps the logo, a 44 px phone icon and the
+  menu button; the menu sheet holds Solutions, the links, the phone number and
+  Join Waitlist, keeps focus inside while open and returns it to the button.
+  Jumps to a section stop clear of the header (`scroll-padding-top`).
+- **Still to land** with their sections: hub diagram (9), closing band and
+  footer (11).
 
 ## Rules this replaces
 
@@ -261,8 +277,8 @@ colours and type.
 #### Inner page with a task (contact page)
 
 ```
-white site header: wordmark, Solutions, About, FAQ, Contact us,
-                   Sign in (outline), Get started (filled)
+white site header: logo, Solutions, About, Contact us,
+                   phone number, Join Waitlist (filled)
 
 ╭────────────────────────────────────────────────────────────────────╮
 │ Contact us                 ← display, white on forest green        │

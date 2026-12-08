@@ -10,12 +10,17 @@ import type {
  */
 export const BRAND_HEADER_ROUTES: readonly string[] = [];
 
-/** Header links shown after the Solutions menu. */
+/** Header links shown after the Solutions menu, as in the Figma design. */
 export const NAVIGATION_LINKS: NavigationLink[] = [
   { label: "About", destination: SITE_ROUTES.about },
-  { label: "FAQ", destination: `${SITE_ROUTES.home}#faq` },
   { label: "Contact us", destination: SITE_ROUTES.contact },
 ];
+
+/** The header's main action: the waitlist section on the homepage. */
+export const WAITLIST_ACTION = {
+  label: "Join Waitlist",
+  destination: `${SITE_ROUTES.home}#waitlist`,
+} as const;
 
 /** The header's Solutions menu, listing products by the institution they serve. */
 export const SOLUTIONS_MENU_CONTENT = {

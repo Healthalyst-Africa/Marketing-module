@@ -48,9 +48,11 @@ Dedicated visual components built from the primitives. Private helpers of one co
 - `@okrenahealth/ui/components/brand-lockup` (a logo: the mark with the name
   as live text, or the mark alone, announced once by its accessible name)
 - `@okrenahealth/ui/components/marketing-section`
-- `@okrenahealth/ui/components/marketing-navigation` (sticky header; the
-  Solutions panel spans the screen and rolls down to open and up to close;
-  menu items take an `illustration`, shown at 48 px, or an `icon`)
+- `@okrenahealth/ui/components/marketing-navigation` (sticky header at
+  `--site-header-height`, with a shadow once the page scrolls; the Solutions
+  panel spans the screen and rolls down to open and up to close; menu items
+  take an `illustration`, shown at 48 px, or an `icon`; an optional
+  `phoneLink` shows a phone icon and the number, icon only on phones)
 - `@okrenahealth/ui/components/marketing-faq`
 - `@okrenahealth/ui/components/marketing-contact`
 - `@okrenahealth/ui/components/marketing-footer`

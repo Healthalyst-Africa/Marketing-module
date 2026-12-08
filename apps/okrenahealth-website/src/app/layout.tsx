@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type React from "react";
-import { Inter, Young_Serif } from "next/font/google";
+import { Inter, JetBrains_Mono, Young_Serif } from "next/font/google";
 import { WEBSITE_THEME_STYLES } from "~/config/design-palettes";
 import "@okrenahealth/ui/styles.css";
 import "./globals.css";
@@ -11,6 +11,15 @@ const interFont = Inter({
   subsets: ["latin"],
   axes: ["opsz"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+// JetBrains Mono sets phone numbers: a monospaced, terminal-style face whose
+// figures are clear and even, so a number reads digit by digit.
+const numericFont = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: "500",
+  variable: "--font-numeric",
   display: "swap",
 });
 
@@ -88,7 +97,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${interFont.variable} ${headingFont.variable}`}
+      className={`${interFont.variable} ${headingFont.variable} ${numericFont.variable}`}
     >
       <head>
         <style id="website-palette-tokens">{WEBSITE_THEME_STYLES}</style>
