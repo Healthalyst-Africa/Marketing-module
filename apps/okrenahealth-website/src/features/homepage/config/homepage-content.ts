@@ -19,10 +19,10 @@ export const HOMEPAGE_HERO_CONTENT = {
    * HealthSchedule's screens as floating cards: four close-up screenshots
    * with sample data, and the vital-signs and registration forms drawn in
    * code, filling themselves in with invented sample values. Positions are
-   * percentages of a 1200 × 600 stage; `aspectRatio` is each card's shape.
+   * percentages of a 1200 × 660 stage; `aspectRatio` is each card's shape.
    */
   productScreens: {
-    aspectRatio: 1200 / 600,
+    aspectRatio: 1200 / 660,
     /** Kept centred on phones: the overview's middle. */
     focus: 0.48,
     label:
@@ -34,7 +34,7 @@ export const HOMEPAGE_HERO_CONTENT = {
         width: 1412,
         height: 602,
         widthInCard: 160,
-        position: { left: 0, top: 2, width: 30, layer: 1 },
+        position: { left: 0, top: 9, width: 28, layer: 1 },
       },
       {
         kind: "screenshot",
@@ -43,12 +43,12 @@ export const HOMEPAGE_HERO_CONTENT = {
         height: 793,
         /** Over 100 shows the picture larger than its card, cropped. */
         widthInCard: 100,
-        position: { left: 22, top: 6, width: 52, layer: 3 },
+        position: { left: 20, top: 4, width: 50, layer: 3 },
       },
       {
         kind: "form",
         aspectRatio: 0.74,
-        position: { left: 75.5, top: 0, width: 24.5, layer: 4 },
+        position: { left: 74.5, top: 0, width: 25.5, layer: 4 },
         form: {
           title: "Register a patient",
           isTitleProminent: true,
@@ -111,7 +111,7 @@ export const HOMEPAGE_HERO_CONTENT = {
         width: 1007,
         height: 390,
         widthInCard: 110,
-        position: { left: 28, top: 68, width: 32, layer: 5 },
+        position: { left: 48, top: 63, width: 26, layer: 5 },
       },
       {
         kind: "screenshot",
@@ -119,34 +119,54 @@ export const HOMEPAGE_HERO_CONTENT = {
         width: 1413,
         height: 412,
         widthInCard: 150,
-        position: { left: 62, top: 67, width: 34, layer: 5 },
+        position: { left: 75.5, top: 69, width: 24.5, layer: 5 },
       },
       {
         kind: "form",
-        aspectRatio: 1,
-        position: { left: 0, top: 45, width: 24, layer: 6 },
+        /** The product's own width: three columns, every field. */
+        aspectRatio: 1.82,
+        position: { left: 0, top: 54, width: 46, layer: 6 },
         form: {
           title: "Vital signs",
-          referenceWidth: 470,
+          referenceWidth: 990,
           startDelayInMilliseconds: 2400,
           sections: [
             {
-              columns: 2,
+              columns: 3,
               fields: [
                 { label: "Temperature (°C)", value: "36.8" },
                 { label: "Pulse (per minute)", value: "84" },
+                { label: "Breathing rate (per minute)", value: "18" },
                 { label: "Blood pressure, upper (mmHg)", value: "124" },
                 { label: "Blood pressure, lower (mmHg)", value: "78" },
-                { label: "Breathing rate (per minute)", value: "18" },
                 { label: "Oxygen saturation (%)", value: "98" },
+                {
+                  label: "Consciousness",
+                  value: "Alert",
+                  kind: "menu",
+                  placeholder: "Choose",
+                },
+                {
+                  label: "Pain score",
+                  value: "2",
+                  kind: "menu",
+                  placeholder: "Choose 0 to 10",
+                },
+                { label: "Blood glucose (mmol/L)", value: "5.6" },
+                { label: "Weight (kg)", value: "68" },
+                { label: "Height (cm)", value: "172" },
               ],
             },
           ],
           choice: {
             label: "Triage band",
             options: [
-              { label: "Emergency", description: "Seen first." },
-              { label: "Urgent", description: "Seen before routine." },
+              {
+                label: "Emergency",
+                description:
+                  "Seen first. Goes to the front of the doctor's queue.",
+              },
+              { label: "Urgent", description: "Seen before routine patients." },
               { label: "Routine", description: "Seen in order of arrival." },
             ],
             chosenOptionIndex: 2,
