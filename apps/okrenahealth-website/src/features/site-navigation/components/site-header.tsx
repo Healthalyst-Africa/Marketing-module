@@ -110,7 +110,12 @@ export default function SiteHeader() {
         ),
       }))}
       phoneLink={
-        <a href={COMPANY_PHONE_DESTINATION}>{COMPANY_PHONE_LOCAL_NUMBER}</a>
+        <a
+          href={COMPANY_PHONE_DESTINATION}
+          className="font-numeric text-[1.25rem] font-medium leading-normal tracking-normal text-primary tabular-nums"
+        >
+          {COMPANY_PHONE_LOCAL_NUMBER}
+        </a>
       }
       primaryAction={
         <Link

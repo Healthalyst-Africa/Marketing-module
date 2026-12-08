@@ -388,8 +388,10 @@ export function MarketingNavigation({
               <div className="mt-auto flex shrink-0 flex-col gap-3">
                 {phoneLink &&
                   cloneElement(phoneLink, {
-                    className:
+                    className: cn(
                       "flex min-h-12 items-center justify-center gap-2 rounded-full text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      phoneLink.props.className
+                    ),
                     children: (
                       <>
                         <PhoneIcon aria-hidden="true" className="size-[18px]" />

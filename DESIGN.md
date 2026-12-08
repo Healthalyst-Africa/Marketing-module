@@ -90,6 +90,10 @@ class serves every width.
 | Label      | `text-label`      | 15 px           | 1.4         | Inter 500    | Buttons, navigation, field labels |
 | Small      | `text-small`      | 14 px           | 1.5         | Inter 400    | Helper text, legal, the footer    |
 
+Phone numbers are set in Roboto Medium (`font-numeric`), as the Figma design
+does: 20 px at 1.5 line height in the brand colour, with even-width figures
+(`tabular-nums`), so a number reads clearly digit by digit.
+
 Headings use −0.01em tracking, sentence case and at most 20 words. Colour
 names never repeat a type step's name, because both use the `text-` prefix
 (the body colour is `copy` for that reason).
