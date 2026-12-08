@@ -20,7 +20,7 @@ polished the site should feel is bamboohr.com.
      Waitlist and Explore products, and product screens rising from below.
   3. A wall of organisations' logos (only with their agreement).
   4. "Better tools for every part of healthcare": one card per product, with a
-     photograph, key features and an Explore link.
+     illustration, key features and an Explore link.
   5. "Built around the realities of African healthcare": six features.
   6. "Healthcare looks different for everyone": one card per kind of
      organisation.

@@ -23,10 +23,17 @@ site never shows half of the new page.
   Parts the new page no longer uses are deleted in the pull request that
   stops using them, unless the About, Careers or Contact pages still need
   them.
-- **Placeholders, not guesses.** Until the Figma logo SVGs and product
-  photographs arrive (see Blocked inputs), the logo is a hand-built SVG
-  traced from the prototype and product photographs are neutral tinted
-  panels with alternative text. Each is one file to swap.
+- **The icon and illustration style stays (owner's decision, 2026-12-08).**
+  Icons keep `MarketingIconBadge`: a thin ring with no fill around a Lucide
+  glyph at 1.75 stroke. Illustrations keep the GitLab-style line artwork in
+  `packages/ui/src/illustrations` (a soft disc, whole-shape fills, open
+  outlines that stop short of closing). Where the Figma design shows tinted
+  icon squares or product photographs, the site uses these instead: product
+  cards carry their product illustration, audience cards their institution
+  illustration. New artwork is drawn in the same style.
+- **Placeholder logo.** Until the Figma logo SVGs arrive (see Blocked
+  inputs), the logo is a hand-built SVG traced from the prototype: one file
+  to swap.
 - **Sections leaving the homepage:** the FAQ with its question assistant,
   the testimonials, "principles" story and "how we work". The Figma design
   has none of them. The components stay while the About page uses them
@@ -44,7 +51,6 @@ These do not block pull requests 1–3 but do block the sections named.
 | Logo SVGs: lockup, mark, light and dark                    | 1 (swap)  | Product owner   |
 | Hero product screens exported from Figma                   | 4         | Designer        |
 | Consent from the ten organisations, and their logo files   | 5         | Company owner   |
-| Product photographs, one per product                       | 6         | Designer        |
 | Payments product name (OkrenaWallet or HealthPay)          | 6, 9, 10  | Product owner   |
 | "DentaFlow" (current site) or "DentalFlow" (Figma)         | 6, 9, 10  | Product owner   |
 | Explore link destinations                                  | 6         | Product owner   |
@@ -78,10 +84,10 @@ All in `packages/ui/src/components/`, each added to the `/control-panel` preview
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `marketing-section-heading.tsx` (new)                     | Centred or split heading, eyebrow and lede                                                  |
 | `marketing-surface-card.tsx` (new)                        | Raised card; when it is a link, the hover lift and focus ring                               |
-| `marketing-icon-badge.tsx`                                | Reworked into the icon chip: tinted 12 px square, icon hidden from readers                  |
-| `marketing-product-card.tsx` (new)                        | Photograph, text panel, features list, Explore link; sticky stacking                        |
-| `marketing-feature-item.tsx` (new)                        | Icon chip, title, description                                                               |
-| `marketing-audience-card.tsx` (new)                       | Tinted card, icon, label                                                                    |
+| `marketing-icon-badge.tsx`                                | Kept as is: the ringed icon; only colour tokens follow the new palette                      |
+| `marketing-product-card.tsx` (new)                        | Product illustration, text panel, features list, Explore link; sticky stacking              |
+| `marketing-feature-item.tsx` (new)                        | Ringed icon (or illustration), title, description                                           |
+| `marketing-audience-card.tsx` (new)                       | Tinted card, institution illustration, label                                                |
 | `marketing-dark-panel.tsx` (new)                          | Rounded forest panel                                                                        |
 | `marketing-hub-diagram.tsx`, `marketing-hub-diagram/`     | Seven products around the logo, gold lines                                                  |
 | `marketing-logo-wall.tsx` (new)                           | Grid of logos; renders nothing for an empty list                                            |
@@ -99,7 +105,7 @@ All in `packages/ui/src/components/`, each added to the `/control-panel` preview
 | 3. Header            | `features/site-navigation/components/site-header.tsx`, `config/site-navigation.ts` (Solutions, About, Contact us, phone from `config/company-phone.ts`, Join Waitlist → `/#waitlist`)                                                                                                                                                                                                                                    |
 | 4. Hero              | `features/homepage/components/hero.tsx`, `config/homepage-content.ts`, `public/images/hero/` (product screens, WebP)                                                                                                                                                                                                                                                                                                     |
 | 5. Logo wall         | `features/homepage/components/trusted-by.tsx` (new), `config/approved-organizations.ts` (new, empty until consent), `public/images/organizations/`                                                                                                                                                                                                                                                                       |
-| 6. Product cards     | `features/homepage/components/product-suite.tsx`, `shared/products/config/products.ts` (seven products, key features, Explore destination), `public/images/products/`                                                                                                                                                                                                                                                    |
+| 6. Product cards     | `features/homepage/components/product-suite.tsx`, `shared/products/config/products.ts` (seven products, key features, Explore destination); a new illustration for the payments product                                                                                                                                                                                                                                  |
 | 7. African realities | `features/homepage/components/african-conditions.tsx`, `config/homepage-content.ts`                                                                                                                                                                                                                                                                                                                                      |
 | 8. Audiences         | `features/homepage/components/built-for.tsx`, `shared/products/config/institutions.ts`                                                                                                                                                                                                                                                                                                                                   |
 | 9. Hub panel         | `features/homepage/components/ecosystem.tsx`                                                                                                                                                                                                                                                                                                                                                                             |

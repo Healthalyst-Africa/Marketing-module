@@ -86,7 +86,7 @@ Headings: tracking −0.01em, sentence case, at most 20 words.
 | ---------------------------------------------- | ------ |
 | Buttons, the phone pill                        | Full   |
 | Fields                                         | 12 px  |
-| Icon chips                                     | 12 px  |
+| Icon badges (existing ring)                    | Full   |
 | Cards (product interface, features, audiences) | 20 px  |
 | Product cards, form card                       | 24 px  |
 | Panels (dark panel, closing band)              | 32 px  |
@@ -113,6 +113,25 @@ Headings: tracking −0.01em, sentence case, at most 20 words.
 - Under `prefers-reduced-motion: reduce`, transitions are removed and product
   cards stop stacking: they lay out as a plain list.
 
+### Icons and illustrations (kept)
+
+The site's icon and illustration style stays as it is; this is the owner's
+decision (2026-12-08) and overrides the Figma file wherever they differ.
+
+- **Icons:** `MarketingIconBadge` from `@okrenahealth/ui`: a thin 1 px ring
+  with no fill around a Lucide glyph (through `@okrenahealth/icons`) at
+  1.75 stroke; 32, 40 and 64 px. Figma's tinted icon squares are not used.
+- **Illustrations:** the GitLab-style line artwork in
+  `packages/ui/src/illustrations`: a soft disc behind the object, whole-shape
+  fills in theme colours, and 2 px outlines drawn over them that stop a few
+  units short of closing. Product cards show their product illustration and
+  audience cards their institution illustration, in place of Figma's
+  photographs. New artwork (for example the payments product) is drawn in the
+  same style.
+- Illustrations take their colours from theme tokens
+  (`illustration-colours.ts`), so they follow the new palette without being
+  redrawn.
+
 ### Shared parts (in `packages/ui`)
 
 | Part                                   | What it is                                                                              |
@@ -122,10 +141,10 @@ Headings: tracking −0.01em, sentence case, at most 20 words.
 | Site header                            | Sticky, logo, Solutions menu, About, Contact us, phone link, Join Waitlist; mobile menu |
 | Section heading                        | Centred or split (heading left, lede right)                                             |
 | Card                                   | Raised surface with optional link behaviour                                             |
-| Icon chip                              | A tinted square holding a `@okrenahealth/icons` icon                                    |
-| Product card                           | Photograph and text panel, features list, Explore link; stacks on scroll                |
-| Feature item                           | Icon chip, title, description                                                           |
-| Audience card                          | Tinted card with icon and label                                                         |
+| Icon badge (kept)                      | The existing `MarketingIconBadge`: thin ring, no fill, Lucide glyph at 1.75 stroke      |
+| Product card                           | Product illustration and text panel, features list, Explore link; stacks on scroll      |
+| Feature item                           | Icon badge, title, description                                                          |
+| Audience card                          | Tinted card with its institution illustration and label                                 |
 | Dark panel                             | Rounded forest panel for the hub diagram                                                |
 | Hub diagram                            | The products around the logo, joined by gold lines                                      |
 | Logo wall                              | A grid of organisations' logos (built, shown only when approved)                        |
@@ -148,7 +167,7 @@ specification when the design system lands:
 | Old rule                                 | New rule                                                                      |
 | ---------------------------------------- | ----------------------------------------------------------------------------- |
 | No logo walls                            | A logo wall is allowed, only with each organisation's agreement               |
-| No grids of icon cards                   | Feature and audience grids with icon chips are part of the system             |
+| No grids of icon cards                   | Feature and audience grids with ringed icons are part of the system           |
 | Content is left aligned; no centred hero | The hero and some section openers are centred                                 |
 | No scroll-triggered effects              | Product cards stack on scroll, with a reduced-motion fallback                 |
 | No divider lines                         | One divider in the footer above the legal line, and one in the waitlist panel |
