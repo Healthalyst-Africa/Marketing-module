@@ -5,10 +5,15 @@ export const COMPANY_PHONE_NUMBER = "+234 813 618 7042";
 const COMPANY_PHONE_DIGITS = COMPANY_PHONE_NUMBER.replace(/\D/g, "");
 
 /**
- * The line as callers in Nigeria dial it, as the header shows it in the
- * Figma design: a leading 0 in place of the country code.
+ * The line as callers in Nigeria dial it, a leading 0 in place of the country
+ * code, grouped 4-3-4 with hyphens: 0813-618-7042.
  */
-export const COMPANY_PHONE_LOCAL_NUMBER = `0${COMPANY_PHONE_DIGITS.slice(3)}`;
+const COMPANY_PHONE_LOCAL_DIGITS = `0${COMPANY_PHONE_DIGITS.slice(3)}`;
+export const COMPANY_PHONE_LOCAL_NUMBER = [
+  COMPANY_PHONE_LOCAL_DIGITS.slice(0, 4),
+  COMPANY_PHONE_LOCAL_DIGITS.slice(4, 7),
+  COMPANY_PHONE_LOCAL_DIGITS.slice(7),
+].join("-");
 
 /** Calls the line from a phone, or opens the visitor's calling app. */
 export const COMPANY_PHONE_DESTINATION = `tel:+${COMPANY_PHONE_DIGITS}`;

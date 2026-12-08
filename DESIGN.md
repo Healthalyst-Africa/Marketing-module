@@ -92,7 +92,8 @@ class serves every width.
 
 Phone numbers are set in JetBrains Mono Medium (`font-numeric`), a
 monospaced, terminal-style face, at 15 px in the brand colour, so a number
-reads clearly digit by digit (chosen over Figma's Roboto).
+reads clearly digit by digit (chosen over Figma's Roboto). Numbers are
+written as dialled in Nigeria, grouped with hyphens: 0813-618-7042.
 
 Headings use −0.01em tracking, sentence case and at most 20 words. Colour
 names never repeat a type step's name, because both use the `text-` prefix
