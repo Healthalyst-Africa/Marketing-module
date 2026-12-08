@@ -6,17 +6,26 @@ import {
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 const brandLockupVariants = createClassVariants(
-  "inline-flex shrink-0 items-center font-sans whitespace-nowrap font-bold leading-none tracking-[-0.02em]",
+  "inline-flex shrink-0 whitespace-nowrap font-sans font-bold leading-none tracking-[-0.02em]",
   {
     variants: {
       size: {
-        /** Headers: a 32 px mark. */
-        default: "gap-1.5 text-[1.3125rem] [&_[data-slot=brand-mark]]:size-8",
-        /** Footers and holding pages: a 56 px mark. */
-        large:
-          "gap-2.5 text-[2.25rem] [&_[data-slot=brand-mark]]:size-14 max-sm:text-[1.75rem] max-sm:[&_[data-slot=brand-mark]]:size-11",
-        /** The mark alone at the centre of a diagram. */
+        /** Headers. */
+        default: "text-[1.3125rem]",
+        /** Footers and holding pages. */
+        large: "text-[1.75rem] sm:text-[2.25rem]",
+        /** The mark alone at the centre of a diagram: 64 px. */
         hub: "[&_[data-slot=brand-mark]]:size-16",
+      },
+      markPlacement: {
+        /** The mark stands before the name. */
+        beside: "items-center",
+        /**
+         * The mark is the name's first letter: it sits on the text's baseline,
+         * sized from the text, and the name continues from it.
+         */
+        initial:
+          "items-baseline [&_[data-slot=brand-mark]]:-mr-[0.1em] [&_[data-slot=brand-mark]]:size-[1.25em] [&_[data-slot=brand-mark]]:translate-y-[0.06em]",
       },
       tone: {
         /** Brand-colour name on light surfaces. */
@@ -25,8 +34,22 @@ const brandLockupVariants = createClassVariants(
         inverse: "text-primary-foreground",
       },
     },
+    compoundVariants: [
+      {
+        size: "default",
+        markPlacement: "beside",
+        className: "gap-1.5 [&_[data-slot=brand-mark]]:size-8",
+      },
+      {
+        size: "large",
+        markPlacement: "beside",
+        className:
+          "gap-2.5 [&_[data-slot=brand-mark]]:size-11 sm:[&_[data-slot=brand-mark]]:size-14",
+      },
+    ],
     defaultVariants: {
       size: "default",
+      markPlacement: "beside",
       tone: "default",
     },
   }
@@ -37,7 +60,10 @@ export type BrandLockupProperties = VariantProperties<
 > & {
   /** The artwork of the mark, drawn to fill its box. */
   mark: ReactNode;
-  /** The name as it is set beside the mark. */
+  /**
+   * The text set after the mark. With `markPlacement="initial"` it is the
+   * name without its first letter, which the mark draws.
+   */
   name?: string;
   /** How assistive technology announces the brand. */
   accessibleName: string;
@@ -48,13 +74,15 @@ export type BrandLockupProperties = VariantProperties<
  * A logo: the brand's mark, optionally followed by its name set as live text.
  * It is announced once, by `accessibleName`, and the parts inside are hidden
  * from assistive technology. Leave out `name` to show the mark alone. Pass
- * layout classes only; choose appearance with `size` and `tone`.
+ * layout classes only; choose appearance with `size`, `markPlacement` and
+ * `tone`.
  */
 export function BrandLockup({
   mark,
   name,
   accessibleName,
   size,
+  markPlacement,
   tone,
   className,
 }: BrandLockupProperties) {
@@ -62,7 +90,10 @@ export function BrandLockup({
     <span
       role="img"
       aria-label={accessibleName}
-      className={cn(brandLockupVariants({ size, tone }), className)}
+      className={cn(
+        brandLockupVariants({ size, markPlacement, tone }),
+        className
+      )}
     >
       <span
         data-slot="brand-mark"

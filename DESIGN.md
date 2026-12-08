@@ -162,12 +162,15 @@ style stays, wherever the Figma file differs.
 
 ## Logo
 
-The Figma logo: a thick ring (the "O") crossed by a gold sweep, with a gold
-plus at its upper right, then "Okrena Health" (two words) in bold Inter.
+The mark is a thick ring crossed by a gold sweep, with a gold plus at its
+upper right. In the full logo the mark is the "O" of "Okrena Health" (two
+words, bold Inter): it sits on the text's baseline, sized from the text
+(1.25 em), and "krena Health" continues from it.
 `OkrenaHealthLogo` (`apps/okrenahealth-website/src/components/ui/okrena-health-brand.tsx`)
-draws it through the shared `BrandLockup`: `lockup` for the header (32 px
-mark), footer and holding page (`size="large"`, 56 px), `mark` alone for the
-centre of the hub diagram. The ring takes the surrounding text colour
+draws it through the shared `BrandLockup` (`markPlacement="initial"`):
+`lockup` for the header (21 px text) and the footer and holding page
+(`size="large"`, 28 to 36 px text), `mark` alone for the centre of the hub
+diagram (64 px). The ring takes the surrounding text colour
 (`tone="inverse"` on dark fields); the gold is the theme accent. It is
 announced once as "Okrena Health". The current mark is traced by hand from
 the prototype until the designer's SVG arrives; the favicon, Apple icon and

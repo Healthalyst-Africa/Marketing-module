@@ -32,8 +32,8 @@ export function OkrenaHealthMark() {
 }
 
 /**
- * The Okrena Health logo. `lockup` is the mark with the wordmark, for the
- * header, footer and holding page; `mark` is the mark alone, for the centre
+ * The Okrena Health logo. `lockup` is the full name with the mark as its "O",
+ * for the header, footer and holding page; `mark` is the mark alone, for the centre
  * of the hub diagram and small spaces.
  */
 export function OkrenaHealthLogo({
@@ -48,7 +48,9 @@ export function OkrenaHealthLogo({
   return (
     <BrandLockup
       mark={<OkrenaHealthMark />}
-      name={variant === "lockup" ? COMPANY_NAME : undefined}
+      // The mark draws the "O", so the text continues from the second letter.
+      name={variant === "lockup" ? COMPANY_NAME.slice(1) : undefined}
+      markPlacement={variant === "lockup" ? "initial" : "beside"}
       accessibleName={COMPANY_NAME}
       size={size}
       tone={tone}
