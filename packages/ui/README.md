@@ -65,7 +65,11 @@ Dedicated visual components built from the primitives. Private helpers of one co
   point at `mediaFocus`)
 - `@okrenahealth/ui/components/marketing-floating-screens` (product screens
   as separate floating cards, placed by percentage on a stage, with rounded
-  corners and a soft deep shadow; read as one image by its `label`)
+  corners and a light, soft shadow; read as one image by its `label`)
+- `@okrenahealth/ui/components/marketing-form-replay` (a product form that
+  fills itself in, field by field, then chooses an option card; a few plays,
+  then it stays filled; hidden from assistive technology, still under reduced
+  motion, paused by `MarketingMotionPauseProvider`; scales with its card)
 - `@okrenahealth/ui/components/marketing-rotating-hero` (About page hero: a
   rotating audience word with a matching background photograph that
   crossfades behind a brand wash)

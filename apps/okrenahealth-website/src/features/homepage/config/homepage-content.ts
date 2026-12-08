@@ -17,21 +17,61 @@ export const HOMEPAGE_HERO_CONTENT = {
   },
   /**
    * Screenshots of HealthSchedule with sample data, laid out as floating
-   * layers. Positions are percentages of a 1200 × 460 stage; the overview
-   * sits in front.
+   * layers, and its vital-signs form drawn in code, filling itself in at the
+   * front left. Positions are percentages of a 1200 × 460 stage.
    */
   productScreens: {
     stageAspectRatio: 1200 / 460,
-    /** The overview's middle, kept centred on phones. */
-    focus: 0.5,
+    /**
+     * Kept centred on phones: a little left of the overview's middle, so the
+     * live form shows beside it.
+     */
+    focus: 0.44,
     label:
       "HealthSchedule screens: the day's overview, a vital-signs queue, recording vital signs with a triage band, and bookable calendars.",
     screens: [
       {
-        source: "/images/hero-screens/vital-signs.webp",
+        /** Drawn in code and filled in live, with sample values. */
+        form: {
+          title: "Vital signs",
+          fields: [
+            { label: "Temperature (°C)", value: "36.8" },
+            { label: "Pulse (per minute)", value: "84" },
+            { label: "Breathing rate (per minute)", value: "18" },
+            { label: "Blood pressure, upper (mmHg)", value: "124" },
+            { label: "Blood pressure, lower (mmHg)", value: "78" },
+            { label: "Oxygen saturation (%)", value: "98" },
+            {
+              label: "Consciousness",
+              value: "Alert",
+              kind: "menu",
+              placeholder: "Choose",
+            },
+            {
+              label: "Pain score",
+              value: "2",
+              kind: "menu",
+              placeholder: "Choose 0 to 10",
+            },
+            { label: "Blood glucose (mmol/L)", value: "5.6" },
+            { label: "Weight (kg)", value: "68" },
+            { label: "Height (cm)", value: "172" },
+          ],
+          optionsLabel: "Triage band",
+          options: [
+            {
+              label: "Emergency",
+              description:
+                "Seen first. Goes to the front of the doctor's queue.",
+            },
+            { label: "Urgent", description: "Seen before routine patients." },
+            { label: "Routine", description: "Seen in order of arrival." },
+          ],
+          chosenOptionIndex: 2,
+        },
         width: 1401,
         height: 682,
-        position: { left: 2, top: 37, width: 33, layer: 2 },
+        position: { left: 1, top: 44, width: 31, layer: 6 },
       },
       {
         source: "/images/hero-screens/overview.webp",

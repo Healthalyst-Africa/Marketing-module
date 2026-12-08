@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
 import { MarketingHero } from "@okrenahealth/ui/components/marketing-hero";
 import { MarketingFloatingScreens } from "@okrenahealth/ui/components/marketing-floating-screens";
+import { MarketingFormReplay } from "@okrenahealth/ui/components/marketing-form-replay";
 import { RadiantArcsIllustration } from "@okrenahealth/ui/illustrations/radiant-arcs-illustration";
 import { HOMEPAGE_HERO_CONTENT } from "~/features/homepage/config/homepage-content";
 import { WAITLIST_ACTION } from "~/features/site-navigation/config/site-navigation";
@@ -60,15 +61,18 @@ export default function Hero() {
           screens={productScreens.screens.map((screen) => ({
             ...screen.position,
             aspectRatio: screen.width / screen.height,
-            image: (
-              <Image
-                src={screen.source}
-                alt=""
-                fill
-                preload
-                sizes={`(min-width: 1328px) ${Math.round((screen.position.width / 100) * STAGE_LARGEST_WIDTH)}px, max(${screen.position.width}vw, ${Math.round((screen.position.width / 100) * STAGE_SMALLEST_WIDTH)}px)`}
-              />
-            ),
+            image:
+              "form" in screen ? (
+                <MarketingFormReplay {...screen.form} />
+              ) : (
+                <Image
+                  src={screen.source}
+                  alt=""
+                  fill
+                  preload
+                  sizes={`(min-width: 1328px) ${Math.round((screen.position.width / 100) * STAGE_LARGEST_WIDTH)}px, max(${screen.position.width}vw, ${Math.round((screen.position.width / 100) * STAGE_SMALLEST_WIDTH)}px)`}
+                />
+              ),
           }))}
         />
       }

@@ -189,19 +189,23 @@ and photographer for both, or replace them, before release.
 
 ## Hero product screens — 8 December 2026
 
-Four WebP screenshots in `public/images/hero-screens/`, taken from
+Three WebP screenshots in `public/images/hero-screens/`, taken from
 HealthSchedule (healthschedule.okrenahealth.com) in a signed-in browser at
 1.45× page zoom, cropped, and converted with the existing Sharp dependency at
 quality 88. The page adds the rounded corners and shadow.
 
-| File               | Shows                                       | Size, bytes        |
-| ------------------ | ------------------------------------------- | ------------------ |
-| `overview.webp`    | The overview: "Your work today" tiles       | 1568 × 616, 48,290 |
-| `queues.webp`      | The vital-signs queue, two patients waiting | 1090 × 391, 17,264 |
-| `vital-signs.webp` | The empty vital-signs form and triage bands | 1401 × 682, 36,548 |
-| `calendars.webp`   | Three bookable calendars (staff and a room) | 1494 × 400, 26,448 |
+| File             | Shows                                       | Size, bytes        |
+| ---------------- | ------------------------------------------- | ------------------ |
+| `overview.webp`  | The overview: "Your work today" tiles       | 1568 × 616, 48,290 |
+| `queues.webp`    | The vital-signs queue, two patients waiting | 1090 × 391, 17,264 |
+| `calendars.webp` | Three bookable calendars (staff and a room) | 1494 × 400, 26,448 |
 
 The queue's waiting-time column and the front desk's longest-wait figure are
 left out: the sample data's waits run to hundreds of hours. The people and
 patient numbers shown are sample data in HealthSchedule; confirm that before
 release, and retake the screenshots when the product's screens change.
+
+The vital-signs form beside them is not a picture: it is drawn in code
+(`MarketingFormReplay`) after HealthSchedule's form, with its labels and
+triage bands, and fills itself in with invented sample readings set in
+`homepage-content.ts`.

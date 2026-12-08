@@ -236,13 +236,17 @@ social image in `public/brand/` are rendered from it.
   not a straight line. The Young Serif heading "A better way to deliver
   healthcare.", the lede, the gold Join Waitlist pill (to `/#waitlist`) and
   Explore Products as white text (to `/#products`), both 56 px tall and full
-  width on phones. Below them four screenshots of HealthSchedule with sample
-  data float as separate cards (`MarketingFloatingScreens`): rounded, with
-  a light, soft shadow, at different heights, overlapping a little, the
-  overview in front; vital signs behind it on the left, a queue and the
-  calendars on the right. 40 % of the group rests on the white page. The
-  group is at most 1200 px wide and never under 672 px; on phones it is
-  cropped and the overview is centred.
+  width on phones. Below them HealthSchedule's screens float as separate cards
+  (`MarketingFloatingScreens`): rounded, with a light, soft shadow, at
+  different heights, overlapping a little. Three are screenshots with sample
+  data: the overview in the middle, a queue and the calendars on the right.
+  In front at the lower left, the vital-signs form is drawn in code and fills
+  itself in (`MarketingFormReplay`): each field takes focus and its value is
+  typed, then the Routine triage band is chosen; it rests, clears and plays
+  three times in all, then stays filled. It plays only on screen and shows
+  the filled form under reduced motion. 40 % of the group rests on the white
+  page. The group is at most 1200 px wide and never under 672 px; on phones
+  it is cropped a little left of the overview's middle, so the form shows.
 - **Header.** As in Figma, but spanning the full screen width like
   bamboohr.com (20 px side margins on phones, 32 px on tablets, 48 px from
   1280 px): white, sticky, 64 px tall on phones and 72 px from
