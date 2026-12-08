@@ -224,10 +224,13 @@ social image in `public/brand/` are rendered from it.
   product in use filling the left half (cropped to fit; 4:3 above the text on
   phones), then the panel fill with the name in Inter 600 at the card-title
   step (the one heading not in Young Serif, as in Figma), the product's
-  description, "Key Features:" with green ticks, and an outline "Explore"
-  pill with an arrow. From laptops up the cards pin under the header, each
-  16 px lower than the last, so they stack while scrolling; on phones and
-  with reduced motion they are a plain list.
+  card summary and four key features (Figma's wording, under "Key Features:"
+  with green ticks), and an outline "Explore" pill with an arrow that opens
+  the enquiry form with the product chosen. On the homepage, six cards in
+  Figma's order under "Better tools for every part of healthcare."; the
+  payments product joins once it is approved. From laptops up the cards pin
+  under the header, each 16 px lower than the last, so they stack while
+  scrolling; on phones and with reduced motion they are a plain list.
 - **Logo wall.** Named logos in a grid under a quiet label; absent from the
   page while the list is empty. On the homepage it follows the hero: a
   centred `h2` in the label step and muted colour, "Healthcare
