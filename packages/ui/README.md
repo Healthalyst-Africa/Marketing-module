@@ -63,13 +63,15 @@ Dedicated visual components built from the primitives. Private helpers of one co
   wide product picture whose lower part, `mediaOverhang`, hangs below the
   field; on phones the picture keeps 672 px, is cropped and centres the
   point at `mediaFocus`)
-- `@okrenahealth/ui/components/marketing-floating-screens` (product screens
-  as separate floating cards, placed by percentage on a stage, with rounded
-  corners and a light, soft shadow; read as one image by its `label`)
+- `@okrenahealth/ui/components/marketing-bento-screens` (product screens in
+  a twelve-column bento grid: tinted tiles with a label and a window onto
+  the product that runs off the tile's edge; scales with its width; read as
+  one image by its `label`)
 - `@okrenahealth/ui/components/marketing-form-replay` (a product form that
-  fills itself in, field by field, then chooses an option card; a few plays,
-  then it stays filled; hidden from assistive technology, still under reduced
-  motion, paused by `MarketingMotionPauseProvider`; scales with its card)
+  fills itself in, field by field, in sections, then may choose an option
+  card and press its submit button, with a notice; a few plays, then it
+  stays filled; hidden from assistive technology, still under reduced
+  motion, paused by `MarketingMotionPauseProvider`; scales with its window)
 - `@okrenahealth/ui/components/marketing-rotating-hero` (About page hero: a
   rotating audience word with a matching background photograph that
   crossfades behind a brand wash)

@@ -16,80 +16,139 @@ export const HOMEPAGE_HERO_CONTENT = {
     destination: "/#products",
   },
   /**
-   * Screenshots of HealthSchedule with sample data, laid out as floating
-   * layers, and its vital-signs form drawn in code, filling itself in at the
-   * front left. Positions are percentages of a 1200 × 460 stage.
+   * HealthSchedule at work, as a bento grid on twelve columns and two rows:
+   * two screenshots with sample data, and the registration and vital-signs
+   * forms drawn in code, filling themselves in with invented sample values.
    */
   productScreens: {
-    stageAspectRatio: 1200 / 460,
+    aspectRatio: 1200 / 700,
+    rowCount: 2,
     /**
-     * Kept centred on phones: a little left of the overview's middle, so the
-     * live form shows beside it.
+     * Kept centred on phones, where the grid is cropped: the registration
+     * form shows whole, with the vital signs beside it.
      */
-    focus: 0.44,
+    focus: 0.74,
     label:
-      "HealthSchedule screens: the day's overview, a vital-signs queue, recording vital signs with a triage band, and bookable calendars.",
-    screens: [
+      "HealthSchedule at work: the day's overview, a patient being registered at the front desk, vital signs recorded with a triage band, and the vital-signs queue.",
+    tiles: [
       {
-        /** Drawn in code and filled in live, with sample values. */
+        kind: "screenshot",
+        column: "1 / 8",
+        row: "1 / 2",
+        label: "Overview",
+        toneClassName: "bg-mint/35",
+        source: "/images/hero-bento/overview.webp",
+        width: 1455,
+        height: 674,
+        /** Wider than its window, so it shows at a legible size, cropped. */
+        widthInWindow: 120,
+      },
+      {
+        kind: "form",
+        column: "8 / 13",
+        row: "1 / 3",
+        label: "Front desk",
+        toneClassName: "bg-cream-light",
+        form: {
+          title: "Register a patient",
+          isTitleProminent: true,
+          description:
+            "Possible duplicates appear as you type. Pick the existing patient rather than registering the same person twice.",
+          referenceWidth: 560,
+          startDelayInMilliseconds: 0,
+          sections: [
+            {
+              heading: "Patient",
+              columns: 2,
+              fields: [
+                { label: "First name", value: "Amina", isRequired: true },
+                { label: "Last name", value: "Okafor", isRequired: true },
+                { label: "Middle name", value: "Ifeoma" },
+                {
+                  label: "Sex",
+                  value: "Female",
+                  kind: "menu",
+                  placeholder: "Choose",
+                  isRequired: true,
+                },
+                {
+                  label: "Date of birth",
+                  value: "14/03/1991",
+                  placeholder: "dd/mm/yyyy",
+                  isRequired: true,
+                },
+                { label: "Folder number", value: "F-1042" },
+              ],
+            },
+            {
+              heading: "Contact",
+              columns: 2,
+              fields: [
+                {
+                  label: "Phone number",
+                  value: "0803 123 4567",
+                  isRequired: true,
+                },
+                { label: "Email", value: "" },
+                {
+                  label: "Address",
+                  value: "Plot 12, Garki II, Abuja",
+                  isFullWidth: true,
+                },
+              ],
+            },
+          ],
+          actions: {
+            cancelLabel: "Cancel",
+            submitLabel: "Register and check in",
+            confirmation: "Amina Okafor is registered and checked in",
+          },
+        },
+      },
+      {
+        kind: "screenshot",
+        column: "1 / 4",
+        row: "2 / 3",
+        label: "Queues",
+        toneClassName: "bg-cream-light",
+        source: "/images/hero-bento/queue.webp",
+        width: 749,
+        height: 389,
+        widthInWindow: 150,
+      },
+      {
+        kind: "form",
+        column: "4 / 8",
+        row: "2 / 3",
+        label: "Triage",
+        toneClassName: "bg-mint/35",
         form: {
           title: "Vital signs",
-          fields: [
-            { label: "Temperature (°C)", value: "36.8" },
-            { label: "Pulse (per minute)", value: "84" },
-            { label: "Breathing rate (per minute)", value: "18" },
-            { label: "Blood pressure, upper (mmHg)", value: "124" },
-            { label: "Blood pressure, lower (mmHg)", value: "78" },
-            { label: "Oxygen saturation (%)", value: "98" },
+          referenceWidth: 600,
+          startDelayInMilliseconds: 2400,
+          sections: [
             {
-              label: "Consciousness",
-              value: "Alert",
-              kind: "menu",
-              placeholder: "Choose",
+              columns: 2,
+              fields: [
+                { label: "Temperature (°C)", value: "36.8" },
+                { label: "Pulse (per minute)", value: "84" },
+                { label: "Blood pressure, upper (mmHg)", value: "124" },
+                { label: "Blood pressure, lower (mmHg)", value: "78" },
+                { label: "Breathing rate (per minute)", value: "18" },
+                { label: "Oxygen saturation (%)", value: "98" },
+              ],
             },
-            {
-              label: "Pain score",
-              value: "2",
-              kind: "menu",
-              placeholder: "Choose 0 to 10",
-            },
-            { label: "Blood glucose (mmol/L)", value: "5.6" },
-            { label: "Weight (kg)", value: "68" },
-            { label: "Height (cm)", value: "172" },
           ],
-          optionsLabel: "Triage band",
-          options: [
-            {
-              label: "Emergency",
-              description:
-                "Seen first. Goes to the front of the doctor's queue.",
-            },
-            { label: "Urgent", description: "Seen before routine patients." },
-            { label: "Routine", description: "Seen in order of arrival." },
-          ],
-          chosenOptionIndex: 2,
+          choice: {
+            label: "Triage band",
+            options: [
+              { label: "Emergency", description: "Seen first." },
+              { label: "Urgent", description: "Seen before routine." },
+              { label: "Routine", description: "Seen in order of arrival." },
+            ],
+            chosenOptionIndex: 2,
+          },
         },
-        width: 1401,
-        height: 682,
-        position: { left: 1, top: 44, width: 31, layer: 6 },
-      },
-      {
-        source: "/images/hero-screens/overview.webp",
-        width: 1568,
-        height: 616,
-        position: { left: 22.5, top: 19.5, width: 55, layer: 5 },
-      },
-      {
-        source: "/images/hero-screens/queues.webp",
-        width: 1090,
-        height: 391,
-        position: { left: 63.5, top: 3, width: 35, layer: 3 },
-      },
-      {
-        source: "/images/hero-screens/calendars.webp",
-        width: 1494,
-        height: 400,
-        position: { left: 58, top: 69.5, width: 37, layer: 4 },
       },
     ],
   },

@@ -189,23 +189,24 @@ and photographer for both, or replace them, before release.
 
 ## Hero product screens — 8 December 2026
 
-Three WebP screenshots in `public/images/hero-screens/`, taken from
+Two WebP screenshots in `public/images/hero-bento/`, taken from
 HealthSchedule (healthschedule.okrenahealth.com) in a signed-in browser at
-1.45× page zoom, cropped, and converted with the existing Sharp dependency at
-quality 88. The page adds the rounded corners and shadow.
+1.6× page zoom, cropped to a detail, and converted with the existing Sharp
+dependency at quality 92. They are served unresized (`unoptimized`), as
+resampling blurred their small text.
 
-| File             | Shows                                       | Size, bytes        |
-| ---------------- | ------------------------------------------- | ------------------ |
-| `overview.webp`  | The overview: "Your work today" tiles       | 1568 × 616, 48,290 |
-| `queues.webp`    | The vital-signs queue, two patients waiting | 1090 × 391, 17,264 |
-| `calendars.webp` | Three bookable calendars (staff and a room) | 1494 × 400, 26,448 |
+| File            | Shows                                             | Size, bytes        |
+| --------------- | ------------------------------------------------- | ------------------ |
+| `overview.webp` | "Welcome, Chioma" and the "Your work today" tiles | 1455 × 674, 62,438 |
+| `queue.webp`    | The vital-signs queue: number, patient, status    | 749 × 389, 18,174  |
 
-The queue's waiting-time column and the front desk's longest-wait figure are
-left out: the sample data's waits run to hundreds of hours. The people and
-patient numbers shown are sample data in HealthSchedule; confirm that before
-release, and retake the screenshots when the product's screens change.
+The queue's waiting-time column is left out: the sample data's waits run to
+hundreds of hours. The people and patient numbers shown are sample data in
+HealthSchedule; confirm that before release, and retake the screenshots when
+the product's screens change.
 
-The vital-signs form beside them is not a picture: it is drawn in code
-(`MarketingFormReplay`) after HealthSchedule's form, with its labels and
-triage bands, and fills itself in with invented sample readings set in
+The registration and vital-signs forms beside them are not pictures: they
+are drawn in code (`MarketingFormReplay`) after HealthSchedule's forms, with
+their labels, and fill themselves in with invented sample values (the
+patient Amina Okafor, the app's own example phone number) set in
 `homepage-content.ts`.
