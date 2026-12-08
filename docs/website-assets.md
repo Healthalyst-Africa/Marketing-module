@@ -130,7 +130,7 @@ training; replace it if a training image is preferred.
 
 The logo is the one in the company's Figma landing page: a thick ring (the
 "O") crossed by a gold sweep, with a gold plus at its upper right, followed by
-"okrenahealth" in bold Inter. Until the designer's SVG arrives, the mark is
+"Okrena Health" (two words) in bold Inter. Until the designer's SVG arrives, the mark is
 traced by hand in `apps/okrenahealth-website/src/components/ui/okrena-health-brand.tsx`
 and drawn through `BrandLockup` from
 `@okrenahealth/ui/components/brand-lockup`. The favicon, Apple touch icon and

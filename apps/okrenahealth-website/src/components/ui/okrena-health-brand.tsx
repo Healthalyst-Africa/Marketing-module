@@ -6,9 +6,6 @@ import {
 
 export const COMPANY_NAME = "Okrena Health";
 
-/** The name as the logo sets it: one lower-case word. */
-const WORDMARK = "okrenahealth";
-
 /**
  * The Okrena Health mark from the company's Figma file: a thick ring (the
  * "O") crossed by a gold sweep, with a gold plus at its upper right.
@@ -51,7 +48,7 @@ export function OkrenaHealthLogo({
   return (
     <BrandLockup
       mark={<OkrenaHealthMark />}
-      name={variant === "lockup" ? WORDMARK : undefined}
+      name={variant === "lockup" ? COMPANY_NAME : undefined}
       accessibleName={COMPANY_NAME}
       size={size}
       tone={tone}

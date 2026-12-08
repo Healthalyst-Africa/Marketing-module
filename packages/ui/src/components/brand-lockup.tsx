@@ -6,7 +6,7 @@ import {
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 const brandLockupVariants = createClassVariants(
-  "inline-flex shrink-0 items-center font-sans font-bold leading-none tracking-[-0.035em]",
+  "inline-flex shrink-0 items-center font-sans whitespace-nowrap font-bold leading-none tracking-[-0.02em]",
   {
     variants: {
       size: {
@@ -37,7 +37,7 @@ export type BrandLockupProperties = VariantProperties<
 > & {
   /** The artwork of the mark, drawn to fill its box. */
   mark: ReactNode;
-  /** The name as it is set beside the mark, such as a lower-case wordmark. */
+  /** The name as it is set beside the mark. */
   name?: string;
   /** How assistive technology announces the brand. */
   accessibleName: string;

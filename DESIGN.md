@@ -163,7 +163,7 @@ style stays, wherever the Figma file differs.
 ## Logo
 
 The Figma logo: a thick ring (the "O") crossed by a gold sweep, with a gold
-plus at its upper right, then "okrenahealth" in bold Inter.
+plus at its upper right, then "Okrena Health" (two words) in bold Inter.
 `OkrenaHealthLogo` (`apps/okrenahealth-website/src/components/ui/okrena-health-brand.tsx`)
 draws it through the shared `BrandLockup`: `lockup` for the header (32 px
 mark), footer and holding page (`size="large"`, 56 px), `mark` alone for the

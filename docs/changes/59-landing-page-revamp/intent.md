@@ -36,7 +36,7 @@ polished the site should feel is bamboohr.com.
   Every section is then built on it.
 - **Headings stay in Young Serif**; other text stays in Inter.
 - **The Figma logo** (a ring "O" with a gold plus and the word
-  "okrenahealth") replaces the text wordmark everywhere on the site.
+  "Okrena Health") replaces the text wordmark everywhere on the site.
 - **Join Waitlist** is the main action. The waitlist form works: entries are
   stored, the person gets an acknowledgement, and the team can see who
   signed up.
