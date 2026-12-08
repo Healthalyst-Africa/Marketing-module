@@ -373,7 +373,8 @@ authority.
 - **Waitlist follow-up.** Who sees new sign-ups: the database only (today's
   default), or also a notification email to a team address. — decided by the
   product owner.
-- **Sign-up link.** The hub's sign-up stays reachable. Proposed: a "Sign in"
-  link in the header next to Join Waitlist. — decided by the product owner.
+- **Sign-up link.** Decided by the product owner on 8 December 2026: no
+  "Sign in" link in the header, as in Figma. The header carries only Join
+  Waitlist; any link to the hub's sign-up belongs in a later section.
 - **Body text weight change** from 300 to 400 affects every page, not only the
   landing page. — decided by the product owner.
