@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MarketingNavigation } from "@okrenahealth/ui/components/marketing-navigation";
-import { LogoLink } from "~/components/ui/healthalyst-brand";
+import { LogoLink } from "~/components/ui/okrena-health-brand";
 import { PRODUCT_ILLUSTRATIONS_BY_NAME } from "~/shared/products/config/product-illustrations";
 import { PRODUCTS } from "~/shared/products/config/products";
 import {

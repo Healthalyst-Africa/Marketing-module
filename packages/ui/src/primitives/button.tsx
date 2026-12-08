@@ -14,7 +14,7 @@ import { cn } from "@okrenahealth/ui/lib/utilities";
  * like a button. Both pass these variants through unchanged.
  */
 const buttonVariants = createClassVariants(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-busy:opacity-80 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-[color,background-color,border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-busy:opacity-80 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -22,6 +22,12 @@ const buttonVariants = createClassVariants(
         unstyled: "",
         /** The primary action: brand fill. */
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        /**
+         * The primary action on a brand-coloured field, such as the hero: an
+         * accent fill with brand-colour text.
+         */
+        accent:
+          "bg-accent text-accent-foreground hover:bg-accent/90 focus-visible:ring-primary-foreground focus-visible:ring-offset-primary",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         /** A secondary action: control outline on the working surface. */
@@ -49,10 +55,12 @@ const buttonVariants = createClassVariants(
       },
       size: {
         unstyled: "",
-        default: "h-10 px-4 py-2 text-sm",
-        small: "h-9 px-3 text-sm",
-        large: "h-11 px-6 text-[15px]",
-        extraLarge: "h-12 px-8 text-base",
+        /** 44 px tall: the smallest comfortable touch target. */
+        default: "h-11 px-5 text-[15px]",
+        /** For dense controls inside other components, never a page's main action. */
+        small: "h-9 px-4 text-sm",
+        large: "h-12 px-6 text-[15px]",
+        extraLarge: "h-14 px-8 text-base",
         /** A compact icon control inside a field, such as a send button. */
         smallIcon: "size-8",
         icon: "size-10",
@@ -61,8 +69,11 @@ const buttonVariants = createClassVariants(
         extraLargeIcon: "size-14 [&_svg]:size-7",
       },
       shape: {
-        default: "rounded-md",
+        /** Buttons are pills throughout the website. */
+        default: "rounded-full",
         pill: "rounded-full",
+        /** For a control set inside a field, matching the field's corners. */
+        field: "rounded-field",
       },
     },
     defaultVariants: {

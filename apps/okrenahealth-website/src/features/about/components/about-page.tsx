@@ -21,7 +21,7 @@ import {
   ORGANIZATION_APP_ROUTES,
 } from "~/config/organization-app";
 import { SITE_ROUTES } from "~/config/routes";
-import { LogoMark } from "~/components/ui/healthalyst-brand";
+import { OkrenaHealthLogo } from "~/components/ui/okrena-health-brand";
 import { PRODUCT_ICONS_BY_NAME } from "~/shared/products/config/product-icons";
 import { PRODUCT_ILLUSTRATIONS_BY_NAME } from "~/shared/products/config/product-illustrations";
 import { createContactDestination } from "~/shared/contact/utilities/create-contact-destination";
@@ -99,7 +99,7 @@ export default function AboutPage() {
         introduction={<p>{ABOUT_PAGE_CONTENT.audienceIntroduction}</p>}
       >
         <MarketingHubDiagram
-          hub={<LogoMark size="large" layout="stacked" />}
+          hub={<OkrenaHealthLogo variant="mark" size="hub" />}
           listLabel={ABOUT_PAGE_CONTENT.audienceListLabel}
           nodes={INSTITUTIONS.map((institution) => ({
             title: institution.name,

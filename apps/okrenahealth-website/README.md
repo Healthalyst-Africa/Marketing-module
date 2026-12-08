@@ -36,7 +36,7 @@ Run `pnpm test-all` before declaring a change done.
 | `src/features/<feature>/` | A page or workflow: `components/`, `config/`, `services/`, `types/`, `utilities/`            |
 | `src/shared/<domain>/`    | Content and behaviour used by more than one feature (`products`, `contact`, `page-sections`) |
 | `src/config/`             | App-wide routes, company office details and theme palettes                                   |
-| `src/components/ui/`      | Branded wrappers composing `@okrenahealth/ui` (`healthalyst-brand.tsx`)                      |
+| `src/components/ui/`      | Branded wrappers composing `@okrenahealth/ui` (`okrena-health-brand.tsx`)                    |
 | `db/`                     | SQL applied by hand to the enquiry database                                                  |
 | `public/`                 | Static assets served from the root                                                           |
 
