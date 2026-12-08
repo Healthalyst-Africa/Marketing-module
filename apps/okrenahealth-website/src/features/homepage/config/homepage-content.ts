@@ -24,7 +24,7 @@ export const HOMEPAGE_HERO_CONTENT = {
   productScreens: {
     aspectRatio: 1200 / 660,
     /** Kept centred on phones: the overview's middle. */
-    focus: 0.48,
+    focus: 0.455,
     label:
       "HealthSchedule at work: the day's overview, a patient being registered at the front desk, vital signs recorded with a triage band, the vital-signs queue, bills waiting to be paid, and bookable calendars.",
     screens: [
@@ -39,11 +39,11 @@ export const HOMEPAGE_HERO_CONTENT = {
       {
         kind: "screenshot",
         source: "/images/hero-close-ups/overview-with-sidebar.webp",
-        width: 1373,
-        height: 793,
+        width: 1568,
+        height: 666,
         /** Over 100 shows the picture larger than its card, cropped. */
         widthInCard: 100,
-        position: { left: 20, top: 4, width: 50, layer: 3 },
+        position: { left: 15.5, top: 3, width: 60, layer: 3 },
       },
       {
         kind: "form",
@@ -111,7 +111,7 @@ export const HOMEPAGE_HERO_CONTENT = {
         width: 1007,
         height: 390,
         widthInCard: 110,
-        position: { left: 48, top: 63, width: 26, layer: 5 },
+        position: { left: 48, top: 60, width: 26, layer: 5 },
       },
       {
         kind: "screenshot",
@@ -119,13 +119,13 @@ export const HOMEPAGE_HERO_CONTENT = {
         width: 1413,
         height: 412,
         widthInCard: 150,
-        position: { left: 75.5, top: 69, width: 24.5, layer: 5 },
+        position: { left: 75.5, top: 66, width: 24.5, layer: 5 },
       },
       {
         kind: "form",
         /** The product's own width: three columns, every field. */
         aspectRatio: 1.82,
-        position: { left: 0, top: 54, width: 46, layer: 6 },
+        position: { left: 0, top: 52, width: 46, layer: 6 },
         form: {
           title: "Vital signs",
           referenceWidth: 990,

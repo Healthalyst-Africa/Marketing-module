@@ -240,7 +240,7 @@ social image in `public/brand/` are rendered from it.
   (`MarketingFloatingScreens`): rounded, with a light, soft shadow, at
   different heights, overlapping a little. Four are close-up screenshots with sample data, cropped to a
   detail and served unresized so their text stays legible: the overview
-  with its sidebar in the middle, bills waiting to be paid behind it at the
+  with its sidebar and the three columns of "Your work today" in the middle, bills waiting to be paid behind it at the
   top left, and the vital-signs queue and bookable calendars along the
   bottom right. Across the bottom left the vital-signs form, at the
   product's own width with its three columns and every field, and at the right
