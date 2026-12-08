@@ -265,7 +265,10 @@ export function MarketingEnquiryForm({
       event.currentTarget
     ).entries()) {
       if (typeof submittedValue === "string") {
-        fieldValues[fieldName] = submittedValue;
+        // A checkbox group submits one value per ticked box: keep them all.
+        fieldValues[fieldName] = fieldValues[fieldName]
+          ? `${fieldValues[fieldName]},${submittedValue}`
+          : submittedValue;
       }
     }
 

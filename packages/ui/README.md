@@ -30,6 +30,8 @@ shadcn registry primitives. Applications never import them; compositions in `com
 - `@okrenahealth/ui/primitives/sheet`
 - `@okrenahealth/ui/primitives/breadcrumb`
 - `@okrenahealth/ui/primitives/navigation-menu`
+- `@okrenahealth/ui/primitives/checkbox` (used by the `checkboxGroup` and
+  `checkbox` field kinds of `dynamic-form-fields`)
 
 ### Compositions (`src/components`)
 
@@ -41,7 +43,8 @@ Dedicated visual components built from the primitives. Private helpers of one co
 - `@okrenahealth/ui/components/color-swatch`
 - `@okrenahealth/ui/components/design-control-panel` (the design system
   preview: colours, type steps, corners, shadows, buttons and logo versions
-  supplied by the application)
+  supplied by the application, then any sections it passes as children;
+  `DesignPreviewSection` titles each one)
 - `@okrenahealth/ui/components/brand-lockup` (a logo: the mark with the name
   as live text, or the mark alone, announced once by its accessible name)
 - `@okrenahealth/ui/components/marketing-section`
@@ -108,6 +111,21 @@ Dedicated visual components built from the primitives. Private helpers of one co
   with a contact link; pass it to `MarketingFAQ` as `assistant`)
 - `@okrenahealth/ui/components/marketing-figure`
 - `@okrenahealth/ui/components/marketing-closing-band`
+- `@okrenahealth/ui/components/marketing-section-heading` (a section heading
+  with an optional lede: centred or split, default or inverse tone)
+- `@okrenahealth/ui/components/marketing-surface-card` (a raised, flat or panel
+  card; given `link`, the whole card is the link and lifts on hover and focus)
+- `@okrenahealth/ui/components/marketing-dark-panel` (a rounded brand-green
+  panel with an optional decoration layer behind its content)
+- `@okrenahealth/ui/components/marketing-feature-grid` (ringed icons with a
+  title and description, up to three columns)
+- `@okrenahealth/ui/components/marketing-audience-grid` (tinted cards, each a
+  line illustration and a label, optionally linked)
+- `@okrenahealth/ui/components/marketing-product-stack` (product cards that
+  stack while scrolling on laptops and form a list on phones and with reduced
+  motion)
+- `@okrenahealth/ui/components/marketing-logo-wall` (named logos in a grid;
+  renders nothing for an empty list)
 
 ### Illustrations (`src/illustrations`)
 

@@ -1,0 +1,33 @@
+"use client";
+
+import * as React from "react";
+import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
+import { SelectedIcon } from "@okrenahealth/icons";
+
+import { cn } from "@okrenahealth/ui/lib/utilities";
+
+/**
+ * The shadcn checkbox (new-york style), at 20 px with the site's control
+ * border and a 2 px focus ring. Its row, label included, supplies the 44 px
+ * touch target.
+ */
+const Checkbox = React.forwardRef<
+  React.ElementRef<typeof CheckboxPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>
+>(({ className, ...properties }, elementReference) => (
+  <CheckboxPrimitive.Root
+    ref={elementReference}
+    className={cn(
+      "peer grid size-5 shrink-0 place-content-center rounded-[6px] border border-input bg-card transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-destructive data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground motion-reduce:transition-none",
+      className
+    )}
+    {...properties}
+  >
+    <CheckboxPrimitive.Indicator className="grid place-content-center text-current">
+      <SelectedIcon className="size-3.5" strokeWidth={3} aria-hidden="true" />
+    </CheckboxPrimitive.Indicator>
+  </CheckboxPrimitive.Root>
+));
+Checkbox.displayName = CheckboxPrimitive.Root.displayName;
+
+export { Checkbox };

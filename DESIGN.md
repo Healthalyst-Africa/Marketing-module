@@ -194,11 +194,36 @@ social image in `public/brand/` are rendered from it.
   focus to the first one. Sending: the button is disabled with a spinner and
   its sending label. Failure keeps what was typed and says what to do. Sent:
   the form is replaced by a confirmation that takes focus.
-- **Shared parts of the revamp** (section heading, cards, product card,
-  feature item, audience card, dark panel, hub diagram, logo wall, form
-  fields, closing band, footer, header) are added to `packages/ui` and to
-  `/control-panel` in the revamp's second pull request; this section records
-  each as it lands.
+- **Choices.** Checkboxes are 20 px with 6 px corners and the control edge;
+  each row, box and label, is at least 44 px tall and the label ticks the
+  box. A group sits in a fieldset with the field label as its legend; a
+  required group fails when nothing is ticked. A consent box stands alone
+  with its label beside it.
+- **Section heading.** Young Serif at the section step in ink, with an
+  optional lede in the muted colour. Centred over the section, or split with
+  the lede on the right from laptops up. Inverse tone on the dark panel.
+- **Cards.** 20 px corners (24 px for large ones). Raised: white with the
+  raised shadow. Flat: white with a 1 px edge. Panel: the panel fill with a
+  1 px edge. A linked card lifts 4 px onto the floating shadow on hover and
+  focus, and shows the focus ring.
+- **Dark panel.** Forest fill, 32 px corners, generous padding; decoration
+  sits behind the content.
+- **Feature grid.** Ringed icon, item title, one sentence; three columns on
+  laptops, two on tablets, one on phones.
+- **Audience grid.** One soft tint per card (Tailwind's 50 step) with text in
+  the same hue's 800 step, every pair above 6:1. The illustration's disc turns
+  white; 80 px illustration, label below. Five columns on laptops, two on
+  phones.
+- **Product stack.** Each card: illustration on the accent tint on the left,
+  the panel on the right with the name in Young Serif, a summary, "Key
+  features" with green ticks and an outline "Explore" pill with an arrow.
+  From laptops up the cards pin under the header, each 16 px lower than the
+  last, so they stack while scrolling; on phones and with reduced motion they
+  are a plain list.
+- **Logo wall.** Named logos in a grid under a quiet label; absent from the
+  page while the list is empty.
+- **Still to land** with their sections: header (3), hub diagram (9), closing
+  band and footer (11).
 
 ## Rules this replaces
 
