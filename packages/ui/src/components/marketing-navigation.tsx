@@ -7,7 +7,12 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { ArrowRightIcon, MenuIcon, PhoneIcon } from "@okrenahealth/icons";
+import {
+  ArrowRightIcon,
+  MenuIcon,
+  NigeriaFlagIcon,
+  PhoneIcon,
+} from "@okrenahealth/icons";
 import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
 import { MarketingContainer } from "@okrenahealth/ui/components/marketing-section";
@@ -136,8 +141,8 @@ export function MarketingNavigation({
   secondaryAction?: ReactElement;
   /**
    * An optional `tel:` link whose text is the number. It sits before the
-   * actions with a phone icon; on phones only the icon shows, and the number
-   * stays its accessible name.
+   * actions with a phone icon and the Nigerian flag; on phones only the icons
+   * show, and the number stays its accessible name.
    */
   phoneLink?: ReactElement<{ className?: string; children?: ReactNode }>;
   tone?: MarketingNavigationTone;
@@ -288,6 +293,10 @@ export function MarketingNavigation({
               children: (
                 <>
                   <PhoneIcon aria-hidden="true" className="size-[18px]" />
+                  <NigeriaFlagIcon
+                    aria-hidden="true"
+                    className="h-auto w-5 shrink-0"
+                  />
                   <span className="sr-only md:not-sr-only">
                     {phoneLink.props.children}
                   </span>
@@ -395,6 +404,10 @@ export function MarketingNavigation({
                     children: (
                       <>
                         <PhoneIcon aria-hidden="true" className="size-[18px]" />
+                        <NigeriaFlagIcon
+                          aria-hidden="true"
+                          className="h-auto w-5 shrink-0"
+                        />
                         {phoneLink.props.children}
                       </>
                     ),

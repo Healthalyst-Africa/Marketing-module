@@ -231,7 +231,7 @@ social image in `public/brand/` are rendered from it.
   page while the list is empty.
 - **Header.** As in Figma: white, sticky, 64 px tall on phones and 72 px from
   tablets (`--site-header-height`). The logo, then Solutions, About and
-  Contact us beside it; on the right the phone number with a phone icon (a
+  Contact us beside it; on the right the phone number with a phone icon and the Nigerian flag (a
   `tel:` link, shown as dialled in Nigeria) and the forest Join Waitlist pill,
   which goes to `/#waitlist`. A 1 px edge at rest; the header shadow once the
   page scrolls. On phones the bar keeps the logo, a 44 px phone icon and the
