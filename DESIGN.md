@@ -238,7 +238,7 @@ social image in `public/brand/` are rendered from it.
   Explore Products as white text (to `/#products`), both 56 px tall and full
   width on phones. Below them HealthSchedule's screens float as separate cards
   (`MarketingFloatingScreens`): rounded, with a light, soft shadow, in
-  three columns (23 %, 50 % and 23 % wide) with the same 24 px gap between
+  three columns (24 %, 50 % and 24 % wide) with the same 12 px gap between
   every card, across and down; the side columns are centred in height, so
   the group steps. Four are close-up screenshots with sample data, cropped
   to a detail and served unresized so their text stays legible: in the
