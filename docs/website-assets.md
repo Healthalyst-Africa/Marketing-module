@@ -195,12 +195,12 @@ HealthSchedule (healthschedule.okrenahealth.com) in a signed-in browser at
 dependency at quality 92. They are served unresized (`unoptimized`), as
 resampling blurred their small text.
 
-| File                         | Shows                                                                     | Size, bytes        |
-| ---------------------------- | ------------------------------------------------------------------------- | ------------------ |
-| `overview-with-sidebar.webp` | The sidebar, "Welcome, Chioma" and all three columns of "Your work today" | 1568 × 666, 68,056 |
-| `queue-with-triage.webp`     | The vital-signs queue: number, patient, status, triage                    | 1007 × 390, 22,474 |
-| `cashier.webp`               | Waiting to pay: three bills still owed                                    | 1412 × 602, 51,402 |
-| `calendars.webp`             | Three bookable calendars: two staff members and a room                    | 1413 × 412, 36,532 |
+| File                         | Shows                                                                                      | Size, bytes        |
+| ---------------------------- | ------------------------------------------------------------------------------------------ | ------------------ |
+| `overview-with-sidebar.webp` | The sidebar, "Welcome, Chioma" and two full rows of the three columns of "Your work today" | 1568 × 548, 60,644 |
+| `queue-with-triage.webp`     | The vital-signs queue: number, patient, status, triage                                     | 1007 × 390, 22,474 |
+| `cashier.webp`               | Waiting to pay: three bills still owed                                                     | 1412 × 602, 51,402 |
+| `calendars.webp`             | Three bookable calendars: two staff members and a room                                     | 1413 × 412, 36,532 |
 
 The queue's waiting-time column is left out: the sample data's waits run to
 hundreds of hours. The cashier's takings for the day (all ₦0.00) are left

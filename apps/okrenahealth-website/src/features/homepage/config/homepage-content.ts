@@ -19,12 +19,14 @@ export const HOMEPAGE_HERO_CONTENT = {
    * HealthSchedule's screens as floating cards: four close-up screenshots
    * with sample data, and the vital-signs and registration forms drawn in
    * code, filling themselves in with invented sample values. Positions are
-   * percentages of a 1200 × 660 stage; `aspectRatio` is each card's shape.
+   * percentages of a 1200 × 564 stage; `aspectRatio` is each card's shape.
+   * Three columns, 276, 600 and 276 wide, with the same 24 px gap between
+   * every card, across and down; the side columns are centred in height.
    */
   productScreens: {
-    aspectRatio: 1200 / 660,
+    aspectRatio: 1200 / 564,
     /** Kept centred on phones: the overview's middle. */
-    focus: 0.455,
+    focus: 0.5,
     label:
       "HealthSchedule at work: the day's overview, a patient being registered at the front desk, vital signs recorded with a triage band, the vital-signs queue, bills waiting to be paid, and bookable calendars.",
     screens: [
@@ -34,21 +36,21 @@ export const HOMEPAGE_HERO_CONTENT = {
         width: 1412,
         height: 602,
         widthInCard: 160,
-        position: { left: 0, top: 9, width: 28, layer: 1 },
+        position: { left: 0, top: 20.7, width: 23, layer: 1 },
       },
       {
         kind: "screenshot",
         source: "/images/hero-close-ups/overview-with-sidebar.webp",
         width: 1568,
-        height: 666,
+        height: 548,
         /** Over 100 shows the picture larger than its card, cropped. */
         widthInCard: 100,
-        position: { left: 15.5, top: 3, width: 60, layer: 3 },
+        position: { left: 25, top: 0, width: 50, layer: 1 },
       },
       {
         kind: "form",
         aspectRatio: 0.74,
-        position: { left: 74.5, top: 0, width: 25.5, layer: 4 },
+        position: { left: 77, top: 4.1, width: 23, layer: 1 },
         form: {
           title: "Register a patient",
           isTitleProminent: true,
@@ -111,7 +113,7 @@ export const HOMEPAGE_HERO_CONTENT = {
         width: 1007,
         height: 390,
         widthInCard: 110,
-        position: { left: 48, top: 60, width: 26, layer: 5 },
+        position: { left: 0, top: 58.3, width: 23, layer: 1 },
       },
       {
         kind: "screenshot",
@@ -119,13 +121,13 @@ export const HOMEPAGE_HERO_CONTENT = {
         width: 1413,
         height: 412,
         widthInCard: 150,
-        position: { left: 75.5, top: 66, width: 24.5, layer: 5 },
+        position: { left: 77, top: 74.5, width: 23, layer: 1 },
       },
       {
         kind: "form",
         /** The product's own width: three columns, every field. */
         aspectRatio: 1.82,
-        position: { left: 0, top: 52, width: 46, layer: 6 },
+        position: { left: 25, top: 41.5, width: 50, layer: 1 },
         form: {
           title: "Vital signs",
           referenceWidth: 990,

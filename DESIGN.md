@@ -237,14 +237,17 @@ social image in `public/brand/` are rendered from it.
   healthcare.", the lede, the gold Join Waitlist pill (to `/#waitlist`) and
   Explore Products as white text (to `/#products`), both 56 px tall and full
   width on phones. Below them HealthSchedule's screens float as separate cards
-  (`MarketingFloatingScreens`): rounded, with a light, soft shadow, at
-  different heights, overlapping a little. Four are close-up screenshots with sample data, cropped to a
-  detail and served unresized so their text stays legible: the overview
-  with its sidebar and the three columns of "Your work today" in the middle, bills waiting to be paid behind it at the
-  top left, and the vital-signs queue and bookable calendars along the
-  bottom right. Across the bottom left the vital-signs form, at the
-  product's own width with its three columns and every field, and at the right
-  the registration form are drawn in code and fill themselves in
+  (`MarketingFloatingScreens`): rounded, with a light, soft shadow, in
+  three columns (23 %, 50 % and 23 % wide) with the same 24 px gap between
+  every card, across and down; the side columns are centred in height, so
+  the group steps. Four are close-up screenshots with sample data, cropped
+  to a detail and served unresized so their text stays legible: in the
+  middle the overview with its sidebar and two full rows of the three
+  columns of "Your work today", on the left bills waiting to be paid above
+  the vital-signs queue, on the right bookable calendars below
+  registration. Under the overview the vital-signs form, at the product's
+  own width with its three columns and every field, and on the right the
+  registration form are drawn in code and fill themselves in
   (`MarketingFormReplay`): each field takes focus and its value is typed;
   vital signs end with the Routine triage band, registration with Register
   and check in and a notice. Each plays three times while on screen, then
