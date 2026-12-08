@@ -16,45 +16,37 @@ export const HOMEPAGE_HERO_CONTENT = {
     destination: "/#products",
   },
   /**
-   * HealthSchedule at work, as a bento grid on twelve columns and two rows:
-   * two screenshots with sample data, and the registration and vital-signs
-   * forms drawn in code, filling themselves in with invented sample values.
+   * HealthSchedule's screens as floating cards: two close-up screenshots with
+   * sample data, and the vital-signs and registration forms drawn in code,
+   * filling themselves in with invented sample values. Positions are
+   * percentages of a 1200 × 560 stage; `aspectRatio` is each card's shape.
    */
   productScreens: {
-    aspectRatio: 1200 / 700,
-    rowCount: 2,
-    /**
-     * Kept centred on phones, where the grid is cropped: the registration
-     * form shows whole, with the vital signs beside it.
-     */
-    focus: 0.74,
+    aspectRatio: 1200 / 560,
+    /** Kept centred on phones: the overview's middle. */
+    focus: 0.47,
     label:
       "HealthSchedule at work: the day's overview, a patient being registered at the front desk, vital signs recorded with a triage band, and the vital-signs queue.",
-    tiles: [
+    screens: [
       {
         kind: "screenshot",
-        column: "1 / 8",
-        row: "1 / 2",
-        label: "Overview",
-        toneClassName: "bg-mint/35",
-        source: "/images/hero-bento/overview.webp",
+        source: "/images/hero-close-ups/overview.webp",
         width: 1455,
         height: 674,
-        /** Wider than its window, so it shows at a legible size, cropped. */
-        widthInWindow: 120,
+        /** Wider than its card, so it shows at a legible size, cropped. */
+        widthInCard: 120,
+        position: { left: 22, top: 12, width: 50, layer: 3 },
       },
       {
         kind: "form",
-        column: "8 / 13",
-        row: "1 / 3",
-        label: "Front desk",
-        toneClassName: "bg-cream-light",
+        aspectRatio: 0.86,
+        position: { left: 70.5, top: 3, width: 29, layer: 4 },
         form: {
           title: "Register a patient",
           isTitleProminent: true,
           description:
             "Possible duplicates appear as you type. Pick the existing patient rather than registering the same person twice.",
-          referenceWidth: 560,
+          referenceWidth: 540,
           startDelayInMilliseconds: 0,
           sections: [
             {
@@ -107,24 +99,19 @@ export const HOMEPAGE_HERO_CONTENT = {
       },
       {
         kind: "screenshot",
-        column: "1 / 4",
-        row: "2 / 3",
-        label: "Queues",
-        toneClassName: "bg-cream-light",
-        source: "/images/hero-bento/queue.webp",
+        source: "/images/hero-close-ups/queue.webp",
         width: 749,
         height: 389,
-        widthInWindow: 150,
+        widthInCard: 135,
+        position: { left: 46, top: 56, width: 25, layer: 5 },
       },
       {
         kind: "form",
-        column: "4 / 8",
-        row: "2 / 3",
-        label: "Triage",
-        toneClassName: "bg-mint/35",
+        aspectRatio: 1.12,
+        position: { left: 0.5, top: 36, width: 28, layer: 6 },
         form: {
           title: "Vital signs",
-          referenceWidth: 600,
+          referenceWidth: 520,
           startDelayInMilliseconds: 2400,
           sections: [
             {

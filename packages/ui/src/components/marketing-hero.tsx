@@ -25,7 +25,7 @@ const MEDIA_WIDTH_CLASSES =
  * assistive technology.
  *
  * `media` fills a box of `mediaAspectRatio` (width over height), such as a
- * Next.js `Image` with `fill` or `MarketingBentoScreens`. `mediaOverhang` is the share
+ * Next.js `Image` with `fill` or `MarketingFloatingScreens`. `mediaOverhang` is the share
  * of its height that hangs below the field: 0 keeps it inside, 0.5 halves it.
  * `mediaFocus` is the point across the picture, from 0 (left) to 1 (right),
  * kept in the middle of the screen where the picture is cropped on phones.

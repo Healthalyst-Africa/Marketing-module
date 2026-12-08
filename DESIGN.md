@@ -230,25 +230,25 @@ social image in `public/brand/` are rendered from it.
   with reduced motion they are a plain list.
 - **Logo wall.** Named logos in a grid under a quiet label; absent from the
   page while the list is empty.
-- **Hero.** Figma's content, with a curved edge as on bamboohr.com. On the hero green,
+- **Hero.** Figma's content with bamboohr.com's finish. On the hero green,
   faint concentric arcs rise from below (`RadiantArcsIllustration`), as in
   Figma, and the field ends in a sweep, low on the left and rising to the right,
   not a straight line. The Young Serif heading "A better way to deliver
   healthcare.", the lede, the gold Join Waitlist pill (to `/#waitlist`) and
   Explore Products as white text (to `/#products`), both 56 px tall and full
-  width on phones. Below them HealthSchedule at work, in a bento grid
-  (`MarketingBentoScreens`, twelve columns, two rows): four white tiles with
-  a mint or cream tint, each with a small label (Overview, Front desk,
-  Queues, Triage) and a window onto the product that runs off the tile's
-  edge. Overview, wide at the top left, and Queues are sharp screenshots
-  with sample data, served unresized. Front desk, tall on the right, and
-  Triage are forms drawn in code that fill themselves in
-  (`MarketingFormReplay`): registering a patient ends with Register and
-  check in and a notice; vital signs end with the Routine triage band. Each
-  plays three times while on screen, then stays filled; under reduced motion
-  it shows filled. 40 % of the grid rests on the white page. The grid is at
-  most 1200 px wide and never under 672 px; on phones it is cropped so the
-  registration form shows whole.
+  width on phones. Below them HealthSchedule's screens float as separate cards
+  (`MarketingFloatingScreens`): rounded, with a light, soft shadow, at
+  different heights, overlapping a little. In the middle the overview and,
+  in front of its lower edge, the vital-signs queue: close-up screenshots
+  with sample data, cropped to a detail and served unresized so their text
+  stays legible. At the front left the vital-signs form and at the right
+  the registration form are drawn in code and fill themselves in
+  (`MarketingFormReplay`): each field takes focus and its value is typed;
+  vital signs end with the Routine triage band, registration with Register
+  and check in and a notice. Each plays three times while on screen, then
+  stays filled; under reduced motion it shows filled. 40 % of the group
+  rests on the white page. The group is at most 1200 px wide and never
+  under 672 px; on phones it is cropped and the overview is centred.
 - **Header.** As in Figma, but spanning the full screen width like
   bamboohr.com (20 px side margins on phones, 32 px on tablets, 48 px from
   1280 px): white, sticky, 64 px tall on phones and 72 px from

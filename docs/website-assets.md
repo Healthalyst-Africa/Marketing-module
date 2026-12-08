@@ -189,7 +189,7 @@ and photographer for both, or replace them, before release.
 
 ## Hero product screens — 8 December 2026
 
-Two WebP screenshots in `public/images/hero-bento/`, taken from
+Two WebP screenshots in `public/images/hero-close-ups/`, taken from
 HealthSchedule (healthschedule.okrenahealth.com) in a signed-in browser at
 1.6× page zoom, cropped to a detail, and converted with the existing Sharp
 dependency at quality 92. They are served unresized (`unoptimized`), as
