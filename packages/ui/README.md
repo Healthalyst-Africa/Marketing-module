@@ -39,10 +39,11 @@ Dedicated visual components built from the primitives. Private helpers of one co
 - `@okrenahealth/ui/components/action-link`
 - `@okrenahealth/ui/components/dynamic-form-fields`
 - `@okrenahealth/ui/components/color-swatch`
-- `@okrenahealth/ui/components/palette-selector`
-- `@okrenahealth/ui/components/design-preview`
-- `@okrenahealth/ui/components/design-control-panel`
-- `@okrenahealth/ui/components/theme-preference-provider`
+- `@okrenahealth/ui/components/design-control-panel` (the design system
+  preview: colours, type steps, corners, shadows, buttons and logo versions
+  supplied by the application)
+- `@okrenahealth/ui/components/brand-lockup` (a logo: the mark with the name
+  as live text, or the mark alone, announced once by its accessible name)
 - `@okrenahealth/ui/components/marketing-section`
 - `@okrenahealth/ui/components/marketing-navigation` (sticky header; the
   Solutions panel spans the screen and rolls down to open and up to close;
@@ -139,7 +140,6 @@ or import it, and never copy GitLab's logo or any third-party brand logo.
 
 ### Types, forms, configuration and utilities
 
-- `@okrenahealth/ui/lib/theme-preference`
 - `@okrenahealth/ui/lib/form-control-variants` holds the surface, focus and
   height variants shared by the input, text area and select trigger.
 - `@okrenahealth/ui/types/form-definition` describes form fields and their groups

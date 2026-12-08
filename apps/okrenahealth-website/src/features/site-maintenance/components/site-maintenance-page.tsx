@@ -1,5 +1,5 @@
 import { MarketingHoldingPage } from "@okrenahealth/ui/components/marketing-holding-page";
-import { LogoMark } from "~/components/ui/healthalyst-brand";
+import { OkrenaHealthLogo } from "~/components/ui/okrena-health-brand";
 import { COMPANY_WHATSAPP_DESTINATION } from "~/config/company-phone";
 import { SITE_MAINTENANCE_CONTENT } from "~/features/site-maintenance/config/site-maintenance";
 
@@ -10,7 +10,7 @@ import { SITE_MAINTENANCE_CONTENT } from "~/features/site-maintenance/config/sit
 export function SiteMaintenancePage() {
   return (
     <MarketingHoldingPage
-      brand={<LogoMark />}
+      brand={<OkrenaHealthLogo size="large" />}
       heading={SITE_MAINTENANCE_CONTENT.heading}
       description={SITE_MAINTENANCE_CONTENT.description}
       action={

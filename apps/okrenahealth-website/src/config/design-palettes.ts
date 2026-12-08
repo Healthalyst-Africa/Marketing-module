@@ -1,186 +1,202 @@
-import type { DesignPaletteOption } from "@okrenahealth/ui/components/palette-selector";
-import type { ThemePreferenceConfiguration } from "@okrenahealth/ui/lib/theme-preference";
+/**
+ * The Okrena Health colour palette, from the company's Figma landing page
+ * (issue #59). Values were measured from the prototype on screen and are to
+ * be confirmed against the Figma file; every colour lives here, so a
+ * correction is a change to this file only.
+ *
+ * Contrast (WCAG 2.2): body text on the page 12.3:1, soft text on the page
+ * 5.4:1, white on forest 14.3:1, forest on gold 5.9:1, white on the top of
+ * the hero gradient 8.2:1. White on the bottom of the hero gradient is 3.9:1,
+ * so text there must be large (24 px and up). Gold reaches 2.4:1 on white:
+ * it is for fills, lines and marks, never for text on light surfaces.
+ */
+export const OKRENA_HEALTH_COLOURS = {
+  /** Dark panels, primary buttons, headings on cream. */
+  forest: "#13301E",
+  /** Primary button hover. */
+  forestHover: "#1E4530",
+  /** The darkest green, for the footer wordmark tint and deep shadows. */
+  forestDeep: "#0B1D12",
+  /** Hero field, top of the gradient. */
+  heroStart: "#025950",
+  /** Hero field, bottom of the gradient. */
+  heroEnd: "#019279",
+  /** Concentric arcs drawn over the hero field. */
+  heroArc: "#017060",
+  /** The logo's plus, the accent button, lines in diagrams. */
+  gold: "#C8A062",
+  /** Pale gold for small text and icons on green (5.5:1 on the hero). */
+  goldPale: "#E4D0B1",
+  /** Closing band gradient, light end. */
+  mint: "#B9F7E8",
+  /** Closing band gradient, deep end. */
+  mintDeep: "#24CEA9",
+  /** The warm "African realities" band and subtle gold surfaces. */
+  cream: "#FFFCF5",
+  /** The page surface. */
+  page: "#FBFBFB",
+  /** Product card text panels, the footer, quiet fills. */
+  panel: "#F4F6F5",
+  /** Circles in the hub diagram, illustration discs. */
+  mist: "#D7E1DA",
+  /** Headings on light surfaces. */
+  ink: "#1E2420",
+  /** Body text: warm, after BambooHR. */
+  copy: "#38312F",
+  /** Descriptions, helper text, captions. */
+  inkSoft: "#5F6B64",
+  /** 1 px edges of cards and panels. */
+  edge: "#E3E8E5",
+  /** Stronger edges and dividers. */
+  edgeStrong: "#C5D0C9",
+  /** Form control borders: 3.6:1 on white, as WCAG asks of controls. */
+  controlEdge: "#748B80",
+  /** Feature check marks (icons only: 3.1:1 on white). */
+  success: "#22A75A",
+  /** Field errors and destructive actions. */
+  error: "#B42318",
+  white: "#FFFFFF",
+} as const;
 
-interface PaletteColors {
-  primary: string;
-  emphasis: string;
-  deep: string;
-  accent: string;
-  accentLight: string;
-  /** A near-white surface tinted with the accent, such as the footer. */
-  accentSubtle: string;
-  accentOnPrimary: string;
-  background: string;
-  backgroundAlternate: string;
-  backgroundLight: string;
-  border: string;
-  borderStrong: string;
-  controlBorder: string;
-  decorativeMuted: string;
-  foreground: string;
-  secondaryForeground: string;
+type OkrenaHealthColourName = keyof typeof OKRENA_HEALTH_COLOURS;
+
+/** One colour as the design system preview lists it. */
+export interface DesignColour {
+  label: string;
+  value: string;
+  use: string;
 }
 
-interface WebsitePalette {
-  identifier: string;
+/** The colours grouped as `DESIGN.md` describes them. */
+export const DESIGN_COLOUR_GROUPS: readonly {
   name: string;
-  description: string;
-  colors: PaletteColors;
-}
-
-export const WEBSITE_PALETTES: readonly WebsitePalette[] = [
+  colours: readonly DesignColour[];
+}[] = [
   {
-    identifier: "original",
-    name: "Forest and gold",
-    description:
-      "The original Okrena Health palette. Calm, grounded and familiar.",
-    colors: {
-      primary: "#183020",
-      emphasis: "#254533",
-      deep: "#0E1510",
-      accent: "#B8935A",
-      accentLight: "#CFA96E",
-      accentSubtle: "#FFFCF5",
-      accentOnPrimary: "#B8935A",
-      background: "#F9F6F0",
-      backgroundAlternate: "#F2EDE3",
-      backgroundLight: "#FAF4EB",
-      border: "#E2D9C8",
-      borderStrong: "#C8BCA8",
-      controlBorder: "#8C8170",
-      decorativeMuted: "#9A9282",
-      foreground: "#0E1510",
-      secondaryForeground: "#3D3830",
-    },
+    name: "Brand",
+    colours: [
+      {
+        label: "Forest",
+        value: OKRENA_HEALTH_COLOURS.forest,
+        use: "Primary buttons, dark panels",
+      },
+      {
+        label: "Hero green, top",
+        value: OKRENA_HEALTH_COLOURS.heroStart,
+        use: "Hero gradient",
+      },
+      {
+        label: "Hero green, bottom",
+        value: OKRENA_HEALTH_COLOURS.heroEnd,
+        use: "Hero gradient",
+      },
+      {
+        label: "Hero arc",
+        value: OKRENA_HEALTH_COLOURS.heroArc,
+        use: "Arcs in the hero",
+      },
+      {
+        label: "Gold",
+        value: OKRENA_HEALTH_COLOURS.gold,
+        use: "Accent button, logo plus, lines",
+      },
+      {
+        label: "Pale gold",
+        value: OKRENA_HEALTH_COLOURS.goldPale,
+        use: "Small text on green",
+      },
+      {
+        label: "Mint",
+        value: OKRENA_HEALTH_COLOURS.mint,
+        use: "Closing band",
+      },
+      {
+        label: "Mint, deep",
+        value: OKRENA_HEALTH_COLOURS.mintDeep,
+        use: "Closing band",
+      },
+    ],
   },
   {
-    identifier: "green-gold",
-    name: "Green and gold",
-    description:
-      "Fresh green on warm cream, with the brand gold (#C8A062, from the company Figma file) as the accent.",
-    colors: {
-      primary: "#145A46",
-      emphasis: "#0F4637",
-      deep: "#112C23",
-      // Gold reaches 2.4:1 on white, so it is for fills with dark text,
-      // markers and decoration, never for text or focus on light surfaces.
-      accent: "#C8A062",
-      accentLight: "#E4D0B1",
-      // The subtle gold background of the Figma file's step cards.
-      accentSubtle: "#FFFCF5",
-      // Pale gold for text and icons on the primary green (5.4:1).
-      accentOnPrimary: "#E4D0B1",
-      background: "#FAF7EF",
-      backgroundAlternate: "#EAF2EC",
-      backgroundLight: "#FFF9F5",
-      border: "#CDDCD2",
-      borderStrong: "#9CB9AA",
-      controlBorder: "#748B80",
-      decorativeMuted: "#80968A",
-      foreground: "#112C23",
-      secondaryForeground: "#40584E",
-    },
+    name: "Surfaces",
+    colours: [
+      {
+        label: "Page",
+        value: OKRENA_HEALTH_COLOURS.page,
+        use: "Page background",
+      },
+      {
+        label: "Card",
+        value: OKRENA_HEALTH_COLOURS.white,
+        use: "Cards, fields, menus",
+      },
+      {
+        label: "Panel",
+        value: OKRENA_HEALTH_COLOURS.panel,
+        use: "Product panels, footer",
+      },
+      {
+        label: "Cream",
+        value: OKRENA_HEALTH_COLOURS.cream,
+        use: "Warm bands",
+      },
+      {
+        label: "Mist",
+        value: OKRENA_HEALTH_COLOURS.mist,
+        use: "Diagram circles",
+      },
+    ],
   },
   {
-    identifier: "green-coral",
-    name: "Green and coral",
-    description: "Fresh green with a warm coral accent. Open and approachable.",
-    colors: {
-      primary: "#145A46",
-      emphasis: "#0F4637",
-      deep: "#112C23",
-      accent: "#ED927D",
-      accentLight: "#F5B6A6",
-      accentSubtle: "#FFF8F5",
-      accentOnPrimary: "#F5B6A6",
-      background: "#FAF7EF",
-      backgroundAlternate: "#EAF2EC",
-      backgroundLight: "#FFF9F5",
-      border: "#CDDCD2",
-      borderStrong: "#9CB9AA",
-      controlBorder: "#748B80",
-      decorativeMuted: "#80968A",
-      foreground: "#112C23",
-      secondaryForeground: "#40584E",
-    },
-  },
-  {
-    identifier: "cobalt-citrus",
-    name: "Cobalt and citrus",
-    description: "Clear blue with a citrus accent. Energetic and precise.",
-    colors: {
-      primary: "#224CC7",
-      emphasis: "#193BA2",
-      deep: "#162440",
-      accent: "#E7CF58",
-      accentLight: "#F2E29B",
-      accentSubtle: "#FFFDF0",
-      accentOnPrimary: "#E7CF58",
-      background: "#F6F8FE",
-      backgroundAlternate: "#EAF0FC",
-      backgroundLight: "#FCFDFF",
-      border: "#CCD7EE",
-      borderStrong: "#A0B3DA",
-      controlBorder: "#7C8FB2",
-      decorativeMuted: "#8495B8",
-      foreground: "#162440",
-      secondaryForeground: "#47536C",
-    },
-  },
-  {
-    identifier: "plum-peach",
-    name: "Plum and peach",
-    description: "Rich plum with soft peach. Warm, thoughtful and expressive.",
-    colors: {
-      primary: "#582D64",
-      emphasis: "#45224F",
-      deep: "#2C2030",
-      accent: "#F0B39D",
-      accentLight: "#F7D4C6",
-      accentSubtle: "#FFF9F6",
-      accentOnPrimary: "#F0B39D",
-      background: "#FBF6F3",
-      backgroundAlternate: "#F1E8F0",
-      backgroundLight: "#FFFAF7",
-      border: "#DDCFDC",
-      borderStrong: "#BEA6BD",
-      controlBorder: "#958097",
-      decorativeMuted: "#AC95AD",
-      foreground: "#2C2030",
-      secondaryForeground: "#5D4B60",
-    },
+    name: "Text and lines",
+    colours: [
+      {
+        label: "Ink",
+        value: OKRENA_HEALTH_COLOURS.ink,
+        use: "Headings",
+      },
+      {
+        label: "Copy",
+        value: OKRENA_HEALTH_COLOURS.copy,
+        use: "Body text",
+      },
+      {
+        label: "Soft ink",
+        value: OKRENA_HEALTH_COLOURS.inkSoft,
+        use: "Descriptions, helper text",
+      },
+      {
+        label: "Edge",
+        value: OKRENA_HEALTH_COLOURS.edge,
+        use: "Card edges",
+      },
+      {
+        label: "Control edge",
+        value: OKRENA_HEALTH_COLOURS.controlEdge,
+        use: "Field borders",
+      },
+      {
+        label: "Success",
+        value: OKRENA_HEALTH_COLOURS.success,
+        use: "Check marks",
+      },
+      {
+        label: "Error",
+        value: OKRENA_HEALTH_COLOURS.error,
+        use: "Field errors",
+      },
+    ],
   },
 ];
 
-export const DESIGN_PALETTE_OPTIONS: readonly DesignPaletteOption[] =
-  WEBSITE_PALETTES.map((palette) => ({
-    identifier: palette.identifier,
-    name: palette.name,
-    description: palette.description,
-    colors: [
-      { label: "Primary", value: palette.colors.primary },
-      { label: "Accent", value: palette.colors.accent },
-      { label: "Background", value: palette.colors.background },
-      { label: "Foreground", value: palette.colors.foreground },
-      { label: "Surface", value: "#FFFFFF" },
-      { label: "Border", value: palette.colors.border },
-    ],
-  }));
-
-export const THEME_PREFERENCE_CONFIGURATION: ThemePreferenceConfiguration = {
-  cookieName: "healthalyst-design-palette",
-  defaultIdentifier: "green-gold",
-  paletteIdentifiers: WEBSITE_PALETTES.map((palette) => palette.identifier),
-};
-
-function colorChannels(hexadecimal: string): number[] {
+function colourChannels(hexadecimal: string): number[] {
   return [1, 3, 5].map((offset) =>
     Number.parseInt(hexadecimal.slice(offset, offset + 2), 16)
   );
 }
 
 function hueSaturationLightness(hexadecimal: string): string {
-  const [red = 0, green = 0, blue = 0] = colorChannels(hexadecimal).map(
+  const [red = 0, green = 0, blue = 0] = colourChannels(hexadecimal).map(
     (channel) => channel / 255
   );
   const maximum = Math.max(red, green, blue);
@@ -199,52 +215,77 @@ function hueSaturationLightness(hexadecimal: string): string {
   return `${hue.toFixed(2)} ${(saturation * 100).toFixed(2)}% ${(lightness * 100).toFixed(2)}%`;
 }
 
-// Brand aliases support the existing pages; new shared components use semantic roles.
-export const WEBSITE_THEME_STYLES = WEBSITE_PALETTES.map((palette) => {
-  const colors = palette.colors;
-  const semanticColors = {
-    background: colors.background,
-    foreground: colors.foreground,
-    card: "#FFFFFF",
-    "card-foreground": colors.foreground,
-    popover: "#FFFFFF",
-    "popover-foreground": colors.foreground,
-    primary: colors.primary,
-    "primary-foreground": "#FFFFFF",
-    secondary: colors.backgroundAlternate,
-    "secondary-foreground": colors.primary,
-    muted: colors.backgroundAlternate,
-    "muted-foreground": colors.secondaryForeground,
-    accent: colors.accent,
-    "accent-foreground": colors.foreground,
-    "accent-subtle": colors.accentSubtle,
-    destructive: "#B42318",
-    "destructive-foreground": "#FFFFFF",
-    border: colors.border,
-    input: colors.controlBorder,
-    ring: colors.primary,
-  };
-  const brandColors = {
-    forest: colors.primary,
-    "forest-mid": colors.emphasis,
-    "forest-deep": colors.deep,
-    gold: colors.accent,
-    "gold-light": colors.accentLight,
-    "accent-on-primary": colors.accentOnPrimary,
-    cream: colors.background,
-    "cream-dark": colors.backgroundAlternate,
-    "cream-light": colors.backgroundLight,
-    sand: colors.border,
-    "sand-dark": colors.borderStrong,
-    ink: colors.foreground,
-    "ink-soft": colors.secondaryForeground,
-    muted: colors.decorativeMuted,
-  };
-  const semanticDeclarations = Object.entries(semanticColors).map(
-    ([role, color]) => `--${role}:${hueSaturationLightness(color)};`
-  );
-  const brandDeclarations = Object.entries(brandColors).map(
-    ([role, color]) => `--brand-${role}:${colorChannels(color).join(" ")};`
-  );
-  return `html[data-palette="${palette.identifier}"]{${semanticDeclarations.join("")}${brandDeclarations.join("")}}`;
-}).join("\n");
+const colours = OKRENA_HEALTH_COLOURS;
+
+/** Semantic roles read by the shared shadcn components, as HSL channels. */
+const SEMANTIC_COLOURS: Record<string, string> = {
+  background: colours.page,
+  foreground: colours.ink,
+  card: colours.white,
+  "card-foreground": colours.ink,
+  popover: colours.white,
+  "popover-foreground": colours.ink,
+  primary: colours.forest,
+  "primary-foreground": colours.white,
+  secondary: colours.panel,
+  "secondary-foreground": colours.forest,
+  muted: colours.panel,
+  "muted-foreground": colours.inkSoft,
+  accent: colours.gold,
+  "accent-foreground": colours.forest,
+  "accent-subtle": colours.cream,
+  destructive: colours.error,
+  "destructive-foreground": colours.white,
+  border: colours.edge,
+  input: colours.controlEdge,
+  ring: colours.forest,
+};
+
+/**
+ * Brand colours as RGB channels for Tailwind's `rgb(… / <alpha-value>)`.
+ * The older names (forest-mid, cream-dark, sand, …) keep the existing pages
+ * working until each section is rebuilt; new work uses the new names.
+ */
+const BRAND_COLOURS: Record<string, OkrenaHealthColourName> = {
+  forest: "forest",
+  "forest-mid": "forestHover",
+  "forest-deep": "forestDeep",
+  gold: "gold",
+  "gold-light": "goldPale",
+  "accent-on-primary": "goldPale",
+  cream: "cream",
+  "cream-dark": "panel",
+  "cream-light": "cream",
+  sand: "edge",
+  "sand-dark": "edgeStrong",
+  ink: "ink",
+  "ink-soft": "inkSoft",
+  muted: "inkSoft",
+  "hero-start": "heroStart",
+  "hero-end": "heroEnd",
+  "hero-arc": "heroArc",
+  mint: "mint",
+  "mint-deep": "mintDeep",
+  page: "page",
+  panel: "panel",
+  mist: "mist",
+  copy: "copy",
+  edge: "edge",
+  "edge-strong": "edgeStrong",
+  success: "success",
+};
+
+/**
+ * The palette as CSS custom properties. `html:root` outranks the shared
+ * package's neutral `:root` defaults whatever order the stylesheets load in.
+ */
+export const WEBSITE_THEME_STYLES = `html:root{${Object.entries(
+  SEMANTIC_COLOURS
+)
+  .map(([role, colour]) => `--${role}:${hueSaturationLightness(colour)};`)
+  .join("")}${Object.entries(BRAND_COLOURS)
+  .map(
+    ([role, colourName]) =>
+      `--brand-${role}:${colourChannels(colours[colourName]).join(" ")};`
+  )
+  .join("")}}`;

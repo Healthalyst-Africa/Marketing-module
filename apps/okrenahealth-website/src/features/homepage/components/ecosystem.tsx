@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MarketingContentSection } from "@okrenahealth/ui/components/marketing-content-section";
 import { MarketingHubDiagram } from "@okrenahealth/ui/components/marketing-hub-diagram";
-import { LogoMark } from "~/components/ui/healthalyst-brand";
+import { OkrenaHealthLogo } from "~/components/ui/okrena-health-brand";
 import { PRODUCT_ICONS_BY_NAME } from "~/shared/products/config/product-icons";
 import { PRODUCT_ILLUSTRATIONS_BY_NAME } from "~/shared/products/config/product-illustrations";
 import { HOMEPAGE_ECOSYSTEM_CONTENT } from "~/features/homepage/config/homepage-content";
@@ -17,7 +17,7 @@ export default function Ecosystem() {
       introduction={<p>{HOMEPAGE_ECOSYSTEM_CONTENT.introduction}</p>}
     >
       <MarketingHubDiagram
-        hub={<LogoMark size="large" layout="stacked" />}
+        hub={<OkrenaHealthLogo variant="mark" size="hub" />}
         listLabel={HOMEPAGE_ECOSYSTEM_CONTENT.listLabel}
         nodes={PRODUCTS.map((product) => ({
           title: product.name,

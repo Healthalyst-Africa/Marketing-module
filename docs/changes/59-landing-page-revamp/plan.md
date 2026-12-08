@@ -61,20 +61,20 @@ These do not block pull requests 1–3 but do block the sections named.
 
 ### 1. Design tokens, buttons and logo
 
-| File                                                                        | Change                                                                                                   |
-| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `apps/okrenahealth-website/src/config/design-palettes.ts`                   | The specification's colours as semantic and `--brand-*` tokens (forest, hero green, gold, mint, cream…)  |
-| `apps/okrenahealth-website/tailwind.config.ts`                              | Type scale (display, section, card title, item title, lede, body, label, small), spacing, radii, shadows |
-| `apps/okrenahealth-website/src/app/globals.css`                             | Body weight 400, text colour, focus ring, motion durations, reduced-motion rule                          |
-| `apps/okrenahealth-website/src/app/layout.tsx`                              | Inter weights 400/500/600; Young Serif unchanged                                                         |
-| `packages/ui/src/primitives/button.tsx`                                     | Variants `primary` (forest), `accent` (gold), `outline`, `quiet`; pill shape default for the website     |
-| `packages/ui/src/components/action-button.tsx`, `action-link.tsx`           | Pass the new variants through; types updated                                                             |
-| `packages/ui/src/components/brand-logo.tsx` (new)                           | Ring "O" with gold plus and "okrenahealth" text; `lockup` / `mark`, `light` / `dark`                     |
-| `apps/okrenahealth-website/src/components/ui/okrena-health-brand.tsx`       | Replaces `healthalyst-brand.tsx`; supplies the logo to the header, footer and holding page               |
-| `apps/okrenahealth-website/public/brand/`                                   | Favicon and Apple icon from the mark                                                                     |
-| `packages/ui/src/components/design-control-panel.tsx`, `design-preview.tsx` | Show the new colours, type scale, spacing, radii, shadows, buttons and logo                              |
-| `DESIGN.md`                                                                 | Rewritten to the specification, with the "Rules this replaces" table                                     |
-| `AGENTS.md`                                                                 | The palette sentence names the new palette and points at `DESIGN.md`                                     |
+| File                                                                                                                                | Change                                                                                                                   |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `apps/okrenahealth-website/src/config/design-palettes.ts`                                                                           | One Okrena Health palette as semantic and `--brand-*` tokens; the five exploratory palettes are retired                  |
+| `apps/okrenahealth-website/tailwind.config.ts`                                                                                      | Type scale, content width, margins, section spacing, radii, shadows, hero and mint gradients, new colour names           |
+| `apps/okrenahealth-website/src/app/globals.css`                                                                                     | Body text 400 in the copy colour on the page surface; every transition removed under reduced motion                      |
+| `apps/okrenahealth-website/src/app/layout.tsx`                                                                                      | Palette tokens without the palette cookie, script or provider                                                            |
+| `packages/ui/src/primitives/button.tsx`                                                                                             | `accent` variant (gold on green), pill by default, 44 px default height, Inter 500 labels, `field` shape                 |
+| `packages/ui/src/components/brand-lockup.tsx` (new)                                                                                 | A logo: mark plus live-text name, or the mark alone, announced once; replaces `brand-wordmark.tsx`                       |
+| `apps/okrenahealth-website/src/components/ui/okrena-health-brand.tsx`                                                               | Replaces `healthalyst-brand.tsx`: the traced Figma mark and `OkrenaHealthLogo`; header, footer, holding page, hubs moved |
+| `apps/okrenahealth-website/public/brand/`                                                                                           | Favicon, Apple icon and social image rendered from the new mark                                                          |
+| `packages/ui/src/components/design-control-panel.tsx`, `apps/.../config/design-system-preview.ts`                                   | The design system preview: logo, colours, type, buttons, corners, depth, fields                                          |
+| `packages/ui/src/components/palette-selector.tsx`, `theme-preference-provider.tsx`, `design-preview.tsx`, `lib/theme-preference.ts` | Deleted with the palette exploration                                                                                     |
+| `DESIGN.md`                                                                                                                         | Rewritten to the specification, with the "Rules this replaces" table; inner-page records kept                            |
+| `AGENTS.md`, `docs/website-assets.md`, `packages/ui/README.md`, `apps/okrenahealth-website/README.md`                               | Name the new palette, logo and kept icon style; drop the retired components                                              |
 
 ### 2. Shared parts
 

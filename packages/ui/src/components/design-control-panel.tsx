@@ -1,238 +1,311 @@
-"use client";
-
-import { useId, type ReactElement } from "react";
+import { useId, type ReactElement, type ReactNode } from "react";
 import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@okrenahealth/ui/primitives/card";
 import { ColorSwatch } from "@okrenahealth/ui/components/color-swatch";
-import {
-  DesignPreview,
-  type DesignPreviewContent,
-} from "@okrenahealth/ui/components/design-preview";
-import {
-  PaletteSelector,
-  type DesignPaletteOption,
-} from "@okrenahealth/ui/components/palette-selector";
 import {
   Field,
   FieldDescription,
+  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@okrenahealth/ui/primitives/field";
 import { Input } from "@okrenahealth/ui/primitives/input";
-import { Textarea } from "@okrenahealth/ui/primitives/textarea";
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@okrenahealth/ui/primitives/alert";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@okrenahealth/ui/primitives/accordion";
-import { useThemePreference } from "@okrenahealth/ui/components/theme-preference-provider";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
-export function DesignControlPanel({
-  palettes,
-  previewContent,
-  websiteLink,
+export interface DesignControlPanelColour {
+  label: string;
+  value: string;
+  use: string;
+}
+
+export interface DesignControlPanelColourGroup {
+  name: string;
+  colours: readonly DesignControlPanelColour[];
+}
+
+/** One step of the type scale, rendered with the classes that produce it. */
+export interface DesignControlPanelTypeStep {
+  name: string;
+  specification: string;
+  className: string;
+  sample: string;
+}
+
+/** A corner radius or a shadow, rendered on a sample surface. */
+export interface DesignControlPanelSurfaceToken {
+  name: string;
+  value: string;
+  use: string;
+  className: string;
+}
+
+/** A logo version, shown on the surface it is made for. */
+export interface DesignControlPanelLogo {
+  name: string;
+  logo: ReactNode;
+  surfaceClassName: string;
+}
+
+function PreviewSection({
+  title,
+  description,
+  children,
 }: {
-  palettes: readonly DesignPaletteOption[];
-  previewContent: DesignPreviewContent;
-  websiteLink: ReactElement;
+  title: string;
+  description: string;
+  children: ReactNode;
 }) {
-  const {
-    selectedIdentifier,
-    defaultIdentifier,
-    persistenceAvailable,
-    selectPalette,
-    resetPalette,
-  } = useThemePreference();
-  const fieldIdentifier = useId();
-  const selectedPalette = palettes.find(
-    (palette) => palette.identifier === selectedIdentifier
+  const headingIdentifier = useId();
+  return (
+    <section
+      aria-labelledby={headingIdentifier}
+      className="grid gap-6 border-t border-border pt-10"
+    >
+      <div className="max-w-2xl">
+        <h2 id={headingIdentifier} className="font-serif text-2xl font-normal">
+          {title}
+        </h2>
+        <p className="mt-2 text-sm text-muted-foreground">{description}</p>
+      </div>
+      {children}
+    </section>
   );
+}
+
+const BUTTON_SAMPLES = [
+  { variant: "default", label: "Primary", use: "The main action on light" },
+  { variant: "outline", label: "Outline", use: "A second action on light" },
+  { variant: "link", label: "Quiet link", use: "A text action" },
+] as const;
+
+/**
+ * The design system preview: every colour, type step, corner, shadow, button
+ * and logo version, so each can be reviewed before a page uses it. The
+ * application supplies its values; this component only lays them out.
+ */
+export function DesignControlPanel({
+  title,
+  description,
+  websiteLink,
+  colourGroups,
+  typeSteps,
+  corners,
+  shadows,
+  logos,
+  brandFieldClassName,
+}: {
+  title: string;
+  description: string;
+  websiteLink: ReactElement;
+  colourGroups: readonly DesignControlPanelColourGroup[];
+  typeSteps: readonly DesignControlPanelTypeStep[];
+  corners: readonly DesignControlPanelSurfaceToken[];
+  shadows: readonly DesignControlPanelSurfaceToken[];
+  logos: readonly DesignControlPanelLogo[];
+  /** Classes for a brand-coloured field, to show the buttons made for it. */
+  brandFieldClassName: string;
+}) {
+  const fieldIdentifier = useId();
 
   return (
-    <main className="mx-auto min-h-screen max-w-[1400px] px-5 py-8 text-foreground sm:px-8 sm:py-12 lg:px-12">
-      <header className="mb-10 flex flex-col gap-6 pb-8 lg:flex-row lg:items-end lg:justify-between">
+    <main className="mx-auto grid min-h-screen max-w-content gap-12 px-5 py-12 md:px-8 lg:px-10">
+      <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="mb-3 text-sm text-muted-foreground">
-            Experimental design system
-          </p>
-          <h1 className="font-serif text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
-            Design control panel
-          </h1>
-          <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Explore the website in a different colour palette. Visitors without
-            a saved preference see the default palette.
-          </p>
+          <p className="mb-3 text-sm text-muted-foreground">Design system</p>
+          <h1 className="font-serif text-section font-normal">{title}</h1>
+          <p className="mt-4 text-lede text-muted-foreground">{description}</p>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <ActionLink variant="outline">{websiteLink}</ActionLink>
-          <ActionButton
-            type="button"
-            onClick={resetPalette}
-            disabled={selectedIdentifier === defaultIdentifier}
-          >
-            Reset to default
-          </ActionButton>
-        </div>
+        <ActionLink variant="outline">{websiteLink}</ActionLink>
       </header>
 
-      {!persistenceAvailable && (
-        <Alert className="mb-8">
-          <AlertTitle>
-            <h2>Preference could not be saved</h2>
-          </AlertTitle>
-          <AlertDescription>
-            This palette will work for this visit. Allow preference cookies to
-            keep it after a reload.
-          </AlertDescription>
-        </Alert>
-      )}
-
-      <div className="grid items-start gap-10 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-12">
-        <aside aria-label="Palette selection" className="min-w-0">
-          <PaletteSelector
-            palettes={palettes}
-            selectedIdentifier={selectedIdentifier}
-            onSelect={selectPalette}
-          />
-          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-            With preference cookies enabled, your choice carries across the
-            website, reloads and other open tabs. Reset removes the saved
-            preference. A product designer will make the final design decision.
-          </p>
-        </aside>
-
-        <div className="grid min-w-0 gap-8">
-          <section aria-labelledby="preview-heading" className="grid gap-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="preview-heading" className="text-lg font-medium">
-                Website preview
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                {selectedPalette?.name}
-              </p>
-            </div>
-            <DesignPreview content={previewContent} />
-          </section>
-
-          <section aria-labelledby="palette-colours-heading">
-            <h2
-              id="palette-colours-heading"
-              className="mb-4 text-lg font-medium"
-            >
-              Palette colours
-            </h2>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
-              {selectedPalette?.colors.map((color) => (
-                <ColorSwatch
-                  key={color.label}
-                  color={color.value}
-                  label={color.label}
-                />
-              ))}
-            </div>
-          </section>
-
-          <Card className="rounded-xl shadow-none">
-            <CardHeader>
-              <CardTitle>
-                <h2 className="text-lg font-medium">Shared components</h2>
-              </CardTitle>
-              <CardDescription>
-                These fields demonstrate styling and do not send a message.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="grid gap-6">
-              <FieldGroup className="gap-5">
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field>
-                    <FieldLabel htmlFor={`${fieldIdentifier}-name`}>
-                      Name
-                    </FieldLabel>
-                    <Input
-                      id={`${fieldIdentifier}-name`}
-                      placeholder="Your name"
-                      autoComplete="off"
-                    />
-                  </Field>
-                  <Field data-disabled="true">
-                    <FieldLabel htmlFor={`${fieldIdentifier}-disabled`}>
-                      Disabled field
-                    </FieldLabel>
-                    <Input
-                      id={`${fieldIdentifier}-disabled`}
-                      value="Unavailable in this preview"
-                      disabled
-                    />
-                  </Field>
-                </div>
-                <Field>
-                  <FieldLabel htmlFor={`${fieldIdentifier}-message`}>
-                    Message
-                  </FieldLabel>
-                  <Textarea
-                    id={`${fieldIdentifier}-message`}
-                    placeholder="Try the input and focus styles"
-                    className="min-h-24"
-                  />
-                  <FieldDescription>
-                    Sample input stays on this page and is never submitted.
-                  </FieldDescription>
-                </Field>
-              </FieldGroup>
-              <div>
-                <ActionButton type="button" disabled>
-                  Disabled button
-                </ActionButton>
-              </div>
-              <Alert
-                variant="destructive"
-                role="note"
-                aria-label="Example error styling"
+      <PreviewSection
+        title="Logo"
+        description="The full logo for headers and footers, the mark alone for small spaces and diagrams."
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
+          {logos.map((logoVersion) => (
+            <figure key={logoVersion.name} className="grid gap-3">
+              <div
+                className={cn(
+                  "flex min-h-40 items-center justify-center rounded-card border border-border p-8",
+                  logoVersion.surfaceClassName
+                )}
               >
-                <AlertTitle>
-                  <h3>Example error state</h3>
-                </AlertTitle>
-                <AlertDescription>
-                  This shows the shared error styling. No request has been made.
-                </AlertDescription>
-              </Alert>
-              <Accordion type="single" collapsible>
-                <AccordionItem value="preview-details">
-                  <AccordionTrigger>
-                    How does the preview work?
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    The palette changes shared colour tokens. Typography, page
-                    content and layout stay the same. Use “View website” to see
-                    the chosen colours on the marketing pages.
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </CardContent>
-          </Card>
+                {logoVersion.logo}
+              </div>
+              <figcaption className="text-sm text-muted-foreground">
+                {logoVersion.name}
+              </figcaption>
+            </figure>
+          ))}
         </div>
-      </div>
-      <p role="status" aria-live="polite" className="sr-only">
-        Selected palette: {selectedPalette?.name}.{" "}
-        {selectedIdentifier === defaultIdentifier
-          ? "Default palette active."
-          : persistenceAvailable
-            ? "Preference saved."
-            : "Preference could not be saved."}
-      </p>
+      </PreviewSection>
+
+      <PreviewSection
+        title="Colour"
+        description="Each colour has one job. Text colours meet WCAG 2.2 AA on the surfaces they are used on."
+      >
+        {colourGroups.map((group) => (
+          <div key={group.name} className="grid gap-4">
+            <h3 className="text-label text-foreground">{group.name}</h3>
+            <ul className="grid grid-cols-2 gap-5 sm:grid-cols-4 lg:grid-cols-6">
+              {group.colours.map((colour) => (
+                <li key={colour.label} className="grid gap-1">
+                  <ColorSwatch color={colour.value} label={colour.label} />
+                  <span className="text-xs text-muted-foreground">
+                    {colour.use}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </PreviewSection>
+
+      <PreviewSection
+        title="Type"
+        description="Young Serif for headings, Inter for everything else. Sizes shrink smoothly from desktop to phone."
+      >
+        <ul className="grid gap-8">
+          {typeSteps.map((step) => (
+            <li
+              key={step.name}
+              className="grid gap-2 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-8"
+            >
+              <div>
+                <p className="text-label text-foreground">{step.name}</p>
+                <p className="text-xs text-muted-foreground">
+                  {step.specification}
+                </p>
+              </div>
+              <p className={step.className}>{step.sample}</p>
+            </li>
+          ))}
+        </ul>
+      </PreviewSection>
+
+      <PreviewSection
+        title="Buttons"
+        description="Pills throughout, at least 44 px tall. Gold is the main action on a brand-coloured field."
+      >
+        <div className="grid gap-6">
+          <ul className="flex flex-wrap items-start gap-6">
+            {BUTTON_SAMPLES.map((sample) => (
+              <li
+                key={sample.variant}
+                className="grid justify-items-start gap-2"
+              >
+                <ActionButton type="button" variant={sample.variant}>
+                  {sample.label}
+                </ActionButton>
+                <span className="text-xs text-muted-foreground">
+                  {sample.use}
+                </span>
+              </li>
+            ))}
+            <li className="grid justify-items-start gap-2">
+              <ActionButton type="button" isLoading loadingText="Sending">
+                Send
+              </ActionButton>
+              <span className="text-xs text-muted-foreground">Sending</span>
+            </li>
+            <li className="grid justify-items-start gap-2">
+              <ActionButton type="button" disabled>
+                Unavailable
+              </ActionButton>
+              <span className="text-xs text-muted-foreground">Disabled</span>
+            </li>
+          </ul>
+          <div
+            className={cn(
+              "flex flex-wrap items-center gap-4 rounded-panel p-8",
+              brandFieldClassName
+            )}
+          >
+            <ActionButton type="button" variant="accent" size="large">
+              Accent on brand
+            </ActionButton>
+            <ActionButton type="button" variant="inverseOutline" size="large">
+              Outline on brand
+            </ActionButton>
+            <ActionButton type="button" variant="inverse" size="large">
+              Inverse
+            </ActionButton>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <ActionButton type="button" size="small">
+              Small
+            </ActionButton>
+            <ActionButton type="button">Default</ActionButton>
+            <ActionButton type="button" size="large">
+              Large
+            </ActionButton>
+            <ActionButton type="button" size="extraLarge">
+              Extra large
+            </ActionButton>
+          </div>
+        </div>
+      </PreviewSection>
+
+      <PreviewSection
+        title="Corners and depth"
+        description="Rounder as the surface grows. Shadows are soft and green-tinted, never grey."
+      >
+        <ul className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+          {[...corners, ...shadows].map((token) => (
+            <li key={token.name} className="grid gap-3">
+              <div
+                className={cn(
+                  "h-28 border border-border bg-card",
+                  token.className
+                )}
+              />
+              <div>
+                <p className="text-label text-foreground">{token.name}</p>
+                <p className="text-xs text-muted-foreground">
+                  {token.value} · {token.use}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </PreviewSection>
+
+      <PreviewSection
+        title="Fields"
+        description="Persistent labels, helper text and errors linked to the field. These fields send nothing."
+      >
+        <FieldGroup className="max-w-xl gap-5">
+          <Field>
+            <FieldLabel htmlFor={`${fieldIdentifier}-name`}>
+              Full name
+            </FieldLabel>
+            <Input
+              id={`${fieldIdentifier}-name`}
+              autoComplete="off"
+              aria-describedby={`${fieldIdentifier}-name-help`}
+            />
+            <FieldDescription id={`${fieldIdentifier}-name-help`}>
+              As you would like us to address you.
+            </FieldDescription>
+          </Field>
+          <Field data-invalid="true">
+            <FieldLabel htmlFor={`${fieldIdentifier}-email`}>
+              Email address
+            </FieldLabel>
+            <Input
+              id={`${fieldIdentifier}-email`}
+              autoComplete="off"
+              defaultValue="name@example"
+              aria-invalid="true"
+              aria-describedby={`${fieldIdentifier}-email-error`}
+            />
+            <FieldError id={`${fieldIdentifier}-email-error`}>
+              Enter an email address like name@example.com.
+            </FieldError>
+          </Field>
+        </FieldGroup>
+      </PreviewSection>
     </main>
   );
 }

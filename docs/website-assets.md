@@ -126,7 +126,20 @@ elsewhere, and `doctors-reviewing-tablet.webp` is now unused.
 The partnership photograph shows community health education, not staff
 training; replace it if a training image is preferred.
 
-## Brand wordmark — 1 December 2026
+## Logo — 8 December 2026
+
+The logo is the one in the company's Figma landing page: a thick ring (the
+"O") crossed by a gold sweep, with a gold plus at its upper right, followed by
+"okrenahealth" in bold Inter. Until the designer's SVG arrives, the mark is
+traced by hand in `apps/okrenahealth-website/src/components/ui/okrena-health-brand.tsx`
+and drawn through `BrandLockup` from
+`@okrenahealth/ui/components/brand-lockup`. The favicon, Apple touch icon and
+social sharing image in `public/brand/` were rendered from the same tracing
+(forest ring on white for the icons; white logo on forest for the
+1200 × 630 social image). Replace all of them with exports of the designer's
+SVG when it arrives.
+
+## Brand wordmark — 1 December 2026 (replaced)
 
 Okrena Health has no logo yet. The brand mark is the text wordmark
 "Okrena Health" in Young Serif, drawn by `BrandWordmark` from
