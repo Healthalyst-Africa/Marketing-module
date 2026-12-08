@@ -189,22 +189,19 @@ and photographer for both, or replace them, before release.
 
 ## Hero product screens — 8 December 2026
 
-Five WebP cards in `public/images/hero/`, cut with the existing Sharp
-dependency from the "Transparent Healthcare Dashboard Cards" image on the
-Figma landing page (exported at 2×, 2492 × 1104). Each crop starts 12 px
-inside the card's grey border, which the page replaces with rounded corners
-and a shadow; quality 86.
+Four WebP screenshots in `public/images/hero-screens/`, taken from
+HealthSchedule (healthschedule.okrenahealth.com) in a signed-in browser at
+1.45× page zoom, cropped, and converted with the existing Sharp dependency at
+quality 88. The page adds the rounded corners and shadow.
 
-| File                        | Size, bytes        |
-| --------------------------- | ------------------ |
-| `patient-registration.webp` | 448 × 1074, 27,886 |
-| `consultation-triage.webp`  | 874 × 1074, 58,036 |
-| `appointments.webp`         | 1068 × 509, 26,306 |
-| `vital-signs.webp`          | 498 × 530, 17,170  |
-| `team-management.webp`      | 539 × 530, 21,448  |
+| File               | Shows                                       | Size, bytes        |
+| ------------------ | ------------------------------------------- | ------------------ |
+| `overview.webp`    | The overview: "Your work today" tiles       | 1568 × 616, 48,290 |
+| `queues.webp`      | The vital-signs queue, two patients waiting | 1090 × 391, 17,264 |
+| `vital-signs.webp` | The empty vital-signs form and triage bands | 1401 × 682, 36,548 |
+| `calendars.webp`   | Three bookable calendars (staff and a room) | 1494 × 400, 26,448 |
 
-They are mock-ups of product screens. The people named in them (Usman Hassan
-and three staff members) are invented sample data, not patients or staff.
-Like the product card photographs, they look AI-generated: one label reads
-"Retnitched record". Replace them with real product screenshots, using
-sample data only, when the designer supplies them.
+The queue's waiting-time column and the front desk's longest-wait figure are
+left out: the sample data's waits run to hundreds of hours. The people and
+patient numbers shown are sample data in HealthSchedule; confirm that before
+release, and retake the screenshots when the product's screens change.

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
 import { MarketingHero } from "@okrenahealth/ui/components/marketing-hero";
 import { MarketingFloatingScreens } from "@okrenahealth/ui/components/marketing-floating-screens";
-import { LightRaysIllustration } from "@okrenahealth/ui/illustrations/light-rays-illustration";
+import { RadiantArcsIllustration } from "@okrenahealth/ui/illustrations/radiant-arcs-illustration";
 import { HOMEPAGE_HERO_CONTENT } from "~/features/homepage/config/homepage-content";
 import { WAITLIST_ACTION } from "~/features/site-navigation/config/site-navigation";
 import { SamePageSectionLink } from "~/shared/navigation/components/same-page-section-link";
@@ -15,14 +15,15 @@ const STAGE_SMALLEST_WIDTH = 672;
 
 /**
  * The homepage hero, as in Figma: promise, two actions, product screens. The
- * screens float as separate cards over beams of light, as on bamboohr.com.
+ * screens float as separate cards, and the field ends in a curve, as on
+ * bamboohr.com.
  */
 export default function Hero() {
   return (
     <MarketingHero
       identifier={HOMEPAGE_HERO_CONTENT.identifier}
       fieldClassName="bg-hero-field text-primary-foreground"
-      decoration={<LightRaysIllustration className="text-primary-foreground" />}
+      decoration={<RadiantArcsIllustration className="text-hero-arc" />}
       heading={HOMEPAGE_HERO_CONTENT.heading}
       lede={<p>{HOMEPAGE_HERO_CONTENT.lede}</p>}
       actions={

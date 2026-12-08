@@ -142,9 +142,9 @@ Dedicated visual components built from the primitives. Private helpers of one co
 Decorative SVG artwork, hidden from assistive technology. Use these as focal or background pictures, never as interface icons.
 
 - `@okrenahealth/ui/illustrations/contour-pattern-illustration`
-- `@okrenahealth/ui/illustrations/light-rays-illustration` (soft beams of
-  light from both top corners of a brand field, in the current text colour;
-  the homepage hero's `decoration`)
+- `@okrenahealth/ui/illustrations/radiant-arcs-illustration` (faint
+  concentric arcs rising from below a brand field, in the current text
+  colour; the homepage hero's `decoration`)
 - `@okrenahealth/ui/illustrations/care-network-illustration` (decorative hero pattern
   for `MarketingPageHeader`'s `decoration` slot)
 - `@okrenahealth/ui/illustrations/hospital-illustration`,

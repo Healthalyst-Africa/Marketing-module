@@ -85,13 +85,14 @@ export function MarketingHero({
           </div>
         )}
         {/* The field ends in a sweep, low on the left and rising to the
-            right, in the page colour, behind the picture. */}
+            right, in the page colour, behind the picture. It reaches a pixel
+            past the field so no hairline of the field shows beneath it. */}
         <svg
           aria-hidden="true"
           focusable="false"
           viewBox="0 0 1440 200"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[clamp(4rem,11vw,10rem)] w-full text-background"
+          className="pointer-events-none absolute inset-x-0 -bottom-px -z-10 h-[clamp(4rem,11vw,10rem)] w-full text-background"
         >
           <path
             d="M0 200V172C260 190 540 184 810 146C1050 112 1270 58 1440 0V200Z"

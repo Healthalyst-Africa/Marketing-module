@@ -22,7 +22,7 @@ export interface MarketingFloatingScreen {
 
 /**
  * Product screens laid out as separate floating cards at different heights,
- * overlapping a little, each with rounded corners and a soft, deep shadow.
+ * overlapping a little, each with rounded corners and a light, soft shadow.
  * The stage keeps `aspectRatio` (width over height) and fills its parent's
  * width; every screen scales with it.
  */
@@ -48,7 +48,7 @@ export function MarketingFloatingScreens({
       {screens.map((screen, screenIndex) => (
         <div
           key={screenIndex}
-          className="absolute overflow-hidden rounded-[clamp(0.625rem,1.6vw,1.25rem)] bg-white shadow-[0_2px_6px_rgb(6_38_32/0.12),0_18px_40px_-8px_rgb(6_38_32/0.32),0_40px_80px_-24px_rgb(6_38_32/0.35)] ring-1 ring-black/5 [&>img]:object-cover"
+          className="absolute overflow-hidden rounded-[clamp(0.625rem,1.6vw,1.25rem)] bg-white shadow-[0_1px_2px_rgb(6_38_32/0.06),0_12px_32px_-12px_rgb(6_38_32/0.2)] ring-1 ring-black/[0.04] [&>img]:object-cover"
           style={{
             left: `${screen.left}%`,
             top: `${screen.top}%`,

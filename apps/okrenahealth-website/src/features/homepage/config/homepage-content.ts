@@ -16,46 +16,40 @@ export const HOMEPAGE_HERO_CONTENT = {
     destination: "/#products",
   },
   /**
-   * The product screens from Figma, cut into separate cards and laid out as
-   * floating layers. Positions are percentages of a 1200 × 640 stage; the
-   * consultation screen sits in front.
+   * Screenshots of HealthSchedule with sample data, laid out as floating
+   * layers. Positions are percentages of a 1200 × 460 stage; the overview
+   * sits in front.
    */
   productScreens: {
-    stageAspectRatio: 1200 / 640,
-    /** The consultation screen's middle, kept centred on phones. */
-    focus: 0.345,
+    stageAspectRatio: 1200 / 460,
+    /** The overview's middle, kept centred on phones. */
+    focus: 0.5,
     label:
-      "Okrena Health product screens: registering a patient, a consultation with triage observations, the day's appointments, vital signs and team management.",
+      "HealthSchedule screens: the day's overview, a vital-signs queue, recording vital signs with a triage band, and bookable calendars.",
     screens: [
       {
-        source: "/images/hero/patient-registration.webp",
-        width: 448,
-        height: 1074,
-        position: { left: 3.5, top: 18, width: 16, layer: 2 },
+        source: "/images/hero-screens/vital-signs.webp",
+        width: 1401,
+        height: 682,
+        position: { left: 2, top: 37, width: 33, layer: 2 },
       },
       {
-        source: "/images/hero/consultation-triage.webp",
-        width: 874,
-        height: 1074,
-        position: { left: 17.5, top: 4, width: 34, layer: 5 },
+        source: "/images/hero-screens/overview.webp",
+        width: 1568,
+        height: 616,
+        position: { left: 22.5, top: 19.5, width: 55, layer: 5 },
       },
       {
-        source: "/images/hero/appointments.webp",
-        width: 1068,
-        height: 509,
-        position: { left: 49.5, top: 0, width: 38, layer: 3 },
+        source: "/images/hero-screens/queues.webp",
+        width: 1090,
+        height: 391,
+        position: { left: 63.5, top: 3, width: 35, layer: 3 },
       },
       {
-        source: "/images/hero/vital-signs.webp",
-        width: 498,
-        height: 530,
-        position: { left: 53.5, top: 30, width: 20, layer: 4 },
-      },
-      {
-        source: "/images/hero/team-management.webp",
-        width: 539,
-        height: 530,
-        position: { left: 75.5, top: 36, width: 21, layer: 3 },
+        source: "/images/hero-screens/calendars.webp",
+        width: 1494,
+        height: 400,
+        position: { left: 58, top: 69.5, width: 37, layer: 4 },
       },
     ],
   },
