@@ -251,7 +251,13 @@ social image in `public/brand/` are rendered from it.
   (`MarketingFormReplay`): each field takes focus and its value is typed;
   vital signs end with the Routine triage band, registration with Register
   and check in and a notice. Each plays three times while on screen, then
-  stays filled; under reduced motion it shows filled. 40 % of the group
+  stays filled; under reduced motion it shows filled. The screenshots are
+  quietly used too (`MarketingScreenTour`), each starting a little later:
+  on the overview a pointer moves to two of the day's tasks, the Vital
+  signs menu item and Find a patient, pressing each gently; in the bills,
+  queue and calendars a soft row highlight steps down the list. Slow and
+  low in contrast, three rounds, then still; none under reduced motion.
+  40 % of the group
   rests on the white page. The group is at most 1200 px wide and never
   under 672 px; on phones it is cropped and the overview is centred.
 - **Header.** As in Figma, but spanning the full screen width like

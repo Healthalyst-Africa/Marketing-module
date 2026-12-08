@@ -37,6 +37,15 @@ export const HOMEPAGE_HERO_CONTENT = {
         height: 602,
         widthInCard: 160,
         position: { left: 0, top: 20, width: 24, layer: 1 },
+        /** Stops in percent of the picture; the bills are read in turn. */
+        tour: {
+          startDelayInMilliseconds: 3600,
+          stops: [
+            { kind: "row", left: 3.3, top: 34.2, width: 93.4, height: 19.2 },
+            { kind: "row", left: 3.3, top: 53.4, width: 93.4, height: 19.2 },
+            { kind: "row", left: 3.3, top: 72.6, width: 93.4, height: 19.2 },
+          ],
+        },
       },
       {
         kind: "screenshot",
@@ -46,6 +55,23 @@ export const HOMEPAGE_HERO_CONTENT = {
         /** Over 100 shows the picture larger than its card, cropped. */
         widthInCard: 100,
         position: { left: 25, top: 0, width: 50, layer: 1 },
+        /** A pointer finds its way: two of the day's tasks, the sidebar, a search. */
+        tour: {
+          hasPointer: true,
+          startDelayInMilliseconds: 1200,
+          stops: [
+            {
+              kind: "target",
+              left: 22.4,
+              top: 49.3,
+              width: 24.1,
+              height: 21.7,
+            },
+            { kind: "target", left: 47.5, top: 49.3, width: 24, height: 21.7 },
+            { kind: "target", left: 1.5, top: 62.4, width: 16.3, height: 8.4 },
+            { kind: "target", left: 72.6, top: 73.7, width: 24, height: 21.7 },
+          ],
+        },
       },
       {
         kind: "form",
@@ -114,6 +140,13 @@ export const HOMEPAGE_HERO_CONTENT = {
         height: 390,
         widthInCard: 110,
         position: { left: 0, top: 57.8, width: 24, layer: 1 },
+        tour: {
+          startDelayInMilliseconds: 5200,
+          stops: [
+            { kind: "row", left: 0.3, top: 40, width: 99.4, height: 29.7 },
+            { kind: "row", left: 0.3, top: 69.7, width: 99.4, height: 29.7 },
+          ],
+        },
       },
       {
         kind: "screenshot",
@@ -122,6 +155,14 @@ export const HOMEPAGE_HERO_CONTENT = {
         height: 412,
         widthInCard: 150,
         position: { left: 76, top: 75, width: 24, layer: 1 },
+        tour: {
+          startDelayInMilliseconds: 6800,
+          stops: [
+            { kind: "row", left: 0, top: 15.5, width: 100, height: 28.2 },
+            { kind: "row", left: 0, top: 43.7, width: 100, height: 28.2 },
+            { kind: "row", left: 0, top: 71.8, width: 100, height: 28.2 },
+          ],
+        },
       },
       {
         kind: "form",

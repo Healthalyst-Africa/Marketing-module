@@ -71,6 +71,11 @@ Dedicated visual components built from the primitives. Private helpers of one co
   card and press its submit button, with a notice; a few plays, then it
   stays filled; hidden from assistive technology, still under reduced
   motion, paused by `MarketingMotionPauseProvider`; scales with its card)
+- `@okrenahealth/ui/components/marketing-screen-tour` (a product screenshot
+  quietly used: a soft highlight steps through list rows or rings cards,
+  with an optional pointer that glides and presses; stops in percent of the
+  picture; a few rounds, then plain; hidden from assistive technology,
+  still under reduced motion, paused by `MarketingMotionPauseProvider`)
 - `@okrenahealth/ui/components/marketing-rotating-hero` (About page hero: a
   rotating audience word with a matching background photograph that
   crossfades behind a brand wash)

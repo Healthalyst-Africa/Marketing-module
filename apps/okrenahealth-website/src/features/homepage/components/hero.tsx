@@ -3,6 +3,7 @@ import { ActionLink } from "@okrenahealth/ui/components/action-link";
 import { MarketingFloatingScreens } from "@okrenahealth/ui/components/marketing-floating-screens";
 import { MarketingFormReplay } from "@okrenahealth/ui/components/marketing-form-replay";
 import { MarketingHero } from "@okrenahealth/ui/components/marketing-hero";
+import { MarketingScreenTour } from "@okrenahealth/ui/components/marketing-screen-tour";
 import { RadiantArcsIllustration } from "@okrenahealth/ui/illustrations/radiant-arcs-illustration";
 import { HOMEPAGE_HERO_CONTENT } from "~/features/homepage/config/homepage-content";
 import { WAITLIST_ACTION } from "~/features/site-navigation/config/site-navigation";
@@ -13,7 +14,8 @@ const { productScreens } = HOMEPAGE_HERO_CONTENT;
 /**
  * The homepage hero, as in Figma: promise, two actions, product screens. The
  * screens float as separate cards, two of them forms that fill themselves
- * in, and the field ends in a curve, as on bamboohr.com.
+ * in and the others quietly toured, and the field ends in a curve, as on
+ * bamboohr.com.
  */
 export default function Hero() {
   return (
@@ -68,17 +70,22 @@ export default function Hero() {
                   aspectRatio:
                     screen.width / screen.height / (screen.widthInCard / 100),
                   image: (
-                    /* Served as captured: resampling blurs the small
-                       interface text, and the files are already small. */
-                    <Image
-                      src={screen.source}
-                      alt=""
-                      width={screen.width}
-                      height={screen.height}
-                      unoptimized
-                      preload
-                      className="h-auto max-w-none"
-                      style={{ width: `${screen.widthInCard}%` }}
+                    <MarketingScreenTour
+                      pictureWidthInCard={screen.widthInCard}
+                      {...screen.tour}
+                      picture={
+                        /* Served as captured: resampling blurs the small
+                           interface text, and the files are already small. */
+                        <Image
+                          src={screen.source}
+                          alt=""
+                          width={screen.width}
+                          height={screen.height}
+                          unoptimized
+                          preload
+                          className="h-auto"
+                        />
+                      }
                     />
                   ),
                 }
