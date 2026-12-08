@@ -229,7 +229,9 @@ social image in `public/brand/` are rendered from it.
   with reduced motion they are a plain list.
 - **Logo wall.** Named logos in a grid under a quiet label; absent from the
   page while the list is empty.
-- **Header.** As in Figma: white, sticky, 64 px tall on phones and 72 px from
+- **Header.** As in Figma, but spanning the full screen width like
+  bamboohr.com (20 px side margins on phones, 32 px on tablets, 48 px from
+  1280 px): white, sticky, 64 px tall on phones and 72 px from
   tablets (`--site-header-height`). The logo, then Solutions, About and
   Contact us beside it; on the right the phone number after the Nigerian flag and a phone icon (a
   `tel:` link, shown as dialled in Nigeria) and the forest Join Waitlist pill,

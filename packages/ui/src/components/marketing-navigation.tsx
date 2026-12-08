@@ -173,7 +173,9 @@ export function MarketingNavigation({
         Skip to content
       </a>
       {/* The header is the dropdown's positioned ancestor, so the panel spans the screen. */}
-      <MarketingContainer className="flex h-[var(--site-header-height)] items-center gap-6">
+      {/* The bar spans the whole screen width, with the page margins at the
+          edges, so the logo and the actions sit at the screen's sides. */}
+      <MarketingContainer className="flex h-[var(--site-header-height)] max-w-none items-center gap-6 md:px-8 xl:px-12">
         {brand}
         <NavigationMenu
           aria-label="Main navigation"
