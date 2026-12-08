@@ -121,7 +121,7 @@ const SAMPLE_PRODUCT_PHOTOGRAPHS: Readonly<Record<string, string>> = {
 
 const SAMPLE_PRODUCTS = PRODUCTS.slice(0, 3).map((product) => ({
   name: product.name,
-  summary: product.supportingHeadline,
+  summary: product.description,
   features: product.capabilities.slice(0, 4),
   image: (
     <Image

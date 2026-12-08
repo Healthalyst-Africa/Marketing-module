@@ -214,13 +214,14 @@ social image in `public/brand/` are rendered from it.
   the same hue's 800 step, every pair above 6:1. The illustration's disc turns
   white; 80 px illustration, label below. Five columns on laptops, two on
   phones.
-- **Product stack.** Each card: a photograph of the product in use filling
-  the left half (cropped to fit; 4:3 above the text on phones),
-  the panel on the right with the name in Young Serif, a summary, "Key
-  features" with green ticks and an outline "Explore" pill with an arrow.
-  From laptops up the cards pin under the header, each 16 px lower than the
-  last, so they stack while scrolling; on phones and with reduced motion they
-  are a plain list.
+- **Product stack.** As in Figma. Each card: Figma's photograph of the
+  product in use filling the left half (cropped to fit; 4:3 above the text on
+  phones), then the panel fill with the name in Inter 600 at the card-title
+  step (the one heading not in Young Serif, as in Figma), the product's
+  description, "Key Features:" with green ticks, and an outline "Explore"
+  pill with an arrow. From laptops up the cards pin under the header, each
+  16 px lower than the last, so they stack while scrolling; on phones and
+  with reduced motion they are a plain list.
 - **Logo wall.** Named logos in a grid under a quiet label; absent from the
   page while the list is empty.
 - **Still to land** with their sections: header (3), hub diagram (9), closing

@@ -44,13 +44,13 @@ function MarketingProductCard({
         {product.image}
       </div>
       <div className="flex flex-col bg-secondary p-6 sm:p-8 lg:p-10">
-        <h3 className="font-serif text-card-title font-normal text-ink">
+        <h3 className="font-sans text-card-title font-semibold tracking-[-0.01em] text-ink">
           {product.name}
         </h3>
         <p className="mt-3 max-w-[60ch] text-body text-muted-foreground">
           {product.summary}
         </p>
-        <h4 className="mt-6 text-label font-semibold text-ink">
+        <h4 className="mt-6 text-body font-semibold text-ink">
           {featuresLabel}
         </h4>
         <ul className="mt-3 grid gap-2.5">
@@ -97,7 +97,7 @@ function MarketingProductCard({
  */
 export function MarketingProductStack({
   products,
-  featuresLabel = "Key features",
+  featuresLabel = "Key Features:",
   label,
   className,
 }: {
