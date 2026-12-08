@@ -27,6 +27,7 @@ import { LaboratoryIllustration } from "@okrenahealth/ui/illustrations/laborator
 import { MedicalSupplyIllustration } from "@okrenahealth/ui/illustrations/medical-supply-illustration";
 import { PharmacyIllustration } from "@okrenahealth/ui/illustrations/pharmacy-illustration";
 import type { FormFieldGroup } from "@okrenahealth/ui/types/form-definition";
+import { PRODUCT_PHOTOGRAPHS_BY_NAME } from "~/shared/products/config/product-photographs";
 import { PRODUCTS } from "~/shared/products/config/products";
 
 const SAMPLE_FEATURES = [
@@ -112,20 +113,13 @@ const SAMPLE_AUDIENCES = [
   },
 ] as const;
 
-/** Sample photographs from the current site, until Figma's are exported. */
-const SAMPLE_PRODUCT_PHOTOGRAPHS: Readonly<Record<string, string>> = {
-  HealthSchedule: "/images/hero-hospital.webp",
-  LabConnect: "/images/hero-laboratory.webp",
-  PharmaDesk: "/images/hero-pharmacy.webp",
-};
-
-const SAMPLE_PRODUCTS = PRODUCTS.slice(0, 3).map((product) => ({
+const SAMPLE_PRODUCTS = PRODUCTS.map((product) => ({
   name: product.name,
   summary: product.description,
   features: product.capabilities.slice(0, 4),
   image: (
     <Image
-      src={SAMPLE_PRODUCT_PHOTOGRAPHS[product.name] ?? ""}
+      src={PRODUCT_PHOTOGRAPHS_BY_NAME[product.name] ?? ""}
       alt=""
       fill
       sizes="(min-width: 1024px) 480px, 100vw"

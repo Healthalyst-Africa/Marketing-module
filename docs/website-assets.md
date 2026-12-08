@@ -1,5 +1,32 @@
 # Homepage imagery
 
+## Product card photographs from Figma — 8 December 2026
+
+The landing page revamp (#59) shows the Figma design's own photographs on
+the product cards, at the user's decision on 8 December 2026. Several are
+AI-generated (three are files named "ChatGPT Image"; the others have no
+recorded source). For product cards only, this replaces the 20 October rule
+below that the site uses real, openly licensed photographs; everywhere else
+that rule stands.
+
+Each is exported from the Figma file's image fill, scaled to fit 1200 px
+and saved as WebP at quality 78 in `public/images/products/`, mapped by
+`shared/products/config/product-photographs.ts`. Alternative text is empty:
+the card's heading names the product.
+
+| Asset                 | Product        | Pixels      | Figma image name                           |
+| --------------------- | -------------- | ----------- | ------------------------------------------ |
+| `healthschedule.webp` | HealthSchedule | 1200 × 900  | ChatGPT Image Dec 7, 2026, 09_19_28 PM     |
+| `dentalflow.webp`     | DentaFlow      | 1200 × 882  | Close-Up Dental Examination                |
+| `pharmadesk.webp`     | PharmaDesk     | 1200 × 882  | Pharmacy Consultation with Medicine Sample |
+| `imaginghub.webp`     | ImagingHub     | 1200 × 1200 | ChatGPT Image Dec 5, 2026, 10_45_41 PM (1) |
+| `labconnect.webp`     | LabConnect     | 1200 × 800  | ChatGPT Image Dec 5, 2026, 10_45_22 PM     |
+| `medsupply.webp`      | MedSupply      | 1200 × 680  | Rows of High-Tech Ventilators              |
+
+Not added: the payments product's photograph (Figma name `images (2).png`,
+640 × 480). It is too small for the card and appears to come from a web
+search with no known licence; it needs a replacement before that card ships.
+
 ## Removed: AI-generated healthcare collaboration image — 20 October 2026
 
 `public/images/healthcare-collaboration.webp`, generated with an AI image
