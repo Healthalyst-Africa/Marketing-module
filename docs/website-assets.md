@@ -189,19 +189,22 @@ and photographer for both, or replace them, before release.
 
 ## Hero product screens — 8 December 2026
 
-Two WebP screenshots in `public/images/hero-close-ups/`, taken from
+Four WebP screenshots in `public/images/hero-close-ups/`, taken from
 HealthSchedule (healthschedule.okrenahealth.com) in a signed-in browser at
 1.6× page zoom, cropped to a detail, and converted with the existing Sharp
 dependency at quality 92. They are served unresized (`unoptimized`), as
 resampling blurred their small text.
 
-| File            | Shows                                             | Size, bytes        |
-| --------------- | ------------------------------------------------- | ------------------ |
-| `overview.webp` | "Welcome, Chioma" and the "Your work today" tiles | 1455 × 674, 62,438 |
-| `queue.webp`    | The vital-signs queue: number, patient, status    | 749 × 389, 18,174  |
+| File                         | Shows                                                               | Size, bytes        |
+| ---------------------------- | ------------------------------------------------------------------- | ------------------ |
+| `overview-with-sidebar.webp` | The sidebar, "Welcome, Chioma" and two columns of "Your work today" | 1373 × 793, 72,788 |
+| `queue-with-triage.webp`     | The vital-signs queue: number, patient, status, triage              | 1007 × 390, 22,474 |
+| `cashier.webp`               | Waiting to pay: three bills still owed                              | 1412 × 602, 51,402 |
+| `calendars.webp`             | Three bookable calendars: two staff members and a room              | 1413 × 412, 36,532 |
 
 The queue's waiting-time column is left out: the sample data's waits run to
-hundreds of hours. The people and patient numbers shown are sample data in
+hundreds of hours. The cashier's takings for the day (all ₦0.00) are left
+out too. The people and patient numbers shown are sample data in
 HealthSchedule; confirm that before release, and retake the screenshots when
 the product's screens change.
 

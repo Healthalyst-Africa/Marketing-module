@@ -238,10 +238,11 @@ social image in `public/brand/` are rendered from it.
   Explore Products as white text (to `/#products`), both 56 px tall and full
   width on phones. Below them HealthSchedule's screens float as separate cards
   (`MarketingFloatingScreens`): rounded, with a light, soft shadow, at
-  different heights, overlapping a little. In the middle the overview and,
-  in front of its lower edge, the vital-signs queue: close-up screenshots
-  with sample data, cropped to a detail and served unresized so their text
-  stays legible. At the front left the vital-signs form and at the right
+  different heights, overlapping a little. Four are close-up screenshots with sample data, cropped to a
+  detail and served unresized so their text stays legible: the overview
+  with its sidebar in the middle, bills waiting to be paid behind it at the
+  top left, and the vital-signs queue and bookable calendars along the
+  bottom. At the front left the vital-signs form and at the right
   the registration form are drawn in code and fill themselves in
   (`MarketingFormReplay`): each field takes focus and its value is typed;
   vital signs end with the Routine triage band, registration with Register

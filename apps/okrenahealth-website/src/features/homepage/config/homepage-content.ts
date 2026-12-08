@@ -16,37 +16,45 @@ export const HOMEPAGE_HERO_CONTENT = {
     destination: "/#products",
   },
   /**
-   * HealthSchedule's screens as floating cards: two close-up screenshots with
-   * sample data, and the vital-signs and registration forms drawn in code,
-   * filling themselves in with invented sample values. Positions are
-   * percentages of a 1200 × 560 stage; `aspectRatio` is each card's shape.
+   * HealthSchedule's screens as floating cards: four close-up screenshots
+   * with sample data, and the vital-signs and registration forms drawn in
+   * code, filling themselves in with invented sample values. Positions are
+   * percentages of a 1200 × 600 stage; `aspectRatio` is each card's shape.
    */
   productScreens: {
-    aspectRatio: 1200 / 560,
+    aspectRatio: 1200 / 600,
     /** Kept centred on phones: the overview's middle. */
-    focus: 0.47,
+    focus: 0.48,
     label:
-      "HealthSchedule at work: the day's overview, a patient being registered at the front desk, vital signs recorded with a triage band, and the vital-signs queue.",
+      "HealthSchedule at work: the day's overview, a patient being registered at the front desk, vital signs recorded with a triage band, the vital-signs queue, bills waiting to be paid, and bookable calendars.",
     screens: [
       {
         kind: "screenshot",
-        source: "/images/hero-close-ups/overview.webp",
-        width: 1455,
-        height: 674,
-        /** Wider than its card, so it shows at a legible size, cropped. */
-        widthInCard: 120,
-        position: { left: 22, top: 12, width: 50, layer: 3 },
+        source: "/images/hero-close-ups/cashier.webp",
+        width: 1412,
+        height: 602,
+        widthInCard: 160,
+        position: { left: 0, top: 2, width: 30, layer: 1 },
+      },
+      {
+        kind: "screenshot",
+        source: "/images/hero-close-ups/overview-with-sidebar.webp",
+        width: 1373,
+        height: 793,
+        /** Over 100 shows the picture larger than its card, cropped. */
+        widthInCard: 100,
+        position: { left: 22, top: 6, width: 52, layer: 3 },
       },
       {
         kind: "form",
-        aspectRatio: 0.86,
-        position: { left: 70.5, top: 3, width: 29, layer: 4 },
+        aspectRatio: 0.74,
+        position: { left: 75.5, top: 0, width: 24.5, layer: 4 },
         form: {
           title: "Register a patient",
           isTitleProminent: true,
           description:
             "Possible duplicates appear as you type. Pick the existing patient rather than registering the same person twice.",
-          referenceWidth: 540,
+          referenceWidth: 480,
           startDelayInMilliseconds: 0,
           sections: [
             {
@@ -99,19 +107,27 @@ export const HOMEPAGE_HERO_CONTENT = {
       },
       {
         kind: "screenshot",
-        source: "/images/hero-close-ups/queue.webp",
-        width: 749,
-        height: 389,
-        widthInCard: 135,
-        position: { left: 46, top: 56, width: 25, layer: 5 },
+        source: "/images/hero-close-ups/queue-with-triage.webp",
+        width: 1007,
+        height: 390,
+        widthInCard: 110,
+        position: { left: 28, top: 68, width: 32, layer: 5 },
+      },
+      {
+        kind: "screenshot",
+        source: "/images/hero-close-ups/calendars.webp",
+        width: 1413,
+        height: 412,
+        widthInCard: 150,
+        position: { left: 62, top: 67, width: 34, layer: 5 },
       },
       {
         kind: "form",
-        aspectRatio: 1.12,
-        position: { left: 0.5, top: 36, width: 28, layer: 6 },
+        aspectRatio: 1,
+        position: { left: 0, top: 45, width: 24, layer: 6 },
         form: {
           title: "Vital signs",
-          referenceWidth: 520,
+          referenceWidth: 470,
           startDelayInMilliseconds: 2400,
           sections: [
             {
