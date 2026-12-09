@@ -402,7 +402,8 @@ The green page header card, then white sections built with
   eight products, four a side (`nodeStyle="disc"`, `tone="brand"`): each
   product is its round illustration disc with its name below, the hub is the
   white logo mark straight on the panel (a white copy of the designer's mark
-  until they supply one), connectors are white at 25%, and the signal rings every disc in gold. The panel keeps its glow, contour
+  until they supply one), connectors are white at 25% and run out to the
+  discs at the container's edges, and the signal rings every disc in gold. The panel keeps its glow, contour
   lines and the faint dotted map of Africa (3%). On phones the hub sits above
   a two-column grid of the discs.
 - Lists of labelled items use record rows in two or three columns; real

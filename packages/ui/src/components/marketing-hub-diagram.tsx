@@ -6,7 +6,10 @@ import {
 } from "react";
 import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
 import { MarketingHubDiagramMotion } from "./marketing-hub-diagram/marketing-hub-diagram-motion";
-import { hubLayoutFor } from "./marketing-hub-diagram/hub-diagram-geometry";
+import {
+  hubLayoutFor,
+  type HubNodeStyle,
+} from "./marketing-hub-diagram/hub-diagram-geometry";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** One destination around the hub: an icon, a title, a detail and a link. */
@@ -110,10 +113,10 @@ export function MarketingHubDiagram({
    * illustration disc with the title below; give every node an
    * `illustration`.
    */
-  nodeStyle?: "pill" | "disc";
+  nodeStyle?: HubNodeStyle;
   className?: string;
 }) {
-  const layout = hubLayoutFor(nodes.length);
+  const layout = hubLayoutFor(nodes.length, nodeStyle);
   const connectorTone = CONNECTOR_TONES[tone];
   const isDisc = nodeStyle === "disc";
 
@@ -192,7 +195,7 @@ export function MarketingHubDiagram({
                 key={node.title}
                 className={cn(
                   "lg:absolute lg:w-[9.17%] lg:-translate-x-1/2 lg:-translate-y-1/2",
-                  layout.discPositions[nodeIndex]
+                  layout.destinationPositions[nodeIndex]
                 )}
               >
                 {cloneElement(node.link, {

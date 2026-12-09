@@ -2,8 +2,10 @@
  * Geometry of the hub diagram's wide-screen canvas, shared by the
  * server-rendered diagram and its client motion layer. There are two
  * layouts: three destinations a side (six in all) and four a side (eight).
- * The canvas is 1200 units wide; the hub sits in the middle and the
- * destinations line up on the left and right edges.
+ * Each comes in two forms: pill destinations, which start 300 units in from
+ * the canvas's edges, and round disc destinations, whose connectors run
+ * almost to the edges so the diagram fills its container. The canvas is 1200
+ * units wide; the hub sits in the middle.
  */
 
 /** Which side of the hub a destination sits on. */
@@ -32,18 +34,21 @@ export interface HubLayout {
   hubBoxClasses: string;
   /** Each destination's place on the canvas, as Tailwind position classes. */
   destinationPositions: readonly string[];
-  /**
-   * Each round destination's centre on the canvas, as Tailwind position
-   * classes: a 110 unit disc whose inner edge meets its connector.
-   */
-  discPositions: readonly string[];
 }
+
+/** How the destinations are drawn: pill cards or round discs. */
+export type HubNodeStyle = "pill" | "disc";
 
 const CANVAS_WIDTH = 1200;
 /** Where connectors leave the hub's left edge. */
 const HUB_LEFT_EDGE = 490;
-/** Where connectors meet the left-hand destinations. */
-const DESTINATION_LEFT_EDGE = 300;
+/**
+ * Where connectors meet the left-hand destinations. A pill's left edge sits
+ * at 2% and its right edge at 300. A disc is 110 units across with its centre
+ * 65 units in, leaving room for the centred title below it, so its inner
+ * edge is at 120.
+ */
+const DESTINATION_LEFT_EDGES = { pill: 300, disc: 120 } as const;
 /** Radius of each connector's rounded corners. */
 const CORNER_RADIUS = 15;
 
@@ -57,11 +62,15 @@ function mirror(distance: number) {
  * down with rounded corners, then across to the destination. A destination
  * level with its exit gets a straight line.
  */
-function connectorPath(side: HubSide, row: HubRow) {
+function connectorPath(
+  side: HubSide,
+  row: HubRow,
+  destinationLeftEdge: number
+) {
   const place = side === "left" ? (distance: number) => distance : mirror;
   const outward = side === "left" ? -1 : 1;
   const hubEdge = place(HUB_LEFT_EDGE);
-  const destinationEdge = place(DESTINATION_LEFT_EDGE);
+  const destinationEdge = place(destinationLeftEdge);
 
   if (row.exit === row.destination) {
     return `M${hubEdge},${row.exit}H${destinationEdge}`;
@@ -82,24 +91,24 @@ function connectorPath(side: HubSide, row: HubRow) {
 function buildLayout(
   height: number,
   rows: readonly HubRow[],
+  nodeStyle: HubNodeStyle,
   classes: Pick<
     HubLayout,
-    "aspectClasses" | "hubBoxClasses" | "destinationPositions" | "discPositions"
+    "aspectClasses" | "hubBoxClasses" | "destinationPositions"
   >
 ): HubLayout {
   const sides: readonly HubSide[] = ["left", "right"];
+  const destinationLeftEdge = DESTINATION_LEFT_EDGES[nodeStyle];
   return {
     viewBox: `0 0 ${CANVAS_WIDTH} ${height}`,
     connectorPaths: sides.flatMap((side) =>
-      rows.map((row) => connectorPath(side, row))
+      rows.map((row) => connectorPath(side, row, destinationLeftEdge))
     ),
     connectorEnds: sides.flatMap((side) =>
       rows.map(
         (row) =>
           [
-            side === "left"
-              ? DESTINATION_LEFT_EDGE
-              : mirror(DESTINATION_LEFT_EDGE),
+            side === "left" ? destinationLeftEdge : mirror(destinationLeftEdge),
             row.destination,
           ] as const
       )
@@ -112,77 +121,100 @@ function buildLayout(
  * Three a side on a 560 unit tall canvas: the outer connectors turn at the
  * same place, one going up and one down, and the middle runs straight.
  */
-const THREE_A_SIDE = buildLayout(
-  560,
-  [
-    { exit: 230, destination: 110, turn: 395 },
-    { exit: 280, destination: 280, turn: 395 },
-    { exit: 330, destination: 450, turn: 395 },
-  ],
-  {
-    aspectClasses: "lg:aspect-[1200/560]",
-    hubBoxClasses:
-      "lg:absolute lg:left-[40.83%] lg:top-[30.36%] lg:size-auto lg:h-[39.29%] lg:w-[18.33%]",
-    destinationPositions: [
-      "lg:left-[2%] lg:top-[19.64%]",
-      "lg:left-[2%] lg:top-1/2",
-      "lg:left-[2%] lg:top-[80.36%]",
-      "lg:left-[75%] lg:top-[19.64%]",
-      "lg:left-[75%] lg:top-1/2",
-      "lg:left-[75%] lg:top-[80.36%]",
-    ],
-    discPositions: [
-      "lg:left-[20.83%] lg:top-[19.64%]",
-      "lg:left-[20.83%] lg:top-1/2",
-      "lg:left-[20.83%] lg:top-[80.36%]",
-      "lg:left-[79.17%] lg:top-[19.64%]",
-      "lg:left-[79.17%] lg:top-1/2",
-      "lg:left-[79.17%] lg:top-[80.36%]",
-    ],
-  }
-);
+const THREE_A_SIDE_ROWS: readonly HubRow[] = [
+  { exit: 230, destination: 110, turn: 395 },
+  { exit: 280, destination: 280, turn: 395 },
+  { exit: 330, destination: 450, turn: 395 },
+];
+const THREE_A_SIDE_CLASSES = {
+  aspectClasses: "lg:aspect-[1200/560]",
+  hubBoxClasses:
+    "lg:absolute lg:left-[40.83%] lg:top-[30.36%] lg:size-auto lg:h-[39.29%] lg:w-[18.33%]",
+} as const;
 
 /*
  * Four a side on a 700 unit tall canvas. The connectors to the outer
  * destinations turn close to the hub and the inner ones further out, so no
  * two lines cross or share a run.
  */
-const FOUR_A_SIDE = buildLayout(
-  700,
-  [
-    { exit: 290, destination: 110, turn: 440 },
-    { exit: 330, destination: 270, turn: 380 },
-    { exit: 370, destination: 430, turn: 380 },
-    { exit: 410, destination: 590, turn: 440 },
-  ],
-  {
-    aspectClasses: "lg:aspect-[1200/700]",
-    hubBoxClasses:
-      "lg:absolute lg:left-[40.83%] lg:top-[34.29%] lg:size-auto lg:h-[31.43%] lg:w-[18.33%]",
-    destinationPositions: [
-      "lg:left-[2%] lg:top-[15.71%]",
-      "lg:left-[2%] lg:top-[38.57%]",
-      "lg:left-[2%] lg:top-[61.43%]",
-      "lg:left-[2%] lg:top-[84.29%]",
-      "lg:left-[75%] lg:top-[15.71%]",
-      "lg:left-[75%] lg:top-[38.57%]",
-      "lg:left-[75%] lg:top-[61.43%]",
-      "lg:left-[75%] lg:top-[84.29%]",
-    ],
-    discPositions: [
-      "lg:left-[20.83%] lg:top-[15.71%]",
-      "lg:left-[20.83%] lg:top-[38.57%]",
-      "lg:left-[20.83%] lg:top-[61.43%]",
-      "lg:left-[20.83%] lg:top-[84.29%]",
-      "lg:left-[79.17%] lg:top-[15.71%]",
-      "lg:left-[79.17%] lg:top-[38.57%]",
-      "lg:left-[79.17%] lg:top-[61.43%]",
-      "lg:left-[79.17%] lg:top-[84.29%]",
-    ],
-  }
-);
+const FOUR_A_SIDE_ROWS: readonly HubRow[] = [
+  { exit: 290, destination: 110, turn: 440 },
+  { exit: 330, destination: 270, turn: 380 },
+  { exit: 370, destination: 430, turn: 380 },
+  { exit: 410, destination: 590, turn: 440 },
+];
+const FOUR_A_SIDE_CLASSES = {
+  aspectClasses: "lg:aspect-[1200/700]",
+  hubBoxClasses:
+    "lg:absolute lg:left-[40.83%] lg:top-[34.29%] lg:size-auto lg:h-[31.43%] lg:w-[18.33%]",
+} as const;
 
-/** The wide-screen layout for a number of destinations: eight or six. */
-export function hubLayoutFor(destinationCount: number): HubLayout {
-  return destinationCount > 6 ? FOUR_A_SIDE : THREE_A_SIDE;
+/*
+ * Pills are placed by their left edge; discs by their centre (the list item
+ * is shifted back by half its width and height).
+ */
+const LAYOUTS = {
+  pill: {
+    three: buildLayout(560, THREE_A_SIDE_ROWS, "pill", {
+      ...THREE_A_SIDE_CLASSES,
+      destinationPositions: [
+        "lg:left-[2%] lg:top-[19.64%]",
+        "lg:left-[2%] lg:top-1/2",
+        "lg:left-[2%] lg:top-[80.36%]",
+        "lg:left-[75%] lg:top-[19.64%]",
+        "lg:left-[75%] lg:top-1/2",
+        "lg:left-[75%] lg:top-[80.36%]",
+      ],
+    }),
+    four: buildLayout(700, FOUR_A_SIDE_ROWS, "pill", {
+      ...FOUR_A_SIDE_CLASSES,
+      destinationPositions: [
+        "lg:left-[2%] lg:top-[15.71%]",
+        "lg:left-[2%] lg:top-[38.57%]",
+        "lg:left-[2%] lg:top-[61.43%]",
+        "lg:left-[2%] lg:top-[84.29%]",
+        "lg:left-[75%] lg:top-[15.71%]",
+        "lg:left-[75%] lg:top-[38.57%]",
+        "lg:left-[75%] lg:top-[61.43%]",
+        "lg:left-[75%] lg:top-[84.29%]",
+      ],
+    }),
+  },
+  disc: {
+    three: buildLayout(560, THREE_A_SIDE_ROWS, "disc", {
+      ...THREE_A_SIDE_CLASSES,
+      destinationPositions: [
+        "lg:left-[5.42%] lg:top-[19.64%]",
+        "lg:left-[5.42%] lg:top-1/2",
+        "lg:left-[5.42%] lg:top-[80.36%]",
+        "lg:left-[94.58%] lg:top-[19.64%]",
+        "lg:left-[94.58%] lg:top-1/2",
+        "lg:left-[94.58%] lg:top-[80.36%]",
+      ],
+    }),
+    four: buildLayout(700, FOUR_A_SIDE_ROWS, "disc", {
+      ...FOUR_A_SIDE_CLASSES,
+      destinationPositions: [
+        "lg:left-[5.42%] lg:top-[15.71%]",
+        "lg:left-[5.42%] lg:top-[38.57%]",
+        "lg:left-[5.42%] lg:top-[61.43%]",
+        "lg:left-[5.42%] lg:top-[84.29%]",
+        "lg:left-[94.58%] lg:top-[15.71%]",
+        "lg:left-[94.58%] lg:top-[38.57%]",
+        "lg:left-[94.58%] lg:top-[61.43%]",
+        "lg:left-[94.58%] lg:top-[84.29%]",
+      ],
+    }),
+  },
+} as const;
+
+/**
+ * The wide-screen layout for a number of destinations (eight or six) drawn
+ * in a node style.
+ */
+export function hubLayoutFor(
+  destinationCount: number,
+  nodeStyle: HubNodeStyle
+): HubLayout {
+  return LAYOUTS[nodeStyle][destinationCount > 6 ? "four" : "three"];
 }
