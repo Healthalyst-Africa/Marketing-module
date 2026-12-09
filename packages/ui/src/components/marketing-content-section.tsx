@@ -18,7 +18,8 @@ import { cn } from "@okrenahealth/ui/lib/utilities";
  *   stack, the heading and introduction are centred.
  * - `alignment="center"` centres a stacked section's heading, introduction
  *   and actions above its content.
- * - `tone` sets the surface: `default` (white), `brand` (the brand-colour
+ * - `tone` sets the surface: `default` (white), `page` (the page's own
+ *   off-white, so white cards stand out on it), `brand` (the brand-colour
  *   band, light text) or `subtle` (the subtle accent band). A page uses at
  *   most one of each band.
  * - `decoration` places a decorative layer, such as
@@ -48,7 +49,7 @@ export function MarketingContentSection({
   layout?: "stacked" | "split";
   /** Applies to stacked sections without media. */
   alignment?: "start" | "center";
-  tone?: "default" | "brand" | "subtle";
+  tone?: "default" | "page" | "brand" | "subtle";
   /** A decorative layer behind the content, hidden from assistive technology. */
   decoration?: ReactNode;
   children?: ReactNode;
@@ -110,6 +111,7 @@ export function MarketingContentSection({
       className={cn(
         "py-12 md:py-20",
         tone === "default" && "bg-card",
+        tone === "page" && "bg-background",
         isBrand && "bg-primary text-primary-foreground",
         tone === "subtle" && "bg-accent-subtle",
         decoration !== undefined && "relative isolate overflow-hidden"

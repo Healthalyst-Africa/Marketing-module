@@ -34,8 +34,9 @@ and limited time.
 - **Proof over decoration.** Nothing invented: no customer logos without
   agreement, no testimonials, figures or claims that are not true. Where
   proof is missing, the space is left out rather than filled.
-- **Quiet interaction.** Motion answers what the visitor did; the one
-  exception is the product cards stacking as the page scrolls.
+- **Purposeful motion.** Motion answers what the visitor did, or brings a
+  section in once as it scrolls into view; it never loops for attention
+  except the hero's slow breathing arcs.
 
 ## Colour
 
@@ -69,8 +70,9 @@ gradient 8.2:1. White on the bottom of the hero gradient is 3.9:1, so text
 there is 24 px or larger. Gold is 2.4:1 on white: fills, lines and marks
 only, never text on a light surface.
 
-Audience cards use soft tints with a matching deeper text colour; each pair
-is checked for 4.5:1 when the cards are built.
+Audience cards are white, each label in its Figma icon's colour; green,
+amber and orange labels are a shade deeper than the icon so every label
+meets 4.5:1 on white.
 
 ## Typography
 
@@ -134,16 +136,26 @@ Shadows are soft and green-tinted, never grey.
 
 ## Motion
 
-- Colour and background changes 150 ms; lifts and small movements 200 ms;
-  nothing over 300 ms.
+- Owner's decision (9 December 2026): animations use GSAP, set up once in
+  `@okrenahealth/ui/lib/motion` (with ScrollTrigger and `useGSAP`). No smooth
+  scrolling: the page keeps the browser's own scrolling.
+- Interface transitions (colour, background, small lifts) stay in CSS:
+  colour and background 150 ms, lifts and small movements 200 ms, nothing
+  over 300 ms.
+- GSAP animations: entrances 0.6 to 0.8 s with `back.out` or `power3.out`,
+  staggered about 0.06 s, playing once as a section comes into view; hover
+  responses 0.35 to 0.5 s and reversed on leaving; only transform and
+  opacity move. In use: the hero's breathing arcs (`sine.inOut`, 7 s each
+  way), the headline figures counting up and the audience icons springing in
+  and lifting on hover.
 - Linked cards lift 4 px with a deeper shadow on hover and focus.
 - Product cards stack as the page scrolls (each sticks below the header while
   the next slides over it), with CSS sticky positioning only.
 - The sticky header gains its shadow once the page scrolls.
-- No entrance animations on scroll, count-ups, auto-advancing carousels or
-  autoplaying video.
+- No auto-advancing carousels or autoplaying video.
 - Under `prefers-reduced-motion: reduce` every transition and animation is
-  removed (`globals.css`) and the product cards lay out as a plain list.
+  removed (`globals.css` for CSS, `gsap.matchMedia` for GSAP), content shows
+  in its final state, and the product cards lay out as a plain list.
 
 ## Icons and illustrations (kept)
 
@@ -162,8 +174,9 @@ style stays, wherever the Figma file differs.
   fills in theme colours, and 2 px outlines drawn over them that stop a few
   units short of closing. They take their colours from theme tokens
   (`illustration-colours.ts`), so they follow the palette without being
-  redrawn. Audience cards show their institution illustration in place of Figma's
-  icon squares. New artwork is drawn in the same style. Product cards are the
+  redrawn. The audience cards are the exception (owner's decision, 9 December
+  2026): they use Figma's own icon squares, exported as SVG and kept exactly
+  (`illustrations/audience-icons.tsx`). New artwork is drawn in the same style. Product cards are the
   one place for photographs, as in Figma.
 
 ## Logo
@@ -215,10 +228,11 @@ surfaces only; a white version for dark surfaces is still to come.
   sits behind the content.
 - **Feature grid.** Ringed icon, item title, one sentence; three columns on
   laptops, two on tablets, one on phones.
-- **Audience grid.** One soft tint per card (Tailwind's 50 step) with text in
-  the same hue's 800 step, every pair above 6:1. The illustration's disc turns
-  white; 80 px illustration, label below. Five columns on laptops, two on
-  phones.
+- **Audience grid.** As in Figma: white cards on the page's off-white
+  (`tone="page"`), Figma's 76 px icon square, label below in the icon's
+  colour. Five columns on laptops, two on phones. The icons spring in one
+  after another as the grid comes into view; on hover or focus the card
+  rises, its icon lifts and the line icon tilts.
 - **Product stack.** As in Figma. Each card: Figma's photograph of the
   product in use filling the left half (cropped to fit; 4:3 above the text on
   phones), then the panel fill with the name in Inter 600 at the card-title
@@ -295,6 +309,7 @@ design uses. These are replaced deliberately, not broken quietly:
 | No grids of icon cards                   | Feature and audience grids with ringed icons are part of the system           |
 | Content is left aligned; no centred hero | The hero and some section openers are centred                                 |
 | No scroll-triggered effects              | Product cards stack on scroll, with a reduced-motion fallback                 |
+| No entrance animations or count-ups      | GSAP entrances and count-ups play once in view, never under reduced motion    |
 | No divider lines                         | One divider in the footer above the legal line, and one in the waitlist panel |
 | Text weight 300                          | Body text weight 400                                                          |
 | Buttons are never gold                   | Gold is the main action on a brand-coloured field                             |

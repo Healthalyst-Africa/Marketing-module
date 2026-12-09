@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+import { FULL_MOTION_QUERY, gsap, useGSAP } from "@okrenahealth/ui/lib/motion";
 
-/** How long a figure takes to count up, in milliseconds. */
-const COUNT_DURATION = 1600;
+/** Seconds a figure takes to count up. */
+const COUNT_DURATION = 1.8;
 
-/** The pause between one figure starting and the next, in milliseconds. */
-const STAGGER_DELAY = 120;
+/** Seconds between one figure starting and the next. */
+const STAGGER_DELAY = 0.12;
 
 /** Splits "120+" into "", 120 and "+", so only the number counts. */
 function splitFigure(value: string) {
@@ -16,17 +17,13 @@ function splitFigure(value: string) {
   return { prefix, target: Number(digits.replaceAll(",", "")), suffix };
 }
 
-/** Starts fast and settles gently on the final number. */
-function easeOutCubic(progress: number) {
-  return 1 - (1 - progress) ** 3;
-}
-
 /**
- * A headline figure that counts up from zero the first time it scrolls into
- * view. The server renders the final value, assistive technology always
- * reads the final value, and the figure stays still under reduced motion.
- * An invisible copy of the final value holds the width, so nothing shifts
- * while it counts.
+ * A headline figure that counts up from zero, easing out, the first time it
+ * scrolls into view. GSAP writes the number straight into the page, so
+ * React does not re-render on every frame. The server renders the final
+ * value, assistive technology always reads the final value, and the figure
+ * stays still under reduced motion. An invisible copy of the final value
+ * holds the width, so nothing shifts while it counts.
  */
 export function CountingFigure({
   value,
@@ -36,61 +33,59 @@ export function CountingFigure({
   /** The figure's position in its row, used to stagger the start. */
   order: number;
 }) {
-  const figure = splitFigure(value);
-  const elementReference = useRef<HTMLSpanElement>(null);
-  const [current, setCurrent] = useState<number | null>(null);
+  const container = useRef<HTMLSpanElement>(null);
+  const counter = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
-    const element = elementReference.current;
-    const countedFigure = splitFigure(value);
-    if (!countedFigure || !element) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  useGSAP(
+    () => {
+      const figure = splitFigure(value);
+      const counterElement = counter.current;
+      if (!figure || !counterElement) return;
 
-    const { target } = countedFigure;
-    let animationFrame = 0;
-    let startTimeout = 0;
-    setCurrent(0);
+      const motion = gsap.matchMedia();
+      motion.add(FULL_MOTION_QUERY, () => {
+        const progress = { current: 0 };
+        const render = () => {
+          counterElement.textContent = `${figure.prefix}${Math.round(
+            progress.current
+          ).toLocaleString("en-GB")}${figure.suffix}`;
+        };
+        render();
+        gsap.to(progress, {
+          current: figure.target,
+          duration: COUNT_DURATION,
+          delay: order * STAGGER_DELAY,
+          ease: "power3.out",
+          onUpdate: render,
+          scrollTrigger: {
+            trigger: container.current,
+            start: "top 85%",
+            once: true,
+          },
+        });
+        return () => {
+          counterElement.textContent = value;
+        };
+      });
+      return () => motion.revert();
+    },
+    { scope: container, dependencies: [value, order] }
+  );
 
-    const intersectionObserver = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        intersectionObserver.disconnect();
-        startTimeout = window.setTimeout(() => {
-          const startTime = performance.now();
-          const step = (now: number) => {
-            const progress = Math.min((now - startTime) / COUNT_DURATION, 1);
-            setCurrent(Math.round(easeOutCubic(progress) * target));
-            if (progress < 1) animationFrame = requestAnimationFrame(step);
-          };
-          animationFrame = requestAnimationFrame(step);
-        }, order * STAGGER_DELAY);
-      },
-      { threshold: 0.6 }
-    );
-    intersectionObserver.observe(element);
-
-    return () => {
-      intersectionObserver.disconnect();
-      window.clearTimeout(startTimeout);
-      cancelAnimationFrame(animationFrame);
-    };
-  }, [value, order]);
-
-  if (!figure) return value;
-
-  const shown =
-    current === null
-      ? value
-      : `${figure.prefix}${current.toLocaleString("en-GB")}${figure.suffix}`;
+  if (!splitFigure(value)) return value;
 
   return (
-    <span ref={elementReference} className="inline-grid tabular-nums">
+    <span ref={container} className="inline-grid tabular-nums">
       <span className="sr-only">{value}</span>
       <span aria-hidden="true" className="invisible col-start-1 row-start-1">
         {value}
       </span>
-      <span aria-hidden="true" className="col-start-1 row-start-1">
-        {shown}
+      <span
+        ref={counter}
+        aria-hidden="true"
+        className="col-start-1 row-start-1"
+      >
+        {value}
       </span>
     </span>
   );

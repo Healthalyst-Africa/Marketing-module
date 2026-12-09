@@ -139,8 +139,9 @@ Dedicated visual components built from the primitives. Private helpers of one co
   panel with an optional decoration layer behind its content)
 - `@okrenahealth/ui/components/marketing-feature-grid` (ringed icons with a
   title and description, up to three columns)
-- `@okrenahealth/ui/components/marketing-audience-grid` (tinted cards, each a
-  line illustration and a label, optionally linked)
+- `@okrenahealth/ui/components/marketing-audience-grid` (white cards, each an
+  icon and a label in the icon's colour, optionally linked; the icons spring
+  in on view and lift on hover with GSAP)
 - `@okrenahealth/ui/components/marketing-product-stack` (product cards with a
   photograph beside the text, that stack while scrolling on laptops and form a list on phones and with reduced
   motion)
@@ -156,9 +157,11 @@ Decorative SVG artwork, hidden from assistive technology. Use these as focal or 
   gold light for a large dark brand panel; pass it as a `decoration`)
 - `@okrenahealth/ui/illustrations/africa-dots-illustration` (a dotted map of
   Africa in the current text colour, for backgrounds)
+- `@okrenahealth/ui/illustrations/audience-icons` (Figma's ten audience
+  icon squares, exactly as exported, for `MarketingAudienceGrid`)
 - `@okrenahealth/ui/illustrations/radiant-arcs-gradient` (a brand field lit
-  from below by concentric rings that slowly breathe; pure CSS, colours passed
-  in; the homepage hero's `decoration`)
+  from below by concentric rings that slowly breathe with GSAP; a CSS
+  gradient, colours passed in; the homepage hero's `decoration`)
 - `@okrenahealth/ui/illustrations/care-network-illustration` (decorative hero pattern
   for `MarketingPageHeader`'s `decoration` slot)
 - `@okrenahealth/ui/illustrations/hospital-illustration`,
@@ -339,3 +342,11 @@ which is in development. Production builds show no animation control; see
 `ContourPatternIllustration` is a faint topographic field for plain bands. Pass
 it to `MarketingContentSection` through `decoration` with a text colour
 class, such as `text-accent`; it is decorative and static.
+
+## Motion
+
+Animations use GSAP. Import `gsap`, `ScrollTrigger` and `useGSAP` from
+`@okrenahealth/ui/lib/motion`, which registers the plugins once; never import
+them from the packages directly. Wrap animations in `gsap.matchMedia()` with
+`FULL_MOTION_QUERY`, so nothing moves under reduced motion. No smooth
+scrolling.
