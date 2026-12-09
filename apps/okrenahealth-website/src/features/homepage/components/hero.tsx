@@ -4,6 +4,11 @@ import { MarketingFloatingScreens } from "@okrenahealth/ui/components/marketing-
 import { MarketingFormReplay } from "@okrenahealth/ui/components/marketing-form-replay";
 import { MarketingHero } from "@okrenahealth/ui/components/marketing-hero";
 import { MarketingScreenTour } from "@okrenahealth/ui/components/marketing-screen-tour";
+import { RadiantArcsGradient } from "@okrenahealth/ui/illustrations/radiant-arcs-gradient";
+import {
+  HERO_ARCS_CENTRE_BELOW_BOTTOM,
+  HERO_ARCS_STOPS,
+} from "~/features/homepage/config/hero-arcs";
 import { HOMEPAGE_HERO_CONTENT } from "~/features/homepage/config/homepage-content";
 import { WAITLIST_ACTION } from "~/features/site-navigation/config/site-navigation";
 import { SamePageSectionLink } from "~/shared/navigation/components/same-page-section-link";
@@ -22,14 +27,9 @@ export default function Hero() {
       identifier={HOMEPAGE_HERO_CONTENT.identifier}
       fieldClassName="bg-hero-field text-primary-foreground"
       decoration={
-        // Figma's own hero background, "Layered Teal Radiant Arcs".
-        <Image
-          src="/images/hero-arcs.webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="pointer-events-none object-cover"
+        <RadiantArcsGradient
+          stops={HERO_ARCS_STOPS}
+          centreBelowBottom={HERO_ARCS_CENTRE_BELOW_BOTTOM}
         />
       }
       heading={HOMEPAGE_HERO_CONTENT.heading}

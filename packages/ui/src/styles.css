@@ -67,6 +67,26 @@
   }
 }
 
+/*
+ * The radiant arcs breathing: every ring and the glow drift a little
+ * outwards and back. Registered so browsers can animate the number.
+ */
+@property --arcs-scale {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@keyframes marketing-arcs-breathe {
+  0%,
+  100% {
+    --arcs-scale: 1;
+  }
+  50% {
+    --arcs-scale: 1.045;
+  }
+}
+
 /* A photograph rising into place as a page loads. */
 @keyframes marketing-rise {
   from {
