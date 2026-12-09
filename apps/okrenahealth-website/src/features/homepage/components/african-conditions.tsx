@@ -1,62 +1,63 @@
-"use client";
-
 import {
   FacilityScaleIcon,
-  LowBandwidthIcon,
-  MultilingualIcon,
+  IntegrationIcon,
+  InteroperabilityIcon,
+  LocalContextIcon,
   OfflineIcon,
-  TextMessageIcon,
+  SecurityIcon,
 } from "@okrenahealth/icons";
-import { MarketingContentSection } from "@okrenahealth/ui/components/marketing-content-section";
-import { ContourPatternIllustration } from "@okrenahealth/ui/illustrations/contour-pattern-illustration";
-import { FacilityScaleIllustration } from "@okrenahealth/ui/illustrations/facility-scale-illustration";
-import { LowBandwidthIllustration } from "@okrenahealth/ui/illustrations/low-bandwidth-illustration";
-import { MultilingualIllustration } from "@okrenahealth/ui/illustrations/multilingual-illustration";
-import { OfflineIllustration } from "@okrenahealth/ui/illustrations/offline-illustration";
-import { TextMessageIllustration } from "@okrenahealth/ui/illustrations/text-message-illustration";
-import { MarketingFeatureCarousel } from "@okrenahealth/ui/components/marketing-feature-carousel";
+import { MarketingFeatureGrid } from "@okrenahealth/ui/components/marketing-feature-grid";
+import {
+  MarketingContainer,
+  MarketingSection,
+} from "@okrenahealth/ui/components/marketing-section";
+import { MarketingSectionHeading } from "@okrenahealth/ui/components/marketing-section-heading";
 import {
   HOMEPAGE_CONDITIONS,
   HOMEPAGE_CONDITIONS_CONTENT,
 } from "~/features/homepage/config/homepage-content";
 
-/** One icon per condition, in order. */
-const CONDITION_ICONS = [
+const HEADING_IDENTIFIER = "african-conditions-heading";
+
+/** One icon per feature, in the order of `HOMEPAGE_CONDITIONS`. */
+const FEATURE_ICONS = [
+  <InteroperabilityIcon key="ecosystem" />,
+  <IntegrationIcon key="workflows" />,
+  <FacilityScaleIcon key="branches" />,
+  <SecurityIcon key="access" />,
   <OfflineIcon key="offline" />,
-  <LowBandwidthIcon key="low-bandwidth" />,
-  <TextMessageIcon key="text-message" />,
-  <MultilingualIcon key="multilingual" />,
-  <FacilityScaleIcon key="scale" />,
+  <LocalContextIcon key="africa" />,
 ];
 
-/** One illustration per condition, in order. */
-const CONDITION_ILLUSTRATIONS = [
-  <OfflineIllustration key="offline" />,
-  <LowBandwidthIllustration key="low-bandwidth" />,
-  <TextMessageIllustration key="text-message" />,
-  <MultilingualIllustration key="multilingual" />,
-  <FacilityScaleIllustration key="scale" />,
-];
-
+/**
+ * "Built around the realities of African healthcare": the split heading and
+ * six features on the cream band, as in Figma. The icons keep the site's
+ * ringed badge rather than Figma's tinted squares (owner's decision; see the
+ * revamp specification, "Icons and illustrations (kept)").
+ */
 export default function AfricanConditions() {
   return (
-    <MarketingContentSection
-      identifier={HOMEPAGE_CONDITIONS_CONTENT.identifier}
-      tone="subtle"
-      alignment="center"
-      decoration={<ContourPatternIllustration className="text-accent" />}
-      heading={HOMEPAGE_CONDITIONS_CONTENT.heading}
-      introduction={<p>{HOMEPAGE_CONDITIONS_CONTENT.introduction}</p>}
+    <MarketingSection
+      id={HOMEPAGE_CONDITIONS_CONTENT.identifier}
+      aria-labelledby={HEADING_IDENTIFIER}
+      className="bg-accent-subtle py-12 md:py-20"
     >
-      <MarketingFeatureCarousel
-        carouselLabel={HOMEPAGE_CONDITIONS_CONTENT.carouselLabel}
-        features={HOMEPAGE_CONDITIONS.map((condition, conditionIndex) => ({
-          title: condition.title,
-          description: condition.description,
-          icon: CONDITION_ICONS[conditionIndex],
-          illustration: CONDITION_ILLUSTRATIONS[conditionIndex],
-        }))}
-      />
-    </MarketingContentSection>
+      <MarketingContainer>
+        <MarketingSectionHeading
+          alignment="split"
+          headingIdentifier={HEADING_IDENTIFIER}
+          heading={HOMEPAGE_CONDITIONS_CONTENT.heading}
+          introduction={HOMEPAGE_CONDITIONS_CONTENT.introduction}
+        />
+        <MarketingFeatureGrid
+          className="mt-10 md:mt-16"
+          features={HOMEPAGE_CONDITIONS.map((feature, featureIndex) => ({
+            title: feature.title,
+            description: feature.description,
+            icon: FEATURE_ICONS[featureIndex],
+          }))}
+        />
+      </MarketingContainer>
+    </MarketingSection>
   );
 }
