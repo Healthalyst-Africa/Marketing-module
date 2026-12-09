@@ -9,6 +9,9 @@ import { cn } from "@okrenahealth/ui/lib/utilities";
  * hover. Decorative and hidden from assistive technology.
  */
 
+/** The tinted square is softened at the owner's request (9 Dec 2026). */
+const CHIP_OPACITY = 0.3;
+
 type AudienceIconProperties = Omit<SVGProps<SVGSVGElement>, "children">;
 
 function AudienceIconFrame({
@@ -27,7 +30,13 @@ function AudienceIconFrame({
       className={cn("overflow-visible", className)}
       {...properties}
     >
-      <rect width="76" height="76" rx="18" fill={chip} />
+      <rect
+        width="76"
+        height="76"
+        rx="18"
+        fill={chip}
+        fillOpacity={CHIP_OPACITY}
+      />
       <g data-audience-glyph="">{children}</g>
     </svg>
   );
