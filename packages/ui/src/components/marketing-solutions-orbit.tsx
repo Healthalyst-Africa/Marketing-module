@@ -7,11 +7,14 @@ import {
 import { AfricaDotsIllustration } from "@okrenahealth/ui/illustrations/africa-dots-illustration";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
-/** One solution around the hub: its name, its icon and where it leads. */
+/** One solution around the hub: its name, its picture and where it leads. */
 export interface MarketingSolution {
   title: string;
-  /** An icon from `@okrenahealth/icons`; it is drawn in the brand colour. */
-  icon: ReactNode;
+  /**
+   * An illustration from `@okrenahealth/ui/illustrations`, drawn in the
+   * GitLab style on its own disc; the disc takes the node's colour.
+   */
+  illustration: ReactNode;
   /** A link, such as a Next.js `Link`, that the whole node opens. */
   link: ReactElement<{ className?: string; children?: ReactNode }>;
 }
@@ -64,31 +67,36 @@ function connectorPath(angle: number): string {
   ].join(" ");
 }
 
-/** The pale disc and icon that stand for one solution. */
+/** The pale disc shared by the hub and the nodes. */
+const DISC_COLOUR = "color-mix(in srgb, rgb(var(--brand-mint)) 38%, white)";
+
+/** The pale disc and illustration that stand for one solution. */
 function SolutionDisc({
-  icon,
+  illustration,
   className,
 }: {
-  icon: ReactNode;
+  illustration: ReactNode;
   className?: string;
 }) {
   return (
     <span
       aria-hidden="true"
+      style={{ "--illustration-base": DISC_COLOUR } as CSSProperties}
       className={cn(
-        "grid aspect-square place-items-center rounded-full bg-[color-mix(in_srgb,rgb(var(--brand-mint))_38%,white)] text-primary shadow-[0_0_0_6px_rgb(255_255_255/0.06)] transition-[box-shadow,transform] duration-300 ease-out motion-reduce:transition-none [&_svg]:size-[44%] [&_svg]:stroke-[1.5]",
+        "block aspect-square overflow-hidden rounded-full shadow-[0_0_0_6px_rgb(255_255_255/0.08)] transition-[box-shadow,transform] duration-300 ease-out motion-reduce:transition-none [&>svg]:size-full",
         "group-hover:scale-[1.04] group-hover:shadow-[0_0_0_6px_hsl(var(--accent)/0.55)] group-focus-visible:shadow-[0_0_0_6px_hsl(var(--accent))] motion-reduce:group-hover:scale-100",
         className
       )}
     >
-      {icon}
+      {illustration}
     </span>
   );
 }
 
 /**
  * Solutions arranged in a ring round a hub, such as the logo, each joined to
- * it by a gold thread, over a faint dotted map of Africa. Made for a dark
+ * it by a gold thread, over a dotted map of Africa. Each solution is shown by
+ * its GitLab-style illustration on a pale disc. Made for a dark
  * brand panel: labels are light. From small tablets up the ring is drawn; on
  * phones the solutions become a two-column grid, since a ring that narrow
  * would crowd its labels. Every node is a link and lifts on hover and focus.
@@ -111,7 +119,12 @@ export function MarketingSolutionsOrbit({
     <div className={cn("relative", className)}>
       {/* The ring, from small tablets up. */}
       <div className="relative mx-auto hidden aspect-square w-full max-w-[700px] sm:block">
-        <AfricaDotsIllustration className="absolute inset-[4%] size-[92%] text-primary-foreground/[0.14]" />
+        {/* A soft glow behind the hub, then the map, larger than the ring. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[18%] rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.07)_0%,transparent_70%)]"
+        />
+        <AfricaDotsIllustration className="absolute -inset-[3%] size-[106%] text-primary-foreground/[0.2]" />
         <svg
           viewBox={`0 0 ${GRID_SIZE} ${GRID_SIZE}`}
           aria-hidden="true"
@@ -160,7 +173,7 @@ export function MarketingSolutionsOrbit({
                   ),
                   children: (
                     <>
-                      <SolutionDisc icon={solution.icon} />
+                      <SolutionDisc illustration={solution.illustration} />
                       <span className="absolute left-1/2 top-full mt-2.5 -translate-x-1/2 whitespace-nowrap text-sm font-semibold tracking-[0.01em] text-primary-foreground md:text-base">
                         {solution.title}
                       </span>
@@ -184,7 +197,10 @@ export function MarketingSolutionsOrbit({
               ),
               children: (
                 <>
-                  <SolutionDisc icon={solution.icon} className="w-14" />
+                  <SolutionDisc
+                    illustration={solution.illustration}
+                    className="w-14"
+                  />
                   <span className="text-sm font-semibold text-primary-foreground">
                     {solution.title}
                   </span>
