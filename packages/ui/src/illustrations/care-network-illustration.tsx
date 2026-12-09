@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "@okrenahealth/icons";
 import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import { useMarketingMotionPause } from "@okrenahealth/ui/components/marketing-motion-pause";
 import { SHOW_MOTION_CONTROLS } from "@okrenahealth/ui/config/motion-controls";
 import { cn } from "@okrenahealth/ui/lib/utilities";
+import { CrossPatternIllustration } from "@okrenahealth/ui/illustrations/cross-pattern-illustration";
 
 interface NetworkPoint {
   horizontal: number;
@@ -83,10 +84,6 @@ export function CareNetworkIllustration({
   pauseLabel?: string;
   playLabel?: string;
 }) {
-  const identifierPrefix = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const crossPatternIdentifier = `${identifierPrefix}-crosses`;
-  const fadeIdentifier = `${identifierPrefix}-fade`;
-  const fadeMaskIdentifier = `${identifierPrefix}-fade-mask`;
   const networkReference = useRef<SVGSVGElement>(null);
   const sharedPause = useMarketingMotionPause();
   const [isLocallyPaused, setIsLocallyPaused] = useState(false);
@@ -116,41 +113,7 @@ export function CareNetworkIllustration({
 
   return (
     <>
-      <svg
-        aria-hidden="true"
-        focusable="false"
-        className="pointer-events-none absolute inset-0 size-full text-primary-foreground"
-      >
-        <defs>
-          <pattern
-            id={crossPatternIdentifier}
-            width="28"
-            height="28"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M14 10v8M10 14h8"
-              stroke="currentColor"
-              strokeOpacity="0.09"
-              strokeWidth="1.25"
-              strokeLinecap="round"
-            />
-          </pattern>
-          <linearGradient id={fadeIdentifier} x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0.25" stopColor="white" stopOpacity="0" />
-            <stop offset="0.8" stopColor="white" stopOpacity="1" />
-          </linearGradient>
-          <mask id={fadeMaskIdentifier}>
-            <rect width="100%" height="100%" fill={`url(#${fadeIdentifier})`} />
-          </mask>
-        </defs>
-        <rect
-          width="100%"
-          height="100%"
-          fill={`url(#${crossPatternIdentifier})`}
-          mask={`url(#${fadeMaskIdentifier})`}
-        />
-      </svg>
+      <CrossPatternIllustration className="text-primary-foreground" />
       {showNetwork && (
         <>
           <svg
