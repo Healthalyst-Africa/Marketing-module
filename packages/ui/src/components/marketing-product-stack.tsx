@@ -4,8 +4,9 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { ArrowRightIcon, CapabilityIcon } from "@okrenahealth/icons";
+import { ArrowRightIcon } from "@okrenahealth/icons";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
+import { MarketingCheckList } from "@okrenahealth/ui/components/marketing-check-list";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** One product as a card: photo, name, summary, features and a link. */
@@ -55,22 +56,7 @@ function MarketingProductCard({
         <h4 className="mt-6 text-body font-semibold text-ink">
           {featuresLabel}
         </h4>
-        <ul className="mt-3 grid gap-2.5">
-          {product.features.map((feature) => (
-            <li
-              key={feature}
-              className="flex items-start gap-3 text-body text-copy"
-            >
-              <span
-                aria-hidden="true"
-                className="mt-[0.2em] grid size-5 shrink-0 place-content-center rounded-full bg-success text-white"
-              >
-                <CapabilityIcon className="size-3" strokeWidth={3} />
-              </span>
-              {feature}
-            </li>
-          ))}
-        </ul>
+        <MarketingCheckList items={product.features} className="mt-3" />
         <div className="mt-8 lg:mt-auto lg:pt-8">
           <ActionLink variant="outline">
             {cloneElement(product.exploreLink, {

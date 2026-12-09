@@ -24,6 +24,11 @@ interface MarketingEnquiryFormProperties {
   identifier?: string;
   /** Visible heading of the form panel. */
   heading: string;
+  /**
+   * The panel heading's level: 2 when the form is a section of its own, 3
+   * when it sits under a section heading. The confirmation uses the same.
+   */
+  headingLevel?: 2 | 3;
   /** Short line under the heading. */
   description?: string;
   fieldGroups: readonly FormFieldGroup[];
@@ -33,6 +38,8 @@ interface MarketingEnquiryFormProperties {
   endpoint: string;
   submitLabel: string;
   submittingLabel: string;
+  /** Stretch the send button across the panel, for a narrow form column. */
+  fullWidthSubmit?: boolean;
   /** A note beside the send button, such as which fields are optional. */
   helperText?: string;
   /** Heading of the confirmation that replaces the form once it is sent. */
@@ -133,12 +140,14 @@ const PANEL_LAYOUT_CLASS_NAME =
 export function MarketingEnquiryForm({
   identifier,
   heading,
+  headingLevel = 2,
   description,
   fieldGroups,
   defaultValues = {},
   endpoint,
   submitLabel,
   submittingLabel,
+  fullWidthSubmit = false,
   helperText,
   successHeading,
   successMessage,
@@ -154,6 +163,7 @@ export function MarketingEnquiryForm({
   const confirmationReference = useRef<HTMLHeadingElement>(null);
   const pendingFocusReference = useRef<FocusTarget | null>(null);
   const isSubmitting = submissionState === "submitting";
+  const PanelHeading = headingLevel === 3 ? "h3" : "h2";
 
   useEffect(() => {
     if (sentMessage) {
@@ -228,7 +238,7 @@ export function MarketingEnquiryForm({
         return;
       case "alreadyReceived":
         setFieldErrors({});
-        setSentMessage(successMessage);
+        setSentMessage(submissionResponse.message ?? successMessage);
         return;
       case "invalid":
         setFailure({ message: submissionResponse.message ?? failureMessage });
@@ -304,13 +314,13 @@ export function MarketingEnquiryForm({
             className="size-10 text-accent"
             strokeWidth={1.5}
           />
-          <h2
+          <PanelHeading
             ref={confirmationReference}
             tabIndex={-1}
             className="text-2xl font-serif font-normal tracking-[-0.01em] text-foreground focus:outline-none"
           >
             {successHeading}
-          </h2>
+          </PanelHeading>
           <p className="max-w-[48ch] text-base font-normal leading-relaxed text-muted-foreground">
             {sentMessage}
           </p>
@@ -330,12 +340,12 @@ export function MarketingEnquiryForm({
 
   return (
     <Card id={identifier} className={PANEL_LAYOUT_CLASS_NAME}>
-      <h2
+      <PanelHeading
         id="enquiry-form-heading"
         className="text-2xl font-serif font-normal tracking-[-0.01em] text-foreground md:text-[28px]"
       >
         {heading}
-      </h2>
+      </PanelHeading>
       {description && (
         <p className="mt-2 text-base font-normal leading-relaxed text-muted-foreground">
           {description}
@@ -405,7 +415,11 @@ export function MarketingEnquiryForm({
             shape="pill"
             isLoading={isSubmitting}
             loadingText={submittingLabel}
-            className="w-full shrink-0 sm:ml-auto sm:w-auto"
+            className={
+              fullWidthSubmit
+                ? "w-full"
+                : "w-full shrink-0 sm:ml-auto sm:w-auto"
+            }
           >
             {submitLabel}
           </ActionButton>
