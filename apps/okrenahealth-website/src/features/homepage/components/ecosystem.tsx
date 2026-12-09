@@ -2,7 +2,7 @@ import { MarketingContentSection } from "@okrenahealth/ui/components/marketing-c
 import { MarketingSolutionsOrbit } from "@okrenahealth/ui/components/marketing-solutions-orbit";
 import { OkrenaHealthMark } from "~/components/ui/okrena-health-brand";
 import { HOMEPAGE_ECOSYSTEM_CONTENT } from "~/features/homepage/config/homepage-content";
-import { PRODUCT_ICONS_BY_NAME } from "~/shared/products/config/product-icons";
+import { PRODUCT_ILLUSTRATIONS_BY_NAME } from "~/shared/products/config/product-illustrations";
 import { ProductCardLink } from "~/shared/products/components/product-card-link";
 
 /** "Eight Solutions, One System.": every product round the logo. */
@@ -21,7 +21,7 @@ export default function Ecosystem() {
         solutions={HOMEPAGE_ECOSYSTEM_CONTENT.productOrder.map(
           (productName) => ({
             title: productName,
-            icon: PRODUCT_ICONS_BY_NAME[productName],
+            illustration: PRODUCT_ILLUSTRATIONS_BY_NAME[productName],
             link: <ProductCardLink productName={productName} />,
           })
         )}
