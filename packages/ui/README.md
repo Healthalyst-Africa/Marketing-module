@@ -107,7 +107,8 @@ Dedicated visual components built from the primitives. Private helpers of one co
   `illustration` shows it at 48 px, and its disc turns gold with the signal)
 - `@okrenahealth/ui/components/marketing-solutions-orbit` (solutions in a
   ring round a hub, joined by gold threads over a dotted map of Africa, for a
-  dark brand panel; a two-column grid on phones; each node is a link)
+  dark brand panel; each solution shows its GitLab-style illustration on a
+  pale disc; a two-column grid on phones; each node is a link)
 - `@okrenahealth/ui/components/marketing-location-map` (an address card beside
   an embedded map, loaded lazily)
 - `@okrenahealth/ui/components/marketing-job-list` (open roles as a job board:
