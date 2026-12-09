@@ -46,7 +46,8 @@ Dedicated visual components built from the primitives. Private helpers of one co
   supplied by the application, then any sections it passes as children;
   `DesignPreviewSection` titles each one)
 - `@okrenahealth/ui/components/brand-lockup` (a logo: the mark with the name
-  as live text, or the mark alone, announced once by its accessible name)
+  as live text, the mark alone, or a designer's logo file that already holds
+  the name, announced once by its accessible name)
 - `@okrenahealth/ui/components/marketing-section`
 - `@okrenahealth/ui/components/marketing-navigation` (sticky header at
   `--site-header-height`, with a shadow once the page scrolls; the Solutions

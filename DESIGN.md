@@ -167,19 +167,17 @@ style stays, wherever the Figma file differs.
 
 ## Logo
 
-The mark is a thick ring crossed by a gold sweep, with a gold plus at its
-upper right. In the full logo the mark is the "O" of "Okrena Health" (two
-words, bold Inter): it sits on the text's baseline, sized from the text
-(1.25 em), and "krena Health" continues from it.
+The logo is the designer's file, used as it is and never redrawn in code:
+`public/brand/okrena-health-logo.svg` (the mark followed by "krenahealth":
+the mark is the "O", and the word sits on the ring's baseline) and
+`public/brand/okrena-health-mark.svg` (the mark alone). The ring and letters
+are forest green `#132F1E`; the sweep and plus are gold `#C9A162`.
 `OkrenaHealthLogo` (`apps/okrenahealth-website/src/components/ui/okrena-health-brand.tsx`)
-draws it through the shared `BrandLockup` (`markPlacement="initial"`):
-`lockup` for the header (21 px text) and the footer and holding page
-(`size="large"`, 28 to 36 px text), `mark` alone for the centre of the hub
-diagram (64 px). The ring takes the surrounding text colour
-(`tone="inverse"` on dark fields); the gold is the theme accent. It is
-announced once as "Okrena Health". The current mark is traced by hand from
-the prototype until the designer's SVG arrives; the favicon, Apple icon and
-social image in `public/brand/` are rendered from it.
+shows them through the shared `BrandLockup` (`markPlacement="artwork"`):
+`lockup` for the header (36 px tall) and the footer and holding page
+(`size="large"`, 44 to 56 px), `mark` alone for the centre of the hub
+diagrams. It is announced once as "Okrena Health". The files are for light
+surfaces only; a white version for dark surfaces is still to come.
 
 ## Components
 
