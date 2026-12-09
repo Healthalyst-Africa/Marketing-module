@@ -1,11 +1,14 @@
-import { cloneElement, type ReactElement, type ReactNode } from "react";
+import {
+  cloneElement,
+  type CSSProperties,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
 import { MarketingHubDiagramMotion } from "./marketing-hub-diagram/marketing-hub-diagram-motion";
 import {
-  HUB_BOX_CLASSES,
-  HUB_CANVAS_VIEW_BOX,
-  HUB_CONNECTOR_ENDS,
-  HUB_CONNECTOR_PATHS,
+  hubLayoutFor,
+  type HubNodeStyle,
 } from "./marketing-hub-diagram/hub-diagram-geometry";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
@@ -29,15 +32,24 @@ export interface MarketingHubNode {
   accessibleSuffix?: string;
 }
 
-/** Node placement on the wide-screen canvas, three a side. */
-const NODE_POSITIONS = [
-  "lg:left-[2%] lg:top-[19.64%]",
-  "lg:left-[2%] lg:top-1/2",
-  "lg:left-[2%] lg:top-[80.36%]",
-  "lg:left-[75%] lg:top-[19.64%]",
-  "lg:left-[75%] lg:top-1/2",
-  "lg:left-[75%] lg:top-[80.36%]",
-] as const;
+/** The pale mint disc behind each round destination's illustration. */
+const DISC_COLOUR = "color-mix(in srgb, rgb(var(--brand-mint)) 38%, white)";
+
+/* A round destination's disc takes a gold ring while the signal is lit. */
+const ACTIVE_DISC_CLASSES =
+  "group-data-[signal=on]/hub:shadow-[0_0_0_6px_hsl(var(--accent)/0.85)] group-data-[signal=on]/hub:delay-700";
+
+/** Connector colours for each surface the diagram sits on. */
+const CONNECTOR_TONES = {
+  light: {
+    line: "stroke-primary/20",
+    end: "fill-primary/25",
+  },
+  brand: {
+    line: "stroke-primary-foreground/25",
+    end: "fill-primary-foreground/35",
+  },
+} as const;
 
 /*
  * Classes that light every node up while the motion layer marks the signal
@@ -57,10 +69,14 @@ const ACTIVE_CONNECTOR_END_CLASSES =
   "group-data-[signal=on]/hub:fill-accent group-data-[signal=on]/hub:delay-700";
 
 /**
- * A hub joined to six destinations, three on each side, with a signal that
- * travels from the hub along all six connectors at once and lights every
- * destination up together. On narrower screens the hub sits above the
- * destinations, which still light up together.
+ * A hub joined to six or eight destinations, three or four on each side,
+ * with a signal that travels from the hub along every connector at once and
+ * lights every destination up together. `tone="brand"` suits a dark brand
+ * panel: the connectors turn light and the panel's own background shows.
+ * `nodeStyle="disc"` draws each destination as a pale round disc with its
+ * illustration and the title below, and the signal rings each disc in gold;
+ * the hub's content (such as a white logo) then stands on the panel itself. On narrower screens the hub sits above the destinations,
+ * which still light up together.
  *
  * The diagram is rendered on the server and is complete without scripts; a
  * small client layer (`MarketingHubDiagramMotion`) runs the loop. It pulses
@@ -75,50 +91,76 @@ export function MarketingHubDiagram({
   listLabel,
   pauseLabel = "Pause animation",
   playLabel = "Play animation",
+  tone = "light",
+  nodeStyle = "pill",
   className,
 }: {
   /** The hub's content, such as a logo. */
   hub: ReactNode;
-  /** Six destinations; the wide-screen layout places three a side. */
+  /**
+   * Six or eight destinations; the wide-screen layout places three or four
+   * a side, the left side first, top to bottom.
+   */
   nodes: readonly MarketingHubNode[];
   /** Accessible name for the list of destinations. */
   listLabel: string;
   pauseLabel?: string;
   playLabel?: string;
+  /** The surface below: `light` (default) or `brand`, a dark brand panel. */
+  tone?: "light" | "brand";
+  /**
+   * `pill` (default): a card with the icon, title and detail. `disc`: a round
+   * illustration disc with the title below; give every node an
+   * `illustration`.
+   */
+  nodeStyle?: HubNodeStyle;
   className?: string;
 }) {
+  const layout = hubLayoutFor(nodes.length, nodeStyle);
+  const connectorTone = CONNECTOR_TONES[tone];
+  const isDisc = nodeStyle === "disc";
+
   return (
     <MarketingHubDiagramMotion
       pauseLabel={pauseLabel}
       playLabel={playLabel}
+      tone={tone}
+      viewBox={layout.viewBox}
+      aspectClasses={layout.aspectClasses}
+      connectorPaths={layout.connectorPaths}
+      hubBoxClasses={layout.hubBoxClasses}
+      hubShapeClasses={isDisc ? "rounded-full" : "rounded-[32px]"}
       className={className}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[45%] -z-10 size-[min(90vw,640px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,hsl(var(--accent-subtle)),transparent)]"
-      />
-      <div className="relative lg:aspect-[1200/560]">
+      {tone === "light" && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[45%] -z-10 size-[min(90vw,640px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,hsl(var(--accent-subtle)),transparent)]"
+        />
+      )}
+      <div className={cn("relative", layout.aspectClasses)}>
         <svg
           aria-hidden="true"
           focusable="false"
-          viewBox={HUB_CANVAS_VIEW_BOX}
+          viewBox={layout.viewBox}
           className="absolute inset-0 hidden size-full lg:block"
         >
-          {HUB_CONNECTOR_PATHS.map((path, pathIndex) => (
+          {layout.connectorPaths.map((path, pathIndex) => (
             <g key={path}>
               <path
                 d={path}
                 fill="none"
-                className="stroke-primary/20"
+                className={connectorTone.line}
                 strokeWidth="2"
                 strokeLinecap="round"
               />
               <circle
-                cx={HUB_CONNECTOR_ENDS[pathIndex]?.[0]}
-                cy={HUB_CONNECTOR_ENDS[pathIndex]?.[1]}
+                cx={layout.connectorEnds[pathIndex]?.[0]}
+                cy={layout.connectorEnds[pathIndex]?.[1]}
                 r="4"
                 className={cn(
-                  "fill-primary/25 transition-colors duration-500 motion-reduce:transition-none",
+                  connectorTone.end,
+                  "transition-colors duration-500 motion-reduce:transition-none",
                   ACTIVE_CONNECTOR_END_CLASSES
                 )}
               />
@@ -129,66 +171,119 @@ export function MarketingHubDiagram({
         <div
           className={cn(
             "relative mx-auto flex size-44 items-center justify-center",
-            HUB_BOX_CLASSES
+            layout.hubBoxClasses
           )}
         >
-          <div className="flex size-full items-center justify-center rounded-[32px] border border-primary/15 bg-card shadow-[0_2px_4px_rgba(15,23,20,0.05),0_16px_40px_rgba(15,23,20,0.10)]">
-            {hub}
-          </div>
+          {isDisc ? (
+            <div className="grid size-full place-items-center [&>*]:h-auto [&>*]:w-[80%]">
+              {hub}
+            </div>
+          ) : (
+            <div className="flex size-full items-center justify-center rounded-[32px] border border-primary/15 bg-card shadow-[0_2px_4px_rgba(15,23,20,0.05),0_16px_40px_rgba(15,23,20,0.10)]">
+              {hub}
+            </div>
+          )}
         </div>
 
         <ul
           aria-label={listLabel}
           className="mt-10 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:block"
         >
-          {nodes.map((node, nodeIndex) => (
-            <li
-              key={node.title}
-              className={cn(
-                "lg:absolute lg:w-[23%] lg:-translate-y-1/2",
-                NODE_POSITIONS[nodeIndex]
-              )}
-            >
-              {cloneElement(node.link, {
-                className: cn(
-                  "flex w-full items-center gap-3 rounded-full border border-primary/20 bg-card pr-5 text-left shadow-[0_1px_2px_rgba(15,23,20,0.04)] transition-[border-color,box-shadow] duration-500 ease-out hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none",
-                  node.illustration ? "py-2 pl-2" : "py-2.5 pl-2.5",
-                  ACTIVE_NODE_CLASSES
-                ),
-                children: (
-                  <>
-                    {node.illustration ? (
+          {nodes.map((node, nodeIndex) =>
+            isDisc ? (
+              <li
+                key={node.title}
+                className={cn(
+                  "lg:absolute lg:w-[9.17%] lg:-translate-x-1/2 lg:-translate-y-1/2",
+                  layout.destinationPositions[nodeIndex]
+                )}
+              >
+                {cloneElement(node.link, {
+                  className: cn(
+                    "group flex h-full flex-col items-center gap-3 rounded-card border border-primary-foreground/15 bg-primary-foreground/[0.06] px-3 py-5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                    "lg:relative lg:block lg:rounded-full lg:border-0 lg:bg-transparent lg:p-0",
+                    node.link.props.className
+                  ),
+                  children: (
+                    <>
                       <span
                         aria-hidden="true"
+                        style={
+                          {
+                            "--illustration-base": DISC_COLOUR,
+                          } as CSSProperties
+                        }
                         className={cn(
-                          "block size-12 shrink-0",
-                          ACTIVE_ILLUSTRATION_CLASSES
+                          "block aspect-square w-14 overflow-hidden rounded-full shadow-[0_0_0_6px_rgb(255_255_255/0.08)] transition-[box-shadow,transform] duration-500 ease-out motion-reduce:transition-none lg:w-full [&>svg]:size-full",
+                          "group-hover:scale-[1.04] group-hover:shadow-[0_0_0_6px_hsl(var(--accent)/0.55)] group-focus-visible:shadow-[0_0_0_6px_hsl(var(--accent))] motion-reduce:group-hover:scale-100",
+                          ACTIVE_DISC_CLASSES
                         )}
                       >
                         {node.illustration}
                       </span>
-                    ) : (
-                      <MarketingIconBadge
-                        icon={node.icon}
-                        className={ACTIVE_ICON_CLASSES}
-                      />
-                    )}
-                    <span className="flex min-w-0 flex-col">
-                      <span className="text-[15px] font-semibold leading-snug text-foreground">
+                      <span className="text-sm font-semibold tracking-[0.01em] text-primary-foreground lg:absolute lg:left-1/2 lg:top-full lg:mt-2.5 lg:-translate-x-1/2 lg:whitespace-nowrap md:text-base">
                         {node.title}
+                        {node.accessibleSuffix && (
+                          <span className="sr-only">
+                            {node.accessibleSuffix}
+                          </span>
+                        )}
                       </span>
-                      <span className="text-[13px] font-light leading-snug text-muted-foreground">
-                        {node.detail}
-                      </span>
-                      {node.accessibleSuffix && (
-                        <span className="sr-only">{node.accessibleSuffix}</span>
+                    </>
+                  ),
+                })}
+              </li>
+            ) : (
+              <li
+                key={node.title}
+                className={cn(
+                  "lg:absolute lg:w-[23%] lg:-translate-y-1/2",
+                  layout.destinationPositions[nodeIndex]
+                )}
+              >
+                {cloneElement(node.link, {
+                  className: cn(
+                    "flex w-full items-center gap-3 rounded-full border border-primary/20 bg-card pr-5 text-left shadow-[0_1px_2px_rgba(15,23,20,0.04)] transition-[border-color,box-shadow] duration-500 ease-out hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none",
+                    node.illustration ? "py-2 pl-2" : "py-2.5 pl-2.5",
+                    ACTIVE_NODE_CLASSES
+                  ),
+                  children: (
+                    <>
+                      {node.illustration ? (
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "block size-12 shrink-0",
+                            ACTIVE_ILLUSTRATION_CLASSES
+                          )}
+                        >
+                          {node.illustration}
+                        </span>
+                      ) : (
+                        <MarketingIconBadge
+                          icon={node.icon}
+                          className={ACTIVE_ICON_CLASSES}
+                        />
                       )}
-                    </span>
-                  </>
-                ),
-              })}
-            </li>
-          ))}
+                      <span className="flex min-w-0 flex-col">
+                        <span className="text-[15px] font-semibold leading-snug text-foreground">
+                          {node.title}
+                        </span>
+                        <span className="text-[13px] font-light leading-snug text-muted-foreground">
+                          {node.detail}
+                        </span>
+                        {node.accessibleSuffix && (
+                          <span className="sr-only">
+                            {node.accessibleSuffix}
+                          </span>
+                        )}
+                      </span>
+                    </>
+                  ),
+                })}
+              </li>
+            )
+          )}
         </ul>
       </div>
     </MarketingHubDiagramMotion>

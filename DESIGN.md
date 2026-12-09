@@ -398,6 +398,14 @@ The green page header card, then white sections built with
   control and does not run under reduced motion. On phones and tablets the
   hub sits above the pills in one or two columns. The four ways of working
   follow as one centred sentence (`#how-we-work`).
+  The homepage's "Eight Solutions, One System" uses the same diagram with
+  eight products, four a side (`nodeStyle="disc"`, `tone="brand"`): each
+  product is its round illustration disc with its name below, the hub is the
+  white logo mark straight on the panel (a white copy of the designer's mark
+  until they supply one), connectors are white at 25% and run out to the
+  discs at the container's edges, and the signal rings every disc in gold. The panel keeps its glow, contour
+  lines and the faint dotted map of Africa (3%). On phones the hub sits above
+  a two-column grid of the discs.
 - Lists of labelled items use record rows in two or three columns; real
   sequences use the gold stepper; a closing section repeats the main action
   ("Get started") with one outline secondary action ("Talk to our team").

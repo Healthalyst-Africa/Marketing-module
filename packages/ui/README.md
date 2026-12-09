@@ -100,7 +100,8 @@ Dedicated visual components built from the primitives. Private helpers of one co
 - `@okrenahealth/ui/components/marketing-icon-badge` (the site's single
   treatment for product, feature and contact icons: a thin ring, no fill)
 - `@okrenahealth/ui/components/marketing-hub-diagram` (a hub joined to six
-  linked destinations, with a looping signal and a pause control; server
+  or eight linked destinations, three or four a side; `tone="brand"` for a
+  dark panel and `nodeStyle="disc"` for round illustration discs; with a looping signal and a pause control; server
   markup with the client layer `marketing-hub-diagram-motion`; a node with an
   `illustration` shows it at 48 px, and its disc turns gold with the signal)
 - `@okrenahealth/ui/components/marketing-check-list` (short phrases, each
