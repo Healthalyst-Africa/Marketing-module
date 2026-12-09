@@ -149,7 +149,11 @@ at 1440 × 900 and 375 × 812 with no console errors and no sideways scroll at
    each Explore link reaches its destination.
 7. **African realities** — proof: six features, headings in order.
 8. **Audiences** — proof: cards render at both widths; linked cards lift on
-   hover and focus.
+   hover and focus. Figma's ten audiences; four new illustrations (clinic,
+   specialist clinic, patients, primary health centre). Added in the build:
+   each product card has an anchor (`#product-<name>`), and the audience
+   cards, footer and Solutions menu link to it. Their old "select a product"
+   step stopped working when step 6 replaced the tabs with the stack.
 9. **Hub panel** — proof: seven products around the logo; the diagram has a
    text alternative listing them.
 10. **Waitlist** — first the table: a person applies `db/waitlist-signups.sql`

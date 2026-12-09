@@ -11,6 +11,7 @@ import { createContactDestination } from "~/shared/contact/utilities/create-cont
 import { PRODUCT_ILLUSTRATIONS_BY_NAME } from "~/shared/products/config/product-illustrations";
 import { PRODUCT_PHOTOGRAPHS_BY_NAME } from "~/shared/products/config/product-photographs";
 import { PRODUCTS } from "~/shared/products/config/products";
+import { createProductAnchor } from "~/shared/products/utilities/create-product-anchor";
 import type { Product } from "~/shared/products/types/product";
 
 const HEADING_IDENTIFIER = `${HOMEPAGE_PRODUCT_SUITE_CONTENT.identifier}-heading`;
@@ -45,6 +46,7 @@ export default function ProductSuite() {
           className="mt-10 md:mt-16"
           products={ORDERED_PRODUCTS.map((product) => ({
             name: product.name,
+            identifier: createProductAnchor(product.name),
             summary: product.cardSummary,
             features: product.keyFeatures,
             image: PRODUCT_PHOTOGRAPHS_BY_NAME[product.name] ? (

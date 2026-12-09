@@ -84,8 +84,6 @@ Dedicated visual components built from the primitives. Private helpers of one co
   technology)
 - `@okrenahealth/ui/components/marketing-motion-pause` (one pause state and
   control shared by a section's moving parts)
-- `@okrenahealth/ui/components/marketing-illustrated-link-row` (a caption over
-  linked cards, each an illustration above its label)
 - `@okrenahealth/ui/components/marketing-scroll-story` (a pinned heading,
   photograph and clipped text window; the chapters glide through the window
   with the scroll and the photograph follows; renders the section's `h2`)

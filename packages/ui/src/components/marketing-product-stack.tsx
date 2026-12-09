@@ -11,6 +11,8 @@ import { cn } from "@okrenahealth/ui/lib/utilities";
 /** One product as a card: photo, name, summary, features and a link. */
 export interface MarketingProduct {
   name: string;
+  /** The card's `id`, so links can open this card directly. */
+  identifier?: string;
   summary: string;
   /** Three to five short features, each a phrase. */
   features: readonly string[];
@@ -113,12 +115,13 @@ export function MarketingProductStack({
       {products.map((product, productIndex) => (
         <li
           key={product.name}
+          id={product.identifier}
           style={
             {
               "--stack-offset": `${productIndex * STACK_STEP_IN_PIXELS}px`,
             } as CSSProperties
           }
-          className="lg:sticky lg:top-[calc(var(--site-header-height,5rem)+1.5rem+var(--stack-offset))] motion-reduce:lg:static"
+          className="scroll-mt-[calc(var(--site-header-height,5rem)+1.5rem)] lg:sticky lg:top-[calc(var(--site-header-height,5rem)+1.5rem+var(--stack-offset))] motion-reduce:lg:static"
         >
           <MarketingProductCard
             product={product}

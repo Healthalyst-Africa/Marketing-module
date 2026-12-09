@@ -12,7 +12,7 @@ import {
 } from "~/features/site-navigation/config/site-navigation";
 import { SITE_ROUTES } from "~/config/routes";
 import { PRODUCTS } from "~/shared/products/config/products";
-import { useProducts } from "~/shared/products/store/products-provider";
+import { createProductAnchor } from "~/shared/products/utilities/create-product-anchor";
 import { scrollToSamePageSection } from "~/shared/navigation/utilities/scroll-to-same-page-section";
 import type { SiteLink } from "~/features/site-navigation/types/site-navigation";
 
@@ -40,7 +40,6 @@ function renderSiteLink(siteLink: SiteLink) {
 }
 
 export default function SiteFooter() {
-  const { selectProduct } = useProducts();
   const currentPath = usePathname();
   const currentYear = new Date().getFullYear();
   return (
@@ -56,18 +55,17 @@ export default function SiteFooter() {
       groups={[
         {
           heading: "Products",
-          links: PRODUCTS.map((product, index) => (
+          links: PRODUCTS.map((product) => (
             <Link
               key={product.name}
-              href={`${SITE_ROUTES.home}#products`}
-              onClick={(clickEvent) => {
-                selectProduct(index);
+              href={`${SITE_ROUTES.home}#${createProductAnchor(product.name)}`}
+              onClick={(clickEvent) =>
                 scrollToSamePageSection(
                   clickEvent,
-                  `${SITE_ROUTES.home}#products`,
+                  `${SITE_ROUTES.home}#${createProductAnchor(product.name)}`,
                   currentPath
-                );
-              }}
+                )
+              }
             >
               {product.name}
             </Link>
