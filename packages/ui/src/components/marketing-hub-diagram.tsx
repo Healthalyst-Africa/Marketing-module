@@ -29,7 +29,7 @@ export interface MarketingHubNode {
   accessibleSuffix?: string;
 }
 
-/** The pale mint disc behind a round hub and round destinations. */
+/** The pale mint disc behind each round destination's illustration. */
 const DISC_COLOUR = "color-mix(in srgb, rgb(var(--brand-mint)) 38%, white)";
 
 /* A round destination's disc takes a gold ring while the signal is lit. */
@@ -70,9 +70,9 @@ const ACTIVE_CONNECTOR_END_CLASSES =
  * with a signal that travels from the hub along every connector at once and
  * lights every destination up together. `tone="brand"` suits a dark brand
  * panel: the connectors turn light and the panel's own background shows.
- * `nodeStyle="disc"` draws the hub and each destination as a pale round
- * disc with its illustration, the title below, and the signal rings each
- * disc in gold. On narrower screens the hub sits above the destinations,
+ * `nodeStyle="disc"` draws each destination as a pale round disc with its
+ * illustration and the title below, and the signal rings each disc in gold;
+ * the hub's content (such as a white logo) then stands on the panel itself. On narrower screens the hub sits above the destinations,
  * which still light up together.
  *
  * The diagram is rendered on the server and is complete without scripts; a
@@ -172,10 +172,7 @@ export function MarketingHubDiagram({
           )}
         >
           {isDisc ? (
-            <div
-              className="grid size-full place-items-center rounded-full text-primary shadow-[0_0_0_10px_rgb(255_255_255/0.06),0_18px_40px_rgb(0_0_0/0.25)] [&>*]:h-auto [&>*]:w-[58%]"
-              style={{ backgroundColor: DISC_COLOUR }}
-            >
+            <div className="grid size-full place-items-center [&>*]:h-auto [&>*]:w-[80%]">
               {hub}
             </div>
           ) : (

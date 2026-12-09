@@ -22,14 +22,32 @@ const MARK_FILE = {
   width: 133,
   height: 120,
 } as const;
+/**
+ * The mark for dark surfaces: the designer's mark file with its dark green
+ * changed to white and the gold kept, until the designer supplies a white
+ * version.
+ */
+const WHITE_MARK_FILE = {
+  source: "/brand/okrena-health-mark-white.svg",
+  width: 133,
+  height: 120,
+} as const;
 
-/** The mark alone, for the centre of the hub diagrams. */
-export function OkrenaHealthMark() {
+/**
+ * The mark alone, for the centre of the hub diagrams: `dark` (default) for
+ * light surfaces, `white` for the dark brand panel.
+ */
+export function OkrenaHealthMark({
+  colour = "dark",
+}: {
+  colour?: "dark" | "white";
+}) {
+  const file = colour === "white" ? WHITE_MARK_FILE : MARK_FILE;
   return (
     <Image
-      src={MARK_FILE.source}
-      width={MARK_FILE.width}
-      height={MARK_FILE.height}
+      src={file.source}
+      width={file.width}
+      height={file.height}
       alt=""
       unoptimized
     />
@@ -40,7 +58,7 @@ export function OkrenaHealthMark() {
  * The Okrena Health logo, announced once as "Okrena Health". `lockup` is the
  * full logo, for the header, footer and holding page; `mark` is the mark
  * alone, for the centre of the hub diagram and small spaces. The files are
- * for light surfaces only: a white version is still to come from the designer.
+ * for light surfaces only; only the mark has a white copy so far.
  */
 export function OkrenaHealthLogo({
   variant = "lockup",

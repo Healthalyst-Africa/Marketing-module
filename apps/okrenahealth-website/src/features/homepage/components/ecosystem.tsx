@@ -35,7 +35,7 @@ export default function Ecosystem() {
       <MarketingHubDiagram
         tone="brand"
         nodeStyle="disc"
-        hub={<OkrenaHealthMark />}
+        hub={<OkrenaHealthMark colour="white" />}
         listLabel={HOMEPAGE_ECOSYSTEM_CONTENT.listLabel}
         nodes={HOMEPAGE_ECOSYSTEM_CONTENT.productOrder.map((productName) => {
           const product = PRODUCTS.find(
