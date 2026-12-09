@@ -3,18 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MarketingFooter } from "@okrenahealth/ui/components/marketing-footer";
-import { ContourPatternIllustration } from "@okrenahealth/ui/illustrations/contour-pattern-illustration";
+import { MarketingNewsletterForm } from "@okrenahealth/ui/components/marketing-newsletter-form";
 import { OkrenaHealthLogo } from "~/components/ui/okrena-health-brand";
-import { COMPANY_OFFICE_ADDRESS } from "~/config/company-office";
 import {
   FOOTER_COMPANY_LINKS,
-  FOOTER_CONNECT_LINKS,
+  FOOTER_CONTENT,
+  FOOTER_LEGAL_LINKS,
 } from "~/features/site-navigation/config/site-navigation";
 import { SITE_ROUTES } from "~/config/routes";
 import { PRODUCTS } from "~/shared/products/config/products";
 import { createProductAnchor } from "~/shared/products/utilities/create-product-anchor";
 import { scrollToSamePageSection } from "~/shared/navigation/utilities/scroll-to-same-page-section";
 import type { SiteLink } from "~/features/site-navigation/types/site-navigation";
+
+/** Newsletter sign-ups are waitlist entries that only want updates. */
+const WAITLIST_ENDPOINT = "/api/waitlist";
+const NEWSLETTER_VALUES = { source: "footer-newsletter" } as const;
 
 function renderSiteLink(siteLink: SiteLink) {
   // An entry without a published page is shown disabled: greyed out, not a
@@ -25,7 +29,7 @@ function renderSiteLink(siteLink: SiteLink) {
         key={siteLink.label}
         role="link"
         aria-disabled="true"
-        className="inline-flex min-h-11 cursor-not-allowed items-center text-sm text-muted-foreground/50"
+        className="inline-flex min-h-10 cursor-not-allowed items-center text-[15px] text-muted-foreground/60"
       >
         {siteLink.label}
       </span>
@@ -45,16 +49,19 @@ export default function SiteFooter() {
   return (
     <MarketingFooter
       brand={<OkrenaHealthLogo size="large" />}
-      description="Building the digital infrastructure of African healthcare, one institution at a time."
-      address={COMPANY_OFFICE_ADDRESS}
-      location="Pan-African / Health technology"
-      copyright={`© ${currentYear} Okrena Health. All rights reserved.`}
-      closingText="Building the digital infrastructure of African healthcare"
-      // The same contour field as the operating conditions band.
-      decoration={<ContourPatternIllustration className="text-accent" />}
+      description={FOOTER_CONTENT.description}
+      signup={
+        <MarketingNewsletterForm
+          {...FOOTER_CONTENT.newsletter}
+          endpoint={WAITLIST_ENDPOINT}
+          extraValues={NEWSLETTER_VALUES}
+        />
+      }
+      copyright={`© ${currentYear} ${FOOTER_CONTENT.copyrightHolder} — All rights reserved.`}
+      wordmark={FOOTER_CONTENT.wordmark}
       groups={[
         {
-          heading: "Products",
+          heading: "Product",
           links: PRODUCTS.map((product) => (
             <Link
               key={product.name}
@@ -76,8 +83,8 @@ export default function SiteFooter() {
           links: FOOTER_COMPANY_LINKS.map(renderSiteLink),
         },
         {
-          heading: "Connect",
-          links: FOOTER_CONNECT_LINKS.map(renderSiteLink),
+          heading: "Legal",
+          links: FOOTER_LEGAL_LINKS.map(renderSiteLink),
         },
       ]}
     />

@@ -15,9 +15,9 @@ import type { FormFieldGroup } from "@okrenahealth/ui/types/form-definition";
 import { findFormFieldErrors } from "@okrenahealth/ui/forms/form-field-validation";
 import {
   MARKETING_ENQUIRY_WEBSITE_FIELD_NAME,
-  type MarketingEnquirySubmissionStatus,
   type MarketingEnquirySubmissionResponse,
 } from "@okrenahealth/ui/forms/marketing-enquiry";
+import { sendEnquirySubmission } from "@okrenahealth/ui/forms/send-enquiry-submission";
 
 interface MarketingEnquiryFormProperties {
   /** Identifier of the panel, so links can scroll straight to the form. */
@@ -64,70 +64,6 @@ type FocusTarget = { kind: "field"; fieldName: string } | { kind: "failure" };
 
 /** Prefix of the field control identifiers inside the form. */
 const FIELD_IDENTIFIER_PREFIX = "enquiry";
-
-const SUBMISSION_STATUSES: readonly string[] = [
-  "saved",
-  "alreadyReceived",
-  "invalid",
-  "throttled",
-  "unavailable",
-  "malformedRequest",
-];
-
-function isStringRecord(value: unknown): value is Record<string, string> {
-  if (typeof value !== "object" || value === null) {
-    return false;
-  }
-
-  return Object.values(value).every((entry) => typeof entry === "string");
-}
-
-/**
- * Reads the endpoint body defensively. An unexpected shape is reported as an
- * unsent enquiry rather than rendered as if it had been accepted.
- */
-function readSubmissionResponse(
-  body: unknown
-): MarketingEnquirySubmissionResponse | null {
-  if (typeof body !== "object" || body === null) {
-    return null;
-  }
-
-  const candidate = body as Record<string, unknown>;
-
-  if (
-    typeof candidate.status !== "string" ||
-    !SUBMISSION_STATUSES.includes(candidate.status)
-  ) {
-    return null;
-  }
-
-  return {
-    status: candidate.status as MarketingEnquirySubmissionStatus,
-    message:
-      typeof candidate.message === "string" ? candidate.message : undefined,
-    fieldErrors: isStringRecord(candidate.fieldErrors)
-      ? candidate.fieldErrors
-      : undefined,
-  };
-}
-
-async function sendEnquirySubmission(
-  endpoint: string,
-  fieldValues: Record<string, string>
-): Promise<MarketingEnquirySubmissionResponse | null> {
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(fieldValues),
-  });
-
-  try {
-    return readSubmissionResponse(await response.json());
-  } catch {
-    return null;
-  }
-}
 
 /**
  * Layout of the card that holds the form: generous padding, room for the

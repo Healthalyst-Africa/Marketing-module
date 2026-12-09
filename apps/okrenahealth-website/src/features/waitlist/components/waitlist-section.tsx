@@ -17,6 +17,7 @@ export default function WaitlistSection() {
       identifier={WAITLIST_CONTENT.identifier}
       heading={WAITLIST_CONTENT.heading}
       introduction={<p>{WAITLIST_CONTENT.introduction}</p>}
+      mediaWidth="wide"
       media={
         <MarketingEnquiryForm
           heading={form.heading}

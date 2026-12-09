@@ -298,43 +298,29 @@ export const HOMEPAGE_ECOSYSTEM_CONTENT = {
   ],
 } as const;
 
-export const HOMEPAGE_CONDITIONS_CONTENT = {
-  identifier: "african-conditions",
-  heading: "Built around the realities of African healthcare",
-  introduction:
-    "Africa deserves healthcare technology that understands its needs, embraces its diversity and supports its ambitions for a healthier future.",
+/**
+ * The figures under the hero, as in Figma. UNCONFIRMED: these are adoption
+ * claims. An accountable company owner must confirm each against the
+ * waitlist before this reaches the live site, or the row must come out.
+ */
+export const HOMEPAGE_STATISTICS_CONTENT = {
+  label: "Okrena Health's waitlist so far",
+  statistics: [
+    { value: "120+", description: "Hospitals & clinics on the waitlist" },
+    { value: "85+", description: "Pharmacies registered" },
+    {
+      value: "60+",
+      description: "Laboratories and diagnostic centres interested",
+    },
+    { value: "45+", description: "Dental practices on the waitlist" },
+  ],
 } as const;
 
-/** The six features of the "African realities" section, in Figma's order. */
-export const HOMEPAGE_CONDITIONS = [
-  {
-    title: "Seven solutions. One ecosystem.",
-    description:
-      "Manage clinical operations, diagnostics, pharmacies, medical procurement and healthcare payments within one connected ecosystem.",
-  },
-  {
-    title: "Care without disconnected workflows",
-    description:
-      "Connect the front desk, nurses, doctors and other departments to create a more coordinated patient journey.",
-  },
-  {
-    title: "One branch or many",
-    description:
-      "Manage multiple facilities, organise departments and coordinate teams across different locations from a central organisation account.",
-  },
-  {
-    title: "The right access for the right people",
-    description:
-      "Give healthcare professionals access to the information they need through role-based permissions, restricted patient records and access tracking.",
-  },
-  {
-    title: "Care doesn't stop when the internet does.",
-    description:
-      "Keep essential healthcare operations running even when your internet connection is interrupted, so connectivity issues don't have to stand in the way of patient care.",
-  },
-  {
-    title: "Built with Africa in mind",
-    description:
-      "Technology that understands local healthcare realities, from walk-in patients and paper-based records to HMO arrangements and self-pay patients.",
-  },
-] as const;
+/** The closing band, worded as in Figma. */
+export const HOMEPAGE_CLOSING_CONTENT = {
+  /** Kept as `contact` so existing links to `/#contact` still land here. */
+  identifier: "contact",
+  heading: "For the people who dedicate their lives to care.",
+  description:
+    "We're building better tools to empower healthcare professionals working towards a healthier, more connected Africa.",
+} as const;

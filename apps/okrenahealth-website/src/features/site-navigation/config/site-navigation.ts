@@ -32,19 +32,40 @@ export const SOLUTIONS_MENU_CONTENT = {
   featurePhotograph: "/images/clinician-tablet.webp",
 } as const;
 
+/** The footer's wording, as in Figma. */
+export const FOOTER_CONTENT = {
+  description:
+    "Connecting people, technology and healthcare to create a healthier, more empowered Africa.",
+  /** Shown faintly across the bottom edge. */
+  wordmark: "Okrena Health",
+  copyrightHolder: "Okrena Health",
+  newsletter: {
+    heading: "Subscribe for Our Newsletter",
+    emailLabel: "Email address for the newsletter",
+    placeholder: "Enter email",
+    submitLabel: "Subscribe",
+    submittingLabel: "Subscribing",
+    successMessage:
+      "You're subscribed. We'll send you product news and launch updates.",
+    invalidEmailMessage: "Enter an email address like name@example.com.",
+    failureMessage:
+      "We couldn't subscribe you just now. Please check your connection and try again.",
+  },
+} as const;
+
 /**
  * Footer destinations. A link without a destination has no published page yet
- * and is shown as plain text. Links that point at the contact page or at a
- * section of another page are interim destinations until their own page is
- * released.
+ * and is shown disabled. Figma's Pricing and Help Center are left out until
+ * those pages exist; Careers stays because its page does.
  */
 export const FOOTER_COMPANY_LINKS: readonly SiteLink[] = [
-  { label: "About us", destination: SITE_ROUTES.about },
+  { label: "About", destination: SITE_ROUTES.about },
+  { label: "Contact", destination: SITE_ROUTES.contact },
   { label: "Careers", destination: SITE_ROUTES.careers },
-  { label: "Terms and conditions" },
-  { label: "Privacy policy" },
 ];
 
-export const FOOTER_CONNECT_LINKS: readonly SiteLink[] = [
-  { label: "Contact us", destination: SITE_ROUTES.contact },
+export const FOOTER_LEGAL_LINKS: readonly SiteLink[] = [
+  { label: "Terms & Conditions" },
+  { label: "Privacy policy" },
+  { label: "Compliance" },
 ];

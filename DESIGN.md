@@ -34,8 +34,9 @@ and limited time.
 - **Proof over decoration.** Nothing invented: no customer logos without
   agreement, no testimonials, figures or claims that are not true. Where
   proof is missing, the space is left out rather than filled.
-- **Quiet interaction.** Motion answers what the visitor did; the one
-  exception is the product cards stacking as the page scrolls.
+- **Purposeful motion.** Motion answers what the visitor did, or brings a
+  section in once as it scrolls into view; it never loops for attention
+  except the hero's slow breathing arcs.
 
 ## Colour
 
@@ -69,8 +70,9 @@ gradient 8.2:1. White on the bottom of the hero gradient is 3.9:1, so text
 there is 24 px or larger. Gold is 2.4:1 on white: fills, lines and marks
 only, never text on a light surface.
 
-Audience cards use soft tints with a matching deeper text colour; each pair
-is checked for 4.5:1 when the cards are built.
+Audience cards are white, each label in its Figma icon's colour; green,
+amber and orange labels are a shade deeper than the icon so every label
+meets 4.5:1 on white.
 
 ## Typography
 
@@ -94,6 +96,9 @@ Phone numbers are set in JetBrains Mono Medium (`font-numeric`), a
 monospaced, terminal-style face, at 15 px in the brand colour, so a number
 reads clearly digit by digit (chosen over Figma's Roboto). Numbers are
 written as dialled in Nigeria, grouped with hyphens: 0813-618-7042.
+The headline figures under the hero (120+, 85+…) use the same face, at
+40 / 56 px with tight tracking, so their even-width digits hold still while
+they count up.
 
 Headings use −0.01em tracking, sentence case and at most 20 words. Colour
 names never repeat a type step's name, because both use the `text-` prefix
@@ -127,22 +132,33 @@ Shadows are soft and green-tinted, never grey.
 | -------- | ----------------- | -------------------------------------------------- |
 | Flat     | none, 1 px edge   | Fields, the footer, product panels                 |
 | Raised   | `shadow-raised`   | Cards at rest                                      |
+| Stacked  | `shadow-stacked`  | Product cards held in the stack, except the last   |
 | Floating | `shadow-floating` | Hero product screens, the form card, menus         |
 | Header   | `shadow-header`   | The sticky header once the page has scrolled       |
 | Hover    | raised → floating | Linked cards lift 4 px on hover and keyboard focus |
 
 ## Motion
 
-- Colour and background changes 150 ms; lifts and small movements 200 ms;
-  nothing over 300 ms.
+- Owner's decision (9 December 2026): animations use GSAP, set up once in
+  `@okrenahealth/ui/lib/motion` (with ScrollTrigger and `useGSAP`). No smooth
+  scrolling: the page keeps the browser's own scrolling.
+- Interface transitions (colour, background, small lifts) stay in CSS:
+  colour and background 150 ms, lifts and small movements 200 ms, nothing
+  over 300 ms.
+- GSAP animations: entrances 0.6 to 0.8 s with `back.out` or `power3.out`,
+  staggered about 0.06 s, playing once as a section comes into view; hover
+  responses 0.35 to 0.5 s and reversed on leaving; only transform and
+  opacity move. In use: the hero's breathing arcs (`sine.inOut`, 7 s each
+  way), the headline figures counting up and the audience icons springing in
+  and lifting on hover.
 - Linked cards lift 4 px with a deeper shadow on hover and focus.
 - Product cards stack as the page scrolls (each sticks below the header while
   the next slides over it), with CSS sticky positioning only.
 - The sticky header gains its shadow once the page scrolls.
-- No entrance animations on scroll, count-ups, auto-advancing carousels or
-  autoplaying video.
+- No auto-advancing carousels or autoplaying video.
 - Under `prefers-reduced-motion: reduce` every transition and animation is
-  removed (`globals.css`) and the product cards lay out as a plain list.
+  removed (`globals.css` for CSS, `gsap.matchMedia` for GSAP), content shows
+  in its final state, and the product cards lay out as a plain list.
 
 ## Icons and illustrations (kept)
 
@@ -161,25 +177,24 @@ style stays, wherever the Figma file differs.
   fills in theme colours, and 2 px outlines drawn over them that stop a few
   units short of closing. They take their colours from theme tokens
   (`illustration-colours.ts`), so they follow the palette without being
-  redrawn. Audience cards show their institution illustration in place of Figma's
-  icon squares. New artwork is drawn in the same style. Product cards are the
+  redrawn. The audience cards are the exception (owner's decision, 9 December
+  2026): they use Figma's own icon squares, exported as SVG and kept exactly
+  (`illustrations/audience-icons.tsx`). New artwork is drawn in the same style. Product cards are the
   one place for photographs, as in Figma.
 
 ## Logo
 
-The mark is a thick ring crossed by a gold sweep, with a gold plus at its
-upper right. In the full logo the mark is the "O" of "Okrena Health" (two
-words, bold Inter): it sits on the text's baseline, sized from the text
-(1.25 em), and "krena Health" continues from it.
+The logo is the designer's file, used as it is and never redrawn in code:
+`public/brand/okrena-health-logo.svg` (the mark followed by "krenahealth":
+the mark is the "O", and the word sits on the ring's baseline) and
+`public/brand/okrena-health-mark.svg` (the mark alone). The ring and letters
+are forest green `#132F1E`; the sweep and plus are gold `#C9A162`.
 `OkrenaHealthLogo` (`apps/okrenahealth-website/src/components/ui/okrena-health-brand.tsx`)
-draws it through the shared `BrandLockup` (`markPlacement="initial"`):
-`lockup` for the header (21 px text) and the footer and holding page
-(`size="large"`, 28 to 36 px text), `mark` alone for the centre of the hub
-diagram (64 px). The ring takes the surrounding text colour
-(`tone="inverse"` on dark fields); the gold is the theme accent. It is
-announced once as "Okrena Health". The current mark is traced by hand from
-the prototype until the designer's SVG arrives; the favicon, Apple icon and
-social image in `public/brand/` are rendered from it.
+shows them through the shared `BrandLockup` (`markPlacement="artwork"`):
+`lockup` for the header (36 px tall) and the footer and holding page
+(`size="large"`, 44 to 56 px), `mark` alone for the centre of the hub
+diagrams. It is announced once as "Okrena Health". The files are for light
+surfaces only; a white version for dark surfaces is still to come.
 
 ## Components
 
@@ -216,10 +231,11 @@ social image in `public/brand/` are rendered from it.
   sits behind the content.
 - **Feature grid.** Ringed icon, item title, one sentence; three columns on
   laptops, two on tablets, one on phones.
-- **Audience grid.** One soft tint per card (Tailwind's 50 step) with text in
-  the same hue's 800 step, every pair above 6:1. The illustration's disc turns
-  white; 80 px illustration, label below. Five columns on laptops, two on
-  phones.
+- **Audience grid.** As in Figma: white cards on the page's off-white
+  (`tone="page"`), Figma's 76 px icon square, label below in the icon's
+  colour. Five columns on laptops, two on phones. The icons spring in one
+  after another as the grid comes into view; on hover or focus the card
+  rises, its icon lifts and the line icon tilts.
 - **Product stack.** As in Figma. Each card: Figma's photograph of the
   product in use filling the left half (cropped to fit; 4:3 above the text on
   phones), then the panel fill with the name in Inter 600 at the card-title
@@ -238,9 +254,12 @@ social image in `public/brand/` are rendered from it.
   across on phones, three on tablets, five from laptops. The list is
   `APPROVED_ORGANIZATIONS` and holds an organisation only once it has
   agreed to appear, so for now the section does not render.
-- **Hero.** Figma's content with bamboohr.com's finish. On the hero green,
-  faint concentric arcs rise from below (`RadiantArcsIllustration`), as in
-  Figma, and the field ends in a sweep, low on the left and rising to the right,
+- **Hero.** Figma's content with bamboohr.com's finish. The background is a
+  CSS gradient, `RadiantArcsGradient`, with colours measured from Figma's
+  "Layered Teal Radiant Arcs" (`features/homepage/config/hero-arcs.ts`): deep
+  green at the top, three crisp concentric rings and a teal glow behind the
+  screens. The rings slowly breathe outwards and back over 14 seconds, and
+  stay still under reduced motion. The field ends in a sweep, low on the left and rising to the right,
   not a straight line. The Young Serif heading "A better way to deliver
   healthcare.", the lede, the gold Join Waitlist pill (to `/#waitlist`) and
   Explore Products as white text (to `/#products`), both 56 px tall and full
@@ -293,6 +312,7 @@ design uses. These are replaced deliberately, not broken quietly:
 | No grids of icon cards                   | Feature and audience grids with ringed icons are part of the system           |
 | Content is left aligned; no centred hero | The hero and some section openers are centred                                 |
 | No scroll-triggered effects              | Product cards stack on scroll, with a reduced-motion fallback                 |
+| No entrance animations or count-ups      | GSAP entrances and count-ups play once in view, never under reduced motion    |
 | No divider lines                         | One divider in the footer above the legal line, and one in the waitlist panel |
 | Text weight 300                          | Body text weight 400                                                          |
 | Buttons are never gold                   | Gold is the main action on a brand-coloured field                             |
@@ -376,8 +396,19 @@ The green page header card, then white sections built with
   and fade back after about a second. Each pill links to that product's enquiry. The loop holds
   under the pointer or focus, stops off screen, has a "Pause animation"
   control and does not run under reduced motion. On phones and tablets the
-  hub sits above the pills in one or two columns. The four ways of working
+  hub sits above the pills in one or two columns. The first time the diagram
+  scrolls into view (GSAP) it assembles itself before the loop starts: the
+  hub grows in, the connectors draw outward, their end dots appear and the
+  destinations pop in one after another. The four ways of working
   follow as one centred sentence (`#how-we-work`).
+  The homepage's "Eight Solutions, One System" uses the same diagram with
+  eight products, four a side (`nodeStyle="disc"`, `tone="brand"`): each
+  product is its round illustration disc with its name below, the hub is the
+  white logo mark straight on the panel (a white copy of the designer's mark
+  until they supply one), connectors are white at 25% and run out to the
+  discs at the container's edges, and the signal rings every disc in gold. The panel keeps its glow, contour
+  lines and the faint dotted map of Africa (3%). On phones the hub sits above
+  a two-column grid of the discs.
 - Lists of labelled items use record rows in two or three columns; real
   sequences use the gold stepper; a closing section repeats the main action
   ("Get started") with one outline secondary action ("Talk to our team").

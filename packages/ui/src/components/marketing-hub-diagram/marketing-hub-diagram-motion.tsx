@@ -3,15 +3,16 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PauseIcon, PlayIcon } from "@okrenahealth/icons";
 import { ActionButton } from "@okrenahealth/ui/components/action-button";
-import {
-  HUB_BOX_CLASSES,
-  HUB_CANVAS_VIEW_BOX,
-  HUB_CONNECTOR_PATHS,
-} from "./hub-diagram-geometry";
 import { SHOW_MOTION_CONTROLS } from "@okrenahealth/ui/config/motion-controls";
+import {
+  FULL_MOTION_QUERY,
+  REDUCED_MOTION_QUERY,
+  gsap,
+  useGSAP,
+} from "@okrenahealth/ui/lib/motion";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
-/** Time between pulses; each pulse reaches all six destinations at once. */
+/** Time between pulses; each pulse reaches every destination at once. */
 const PULSE_INTERVAL_IN_MILLISECONDS = 2400;
 
 /** How long the destinations stay lit after a pulse is sent. */
@@ -37,17 +38,37 @@ function usePrefersReducedMotion() {
  * The motion layer of `MarketingHubDiagram`. It wraps the server-rendered
  * diagram, marks the signal as arrived through `data-signal` (the diagram's
  * own classes light every node up), and draws the signals travelling along
- * all six connectors together, the hub's pulse and the pause control. Without it, or under reduced motion,
- * the diagram is complete and still.
+ * every connector together, the hub's pulse and the pause control.
+ *
+ * The first time the diagram scrolls into view it assembles itself: the hub
+ * grows in, the connectors draw outward from it, their end dots appear and
+ * the destinations pop in one after another. Only then does the signal loop
+ * start. Without scripts, or under reduced motion, the diagram is complete
+ * and still.
  */
 export function MarketingHubDiagramMotion({
   pauseLabel,
   playLabel,
+  tone,
+  viewBox,
+  aspectClasses,
+  connectorPaths,
+  hubBoxClasses,
+  hubShapeClasses,
   className,
   children,
 }: {
   pauseLabel: string;
   playLabel: string;
+  /** The surface below, so the pause control reads on it. */
+  tone: "light" | "brand";
+  /** The wide-screen canvas, from the diagram's layout. */
+  viewBox: string;
+  aspectClasses: string;
+  connectorPaths: readonly string[];
+  hubBoxClasses: string;
+  /** The hub's corner rounding, so its pulse matches its shape. */
+  hubShapeClasses: string;
   className?: string;
   children: ReactNode;
 }) {
@@ -58,7 +79,76 @@ export function MarketingHubDiagramMotion({
   const [isPaused, setIsPaused] = useState(false);
   const [isHeld, setIsHeld] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const isRunning = !prefersReducedMotion && !isPaused && !isHeld && isVisible;
+  const [hasEntered, setHasEntered] = useState(false);
+  const isRunning =
+    hasEntered && !prefersReducedMotion && !isPaused && !isHeld && isVisible;
+
+  useGSAP(
+    () => {
+      const diagram = diagramReference.current;
+      if (!diagram) {
+        return;
+      }
+
+      const motion = gsap.matchMedia();
+      motion.add(REDUCED_MOTION_QUERY, () => setHasEntered(true));
+      motion.add(FULL_MOTION_QUERY, () => {
+        const connectors = diagram.querySelectorAll("[data-hub-connector]");
+        gsap.set(connectors, { strokeDasharray: 100 });
+
+        gsap
+          .timeline({
+            scrollTrigger: { trigger: diagram, start: "top 75%", once: true },
+            onComplete: () => setHasEntered(true),
+          })
+          .from("[data-hub-centre] > *", {
+            autoAlpha: 0,
+            scale: 0.6,
+            duration: 0.7,
+            ease: "back.out(1.6)",
+            clearProps: "opacity,visibility,transform",
+          })
+          .from(
+            connectors,
+            {
+              strokeDashoffset: 100,
+              duration: 0.8,
+              ease: "power2.inOut",
+              stagger: 0.04,
+            },
+            "-=0.3"
+          )
+          .from(
+            "[data-hub-connector-end]",
+            {
+              autoAlpha: 0,
+              scale: 0,
+              transformOrigin: "50% 50%",
+              duration: 0.35,
+              ease: "back.out(3)",
+              stagger: 0.04,
+            },
+            "-=0.35"
+          )
+          .from(
+            "[data-hub-destination] > *",
+            {
+              autoAlpha: 0,
+              scale: 0.6,
+              y: 16,
+              duration: 0.6,
+              ease: "back.out(1.7)",
+              stagger: 0.07,
+              clearProps: "opacity,visibility,transform",
+            },
+            "-=0.3"
+          );
+      });
+
+      return () => motion.revert();
+    },
+    { scope: diagramReference }
+  );
 
   useEffect(() => {
     const diagram = diagramReference.current;
@@ -122,14 +212,17 @@ export function MarketingHubDiagramMotion({
       {!prefersReducedMotion && signalCount > 0 && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 lg:aspect-[1200/560]"
+          className={cn(
+            "pointer-events-none absolute inset-x-0 top-0",
+            aspectClasses
+          )}
         >
           <svg
             focusable="false"
-            viewBox={HUB_CANVAS_VIEW_BOX}
+            viewBox={viewBox}
             className="absolute inset-0 hidden size-full lg:block"
           >
-            {HUB_CONNECTOR_PATHS.map((path, pathIndex) => (
+            {connectorPaths.map((path, pathIndex) => (
               <path
                 key={`signal-${signalCount}-${pathIndex}`}
                 d={path}
@@ -148,8 +241,9 @@ export function MarketingHubDiagramMotion({
             className={cn(
               // Centred with auto margins, not a translate: the pulse's `scale`
               // grows around the untranslated box and would drift sideways.
-              "absolute inset-x-0 top-0 mx-auto size-44 animate-[marketing-hub-pulse_0.9s_ease-out_forwards] rounded-[32px] border-2 border-accent lg:right-auto lg:mx-0",
-              HUB_BOX_CLASSES
+              "absolute inset-x-0 top-0 mx-auto size-44 animate-[marketing-hub-pulse_0.9s_ease-out_forwards] border-2 border-accent lg:right-auto lg:mx-0",
+              hubBoxClasses,
+              hubShapeClasses
             )}
           />
         </div>
@@ -158,7 +252,7 @@ export function MarketingHubDiagramMotion({
         <div className="mt-6 flex justify-center lg:-mt-12">
           <ActionButton
             type="button"
-            variant="ghost"
+            variant={tone === "brand" ? "inverseText" : "ghost"}
             size="large"
             onClick={() => setIsPaused((paused) => !paused)}
             leadingIcon={isPaused ? <PlayIcon /> : <PauseIcon />}

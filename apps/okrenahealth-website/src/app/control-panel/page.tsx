@@ -35,11 +35,6 @@ export default function ControlPanelPage() {
           surfaceClassName: "bg-card",
         },
         {
-          name: "Full logo on brand green",
-          logo: <OkrenaHealthLogo size="large" tone="inverse" />,
-          surfaceClassName: "bg-primary",
-        },
-        {
           name: "Header size",
           logo: <OkrenaHealthLogo />,
           surfaceClassName: "bg-page",

@@ -242,3 +242,27 @@ form; reduced motion emulated; no console errors or failed requests; the
 waitlist states from step 10 repeated against the preview deployment.
 Screenshots of each section go to Slack `#healthalyst-development-frontend`
 with its pull request, never into the repository.
+
+## Step 11 as built (2026-12-09)
+
+- Closing band: `MarketingClosingBand` gains a centred `mint` tone; the
+  homepage uses it with Figma's wording and Join Waitlist. The About page
+  keeps the brand-tone band.
+- Footer to Figma: description, newsletter field, Product / Company /
+  Legal, copyright, faint wordmark. Pricing and Help Center are left out
+  until their pages exist; legal links stay disabled until theirs do. The
+  office address and the Connect column are gone, as in Figma; the address
+  is still on the contact page.
+- The newsletter posts to `/api/waitlist` with `source` "footer-newsletter"
+  and is stored as a waitlist row with updates ticked. A repeat sign-up
+  changes nothing, consent included (security review): recording later
+  consent for an existing entry needs a confirmation link first.
+- Hero figures (120+, 85+, 60+, 45+) from Figma are shown under the hero
+  and marked UNCONFIRMED in `homepage-content.ts`: an accountable owner
+  must confirm them before `main`, or they come out.
+- Not changed: Figma spells the dental product "DentalFlow"; the site keeps
+  "DentaFlow" until the product name is confirmed.
+- Removed "Built for African operating conditions" (step 7): the section is
+  not in the Figma design (product owner, 2026-12-09). Its carousel, the
+  four operating-condition illustrations and their unused icons go with it;
+  the facility-scale illustration stays for the control panel preview.

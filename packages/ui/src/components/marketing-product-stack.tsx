@@ -38,12 +38,22 @@ const STACK_STEP_IN_PIXELS = 16;
 function MarketingProductCard({
   product,
   featuresLabel,
+  isLast,
 }: {
   product: MarketingProduct;
   featuresLabel: string;
+  /** The last card keeps the full shadow, which then belongs to the stack. */
+  isLast: boolean;
 }) {
   return (
-    <article className="grid overflow-hidden rounded-card-large border border-border bg-card shadow-raised lg:min-h-[26rem] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+    <article
+      className={cn(
+        "grid overflow-hidden rounded-card-large border border-border bg-card shadow-raised lg:min-h-[26rem] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] motion-reduce:lg:shadow-raised",
+        // While stacked, full shadows on every card would pile up into a
+        // dark halo; only the top card casts one.
+        isLast ? "lg:shadow-raised" : "lg:shadow-stacked"
+      )}
+    >
       <div className="relative aspect-[4/3] bg-accent-subtle sm:aspect-[16/9] lg:aspect-auto [&>img]:absolute [&>img]:inset-0 [&>img]:size-full [&>img]:object-cover">
         {product.image}
       </div>
@@ -115,6 +125,7 @@ export function MarketingProductStack({
           <MarketingProductCard
             product={product}
             featuresLabel={featuresLabel}
+            isLast={productIndex === products.length - 1}
           />
         </li>
       ))}

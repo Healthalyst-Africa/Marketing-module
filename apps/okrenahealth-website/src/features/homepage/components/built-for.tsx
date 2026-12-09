@@ -5,16 +5,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MarketingAudienceGrid } from "@okrenahealth/ui/components/marketing-audience-grid";
 import { MarketingContentSection } from "@okrenahealth/ui/components/marketing-content-section";
-import { ClinicIllustration } from "@okrenahealth/ui/illustrations/clinic-illustration";
-import { DentalIllustration } from "@okrenahealth/ui/illustrations/dental-illustration";
-import { HospitalIllustration } from "@okrenahealth/ui/illustrations/hospital-illustration";
-import { ImagingIllustration } from "@okrenahealth/ui/illustrations/imaging-illustration";
-import { LaboratoryIllustration } from "@okrenahealth/ui/illustrations/laboratory-illustration";
-import { MedicalSupplyIllustration } from "@okrenahealth/ui/illustrations/medical-supply-illustration";
-import { PatientsIllustration } from "@okrenahealth/ui/illustrations/patients-illustration";
-import { PharmacyIllustration } from "@okrenahealth/ui/illustrations/pharmacy-illustration";
-import { PrimaryHealthCentreIllustration } from "@okrenahealth/ui/illustrations/primary-health-centre-illustration";
-import { SpecialistClinicIllustration } from "@okrenahealth/ui/illustrations/specialist-clinic-illustration";
+import {
+  ClinicsAudienceIcon,
+  DentalPracticesAudienceIcon,
+  DiagnosticImagingAudienceIcon,
+  HospitalsAudienceIcon,
+  MedicalLaboratoriesAudienceIcon,
+  MedicalSuppliersAudienceIcon,
+  PatientsAudienceIcon,
+  PharmacyAudienceIcon,
+  PrimaryHealthCentresAudienceIcon,
+  SpecialistClinicsAudienceIcon,
+} from "@okrenahealth/ui/illustrations/audience-icons";
 import {
   HOMEPAGE_AUDIENCES,
   HOMEPAGE_AUDIENCES_CONTENT,
@@ -23,21 +25,21 @@ import { createProductAnchor } from "~/shared/products/utilities/create-product-
 import { scrollToSamePageSection } from "~/shared/navigation/utilities/scroll-to-same-page-section";
 import { SITE_ROUTES } from "~/config/routes";
 
-/** The illustration on each audience's card, keyed by its label. */
-const AUDIENCE_ILLUSTRATIONS: Record<
+/** Figma's icon on each audience's card, keyed by its label. */
+const AUDIENCE_ICONS: Record<
   (typeof HOMEPAGE_AUDIENCES)[number]["label"],
   ReactNode
 > = {
-  Hospitals: <HospitalIllustration />,
-  Clinics: <ClinicIllustration />,
-  "Specialist Clinics": <SpecialistClinicIllustration />,
-  Pharmacy: <PharmacyIllustration />,
-  "Medical Labs": <LaboratoryIllustration />,
-  "Diagnostic & Imaging Centres": <ImagingIllustration />,
-  "Dental Practices": <DentalIllustration />,
-  "Patients & Individuals": <PatientsIllustration />,
-  "Medical Suppliers": <MedicalSupplyIllustration />,
-  "Primary Health Centres": <PrimaryHealthCentreIllustration />,
+  Hospitals: <HospitalsAudienceIcon />,
+  Clinics: <ClinicsAudienceIcon />,
+  "Specialist Clinics": <SpecialistClinicsAudienceIcon />,
+  Pharmacy: <PharmacyAudienceIcon />,
+  "Medical Labs": <MedicalLaboratoriesAudienceIcon />,
+  "Diagnostic & Imaging Centres": <DiagnosticImagingAudienceIcon />,
+  "Dental Practices": <DentalPracticesAudienceIcon />,
+  "Patients & Individuals": <PatientsAudienceIcon />,
+  "Medical Suppliers": <MedicalSuppliersAudienceIcon />,
+  "Primary Health Centres": <PrimaryHealthCentresAudienceIcon />,
 };
 
 /** Who the products serve, each card opening its product in the product suite. */
@@ -48,6 +50,7 @@ export default function BuiltFor() {
     <MarketingContentSection
       identifier={HOMEPAGE_AUDIENCES_CONTENT.identifier}
       alignment="center"
+      tone="page"
       heading={HOMEPAGE_AUDIENCES_CONTENT.heading}
       introduction={<p>{HOMEPAGE_AUDIENCES_CONTENT.introduction}</p>}
     >
@@ -55,7 +58,7 @@ export default function BuiltFor() {
         audiences={HOMEPAGE_AUDIENCES.map((audience) => ({
           label: audience.label,
           tint: audience.tint,
-          illustration: AUDIENCE_ILLUSTRATIONS[audience.label],
+          illustration: AUDIENCE_ICONS[audience.label],
           link: (
             <Link
               href={`${SITE_ROUTES.home}#${createProductAnchor(audience.product)}`}

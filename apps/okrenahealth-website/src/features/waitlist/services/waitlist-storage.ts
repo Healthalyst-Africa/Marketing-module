@@ -12,8 +12,10 @@ const MAXIMUM_STORAGE_ATTEMPTS =
   STORAGE_RETRY_DELAYS_IN_MILLISECONDS.length + 1;
 
 /*
- * One row per email address, whatever its case: a repeat sign-up changes
- * nothing and returns no row.
+ * One row per email address, whatever its case. A repeat sign-up changes
+ * nothing, consent included: an unauthenticated request must not change
+ * what an existing entry agreed to. Recording later consent needs a
+ * confirmation link sent to the address first.
  */
 const INSERT_WAITLIST_SIGNUP_STATEMENT = `
   INSERT INTO waitlist_signups (
@@ -44,7 +46,9 @@ const INSERT_WAITLIST_SIGNUP_STATEMENT = `
 
 /** Outcome of writing one sign-up. */
 export type WaitlistStorageOutcome =
-  { outcome: "stored" } | { outcome: "alreadyOnList" };
+  | { outcome: "stored" }
+  /** Already on the list; nothing was changed. */
+  | { outcome: "alreadyOnList" };
 
 /**
  * Raised when the sign-up cannot be written. The message is safe to log: it

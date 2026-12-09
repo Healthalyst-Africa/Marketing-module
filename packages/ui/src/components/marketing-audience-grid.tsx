@@ -5,27 +5,28 @@ import {
 } from "class-variance-authority";
 import { LINKED_SURFACE_CLASSES } from "@okrenahealth/ui/components/marketing-surface-card";
 import { cn } from "@okrenahealth/ui/lib/utilities";
+import { AudienceGridMotion } from "./marketing-audience-grid/audience-grid-motion";
 
 /*
- * Soft tints, each with a deeper text colour that meets 4.5:1 on it (every
- * pair is 6:1 or better: Tailwind's 50 and 800 steps). The illustration's
- * disc turns white so it reads on the tint.
+ * White cards, as in Figma, each naming its audience in the colour of its
+ * icon. Green, amber and orange are a shade deeper than the icons' lines so
+ * every label meets 4.5:1 on white; the others are Figma's colours.
  */
 const audienceCardVariants = createClassVariants(
-  "flex h-full min-h-44 flex-col items-center justify-center gap-4 rounded-card border border-transparent p-6 text-center [--illustration-base:#FFFFFF]",
+  "flex h-full min-h-44 flex-col items-center justify-center gap-4 rounded-card border border-transparent bg-card p-6 text-center",
   {
     variants: {
       tint: {
-        blue: "bg-sky-50 text-sky-800",
-        green: "bg-emerald-50 text-emerald-800",
-        violet: "bg-violet-50 text-violet-800",
-        teal: "bg-teal-50 text-teal-800",
-        amber: "bg-amber-50 text-amber-800",
-        indigo: "bg-indigo-50 text-indigo-800",
-        rose: "bg-rose-50 text-rose-800",
-        slate: "bg-slate-100 text-slate-800",
-        orange: "bg-orange-50 text-orange-800",
-        lime: "bg-lime-50 text-lime-800",
+        blue: "text-[#2563A6]",
+        green: "text-[#317A53]",
+        violet: "text-[#7450B5]",
+        teal: "text-[#1A7F76]",
+        amber: "text-[#94620F]",
+        indigo: "text-[#4D5CB5]",
+        rose: "text-[#AF427A]",
+        slate: "text-[#4C687E]",
+        orange: "text-[#A8561F]",
+        lime: "text-[#637D2C]",
       },
     },
     defaultVariants: {
@@ -38,20 +39,31 @@ export type MarketingAudienceTint = NonNullable<
   VariantProperties<typeof audienceCardVariants>["tint"]
 >;
 
-/** One kind of organisation: its illustration, its name and a tint. */
+/** One kind of organisation: its icon, its name and a tint. */
 export interface MarketingAudience {
   label: string;
-  /** An illustration from `@okrenahealth/ui/illustrations`. */
+  /**
+   * Its icon, normally one from
+   * `@okrenahealth/ui/illustrations/audience-icons`.
+   */
   illustration: ReactNode;
   tint: MarketingAudienceTint;
   /** Optional link, such as a Next.js `Link`; the whole card opens it. */
-  link?: ReactElement<{ className?: string; children?: ReactNode }>;
+  link?: ReactElement<{
+    className?: string;
+    children?: ReactNode;
+    "data-audience-card"?: string;
+  }>;
 }
 
 function AudienceCardContent({ audience }: { audience: MarketingAudience }) {
   return (
     <>
-      <span aria-hidden="true" className="size-20 [&>svg]:size-full">
+      <span
+        aria-hidden="true"
+        data-audience-icon=""
+        className="size-[4.75rem] [&>svg]:size-full"
+      >
         {audience.illustration}
       </span>
       <span className="text-balance text-item-title">{audience.label}</span>
@@ -60,11 +72,11 @@ function AudienceCardContent({ audience }: { audience: MarketingAudience }) {
 }
 
 /**
- * The kinds of organisation a product serves, as tinted cards in a grid: two
+ * The kinds of organisation a product serves, as white cards in a grid: two
  * columns on phones, three on tablets, five from laptops. Each card carries
- * its illustration in the site's line style and its name in a deeper shade of
- * the tint. Cards with a link lift on hover and focus. Pass layout classes
- * only.
+ * its icon and its name in the icon's colour. The icons spring in as the
+ * grid scrolls into view, and a card's icon lifts on hover and focus (with
+ * GSAP); cards with a link also rise. Pass layout classes only.
  */
 export function MarketingAudienceGrid({
   audiences,
@@ -74,7 +86,7 @@ export function MarketingAudienceGrid({
   className?: string;
 }) {
   return (
-    <ul
+    <AudienceGridMotion
       className={cn(
         "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5",
         className
@@ -84,6 +96,7 @@ export function MarketingAudienceGrid({
         <li key={audience.label}>
           {audience.link ? (
             cloneElement(audience.link, {
+              "data-audience-card": "",
               className: cn(
                 audienceCardVariants({ tint: audience.tint }),
                 "transition-[box-shadow,transform] duration-200 motion-reduce:transition-none",
@@ -93,12 +106,15 @@ export function MarketingAudienceGrid({
               children: <AudienceCardContent audience={audience} />,
             })
           ) : (
-            <div className={audienceCardVariants({ tint: audience.tint })}>
+            <div
+              data-audience-card=""
+              className={audienceCardVariants({ tint: audience.tint })}
+            >
               <AudienceCardContent audience={audience} />
             </div>
           )}
         </li>
       ))}
-    </ul>
+    </AudienceGridMotion>
   );
 }

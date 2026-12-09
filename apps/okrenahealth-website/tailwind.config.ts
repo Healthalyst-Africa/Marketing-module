@@ -165,6 +165,13 @@ const tailwindConfiguration = {
       boxShadow: {
         /** Cards at rest. */
         raised: "0 1px 2px rgb(19 48 30 / 6%), 0 8px 24px rgb(19 48 30 / 8%)",
+        /**
+         * A card held in the product stack: a hairline below and a short
+         * shadow cast up onto the card beneath, so eight overlapping cards
+         * do not add up to a dark halo.
+         */
+        stacked:
+          "0 1px 2px rgb(19 48 30 / 4%), 0 -6px 16px -10px rgb(19 48 30 / 14%)",
         /** Hero product screens, the form card, menus, linked cards on hover. */
         floating: "0 12px 32px rgb(19 48 30 / 14%)",
         /** The header once the page has scrolled. */

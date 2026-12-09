@@ -39,13 +39,18 @@ export async function sendWaitlistAcknowledgement(
 
   // Nothing the visitor typed is repeated: the address is not yet proven to
   // be theirs, so the email must not carry text an impostor could choose.
+  const isNewsletter = signup.source === "footer-newsletter";
   const paragraphs = [
     "Hello,",
-    "Thank you for joining the Okrena Health waitlist. You'll be among the first to hear as our products become available.",
-    signup.wantsProductUpdates
-      ? "You also asked for product updates, so we'll send you news about launches and what's coming next."
-      : "We'll only write to you about your place on the waitlist.",
-    "If you'd rather not be on the list, reply to this email and we'll remove you.",
+    isNewsletter
+      ? "Thank you for subscribing to news from Okrena Health. We'll send you product updates and tell you as our products launch."
+      : "Thank you for joining the Okrena Health waitlist. You'll be among the first to hear as our products become available.",
+    isNewsletter
+      ? "We'll only write about Okrena Health and its products."
+      : signup.wantsProductUpdates
+        ? "You also asked for product updates, so we'll send you news about launches and what's coming next."
+        : "We'll only write to you about your place on the waitlist.",
+    "If you'd rather not hear from us, reply to this email and we'll remove you.",
     "Okrena Health",
   ];
 
@@ -54,7 +59,9 @@ export async function sendWaitlistAcknowledgement(
     const emailResult = await resendClient.emails.send({
       from: senderAddress,
       to: signup.email,
-      subject: "You're on the Okrena Health waitlist",
+      subject: isNewsletter
+        ? "You're subscribed to Okrena Health news"
+        : "You're on the Okrena Health waitlist",
       text: paragraphs.join("\n\n"),
       html: paragraphs
         .map((paragraph) => `<p>${escapeMarkup(paragraph)}</p>`)
