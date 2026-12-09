@@ -15,7 +15,9 @@ import { cn } from "@okrenahealth/ui/lib/utilities";
  * - With `media`, the heading, introduction and content sit beside the media,
  *   such as a photograph, which takes the narrower column; the text is
  *   centred vertically against the media. Below large screens, where they
- *   stack, the heading and introduction are centred.
+ *   stack, the heading and introduction are centred. `mediaWidth="wide"`
+ *   gives the media the wider column instead, as the waitlist form has in
+ *   the design: text 505, gap 125 and media 610 of 1240 units.
  * - `alignment="center"` centres a stacked section's heading, introduction
  *   and actions above its content.
  * - `tone` sets the surface: `default` (white), `page` (the page's own
@@ -33,6 +35,7 @@ export function MarketingContentSection({
   introduction,
   actions,
   media,
+  mediaWidth = "narrow",
   layout = "stacked",
   alignment = "start",
   tone = "default",
@@ -46,6 +49,8 @@ export function MarketingContentSection({
   introduction?: ReactNode;
   actions?: ReactNode;
   media?: ReactNode;
+  /** `narrow` (default): five of twelve columns. `wide`: the wider column. */
+  mediaWidth?: "narrow" | "wide";
   layout?: "stacked" | "split";
   /** Applies to stacked sections without media. */
   alignment?: "start" | "center";
@@ -56,6 +61,7 @@ export function MarketingContentSection({
 }) {
   const headingIdentifier = `${identifier}-heading`;
   const hasMedia = media !== undefined;
+  const hasWideMedia = hasMedia && mediaWidth === "wide";
   const isSplit = layout === "split" && !hasMedia;
   const isCentered = alignment === "center" && !isSplit && !hasMedia;
   const isBrand = tone === "brand";
@@ -122,18 +128,25 @@ export function MarketingContentSection({
         className={cn(
           "grid grid-cols-1 gap-10",
           decoration !== undefined && "relative",
-          (isSplit || hasMedia) && "lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16",
+          (isSplit || (hasMedia && !hasWideMedia)) &&
+            "lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16",
+          hasWideMedia && "lg:grid-cols-[505fr_610fr] lg:gap-x-[10%]",
           isSplit && "lg:items-start",
           hasMedia && "lg:items-center"
         )}
       >
         {hasMedia ? (
           <>
-            <div className="flex flex-col gap-10 lg:col-span-7">
+            <div
+              className={cn(
+                "flex flex-col gap-10",
+                !hasWideMedia && "lg:col-span-7"
+              )}
+            >
               {opening}
               {children}
             </div>
-            <div className="lg:col-span-5">{media}</div>
+            <div className={cn(!hasWideMedia && "lg:col-span-5")}>{media}</div>
           </>
         ) : (
           <>
