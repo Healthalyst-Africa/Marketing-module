@@ -46,18 +46,18 @@ site never shows half of the new page.
 
 These do not block pull requests 1–3 but do block the sections named.
 
-| Input                                                      | Needed by | Owner           |
-| ---------------------------------------------------------- | --------- | --------------- |
-| Figma connector authorised (`/mcp`), to confirm values     | 1         | Product owner   |
-| Logo SVGs: lockup, mark, light and dark                    | 1 (swap)  | Product owner   |
-| Hero product screens exported from Figma                   | 4         | Designer        |
-| Payments product photograph: licensed, at least 1200 px    | 6         | Designer        |
-| Consent from the ten organisations, and their logo files   | 5         | Company owner   |
-| Payments product name (OkrenaWallet or HealthPay)          | 6, 9, 10  | Product owner   |
-| "DentaFlow" (current site) or "DentalFlow" (Figma)         | 6, 9, 10  | Product owner   |
-| Explore link destinations                                  | 6         | Product owner   |
-| Privacy notice updated; impact assessment decision         | 10        | Data protection |
-| Footer newsletter: keep (stored as waitlist entry) or drop | 11        | Product owner   |
+| Input                                                                               | Needed by | Owner           |
+| ----------------------------------------------------------------------------------- | --------- | --------------- |
+| Figma connector authorised (`/mcp`), to confirm values                              | 1         | Product owner   |
+| Logo SVGs: lockup, mark, light and dark                                             | 1 (swap)  | Product owner   |
+| Hero product screens exported from Figma                                            | 4         | Designer        |
+| Photographs for OkrenaWallet and My Okrena: licensed, 1200 px or wider              | 6         | Designer        |
+| Consent from the ten organisations, and their logo files                            | 5         | Company owner   |
+| ~~Payments product name~~: decided 2026-12-09, **OkrenaWallet** (HealthPay retired) | 6, 9, 10  | Product owner   |
+| "DentaFlow" (current site) or "DentalFlow" (Figma)                                  | 6, 9, 10  | Product owner   |
+| Explore link destinations                                                           | 6         | Product owner   |
+| Privacy notice updated; impact assessment decision                                  | 10        | Data protection |
+| Footer newsletter: keep (stored as waitlist entry) or drop                          | 11        | Product owner   |
 
 ## Files that change
 
