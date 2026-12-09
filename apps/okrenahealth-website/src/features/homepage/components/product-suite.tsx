@@ -8,8 +8,10 @@ import {
 import { MarketingSectionHeading } from "@okrenahealth/ui/components/marketing-section-heading";
 import { HOMEPAGE_PRODUCT_SUITE_CONTENT } from "~/features/homepage/config/homepage-content";
 import { createContactDestination } from "~/shared/contact/utilities/create-contact-destination";
+import { PRODUCT_ILLUSTRATIONS_BY_NAME } from "~/shared/products/config/product-illustrations";
 import { PRODUCT_PHOTOGRAPHS_BY_NAME } from "~/shared/products/config/product-photographs";
 import { PRODUCTS } from "~/shared/products/config/products";
+import { createProductAnchor } from "~/shared/products/utilities/create-product-anchor";
 import type { Product } from "~/shared/products/types/product";
 
 const HEADING_IDENTIFIER = `${HOMEPAGE_PRODUCT_SUITE_CONTENT.identifier}-heading`;
@@ -44,15 +46,24 @@ export default function ProductSuite() {
           className="mt-10 md:mt-16"
           products={ORDERED_PRODUCTS.map((product) => ({
             name: product.name,
+            identifier: createProductAnchor(product.name),
             summary: product.cardSummary,
             features: product.keyFeatures,
-            image: (
+            image: PRODUCT_PHOTOGRAPHS_BY_NAME[product.name] ? (
               <Image
-                src={PRODUCT_PHOTOGRAPHS_BY_NAME[product.name] ?? ""}
+                src={PRODUCT_PHOTOGRAPHS_BY_NAME[product.name]}
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 480px, 100vw"
               />
+            ) : (
+              // Until a licensed photograph arrives, the product's
+              // illustration stands in, centred on the card's cream panel.
+              <div className="absolute inset-0 grid place-items-center">
+                <div className="w-2/5 max-w-[200px] [&>svg]:size-full">
+                  {PRODUCT_ILLUSTRATIONS_BY_NAME[product.name]}
+                </div>
+              </div>
             ),
             exploreLink: (
               <Link href={createContactDestination(product.name)}>

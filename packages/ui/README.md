@@ -53,7 +53,6 @@ Dedicated visual components built from the primitives. Private helpers of one co
   panel spans the screen and rolls down to open and up to close; menu items
   take an `illustration`, shown at 48 px, or an `icon`; an optional
   `phoneLink` shows a phone icon and the number, icon only on phones)
-- `@okrenahealth/ui/components/marketing-faq`
 - `@okrenahealth/ui/components/marketing-contact`
 - `@okrenahealth/ui/components/marketing-footer`
 - `@okrenahealth/ui/components/marketing-page-header`
@@ -84,21 +83,14 @@ Dedicated visual components built from the primitives. Private helpers of one co
   technology)
 - `@okrenahealth/ui/components/marketing-motion-pause` (one pause state and
   control shared by a section's moving parts)
-- `@okrenahealth/ui/components/marketing-illustrated-link-row` (a caption over
-  linked cards, each an illustration above its label)
 - `@okrenahealth/ui/components/marketing-scroll-story` (a pinned heading,
   photograph and clipped text window; the chapters glide through the window
   with the scroll and the photograph follows; renders the section's `h2`)
 - `@okrenahealth/ui/components/marketing-product-suite` (pill tabs by need over
   product cards on a brand band; a product with an `illustration` shows it
   at 80 px in place of the ringed icon)
-- `@okrenahealth/ui/components/marketing-numbered-steps` (outlined numerals and
-  ringed icons that rise in order)
 - `@okrenahealth/ui/components/marketing-reveal` (marks content revealed when it
   scrolls into view; visible before scripts run)
-- `@okrenahealth/ui/components/marketing-feature-carousel` (a carousel of
-  feature cards with previous and next controls; a feature with an `illustration` shows it at
-  80 px in place of the ringed icon)
 - `@okrenahealth/ui/components/marketing-testimonials` (one oversized
   quotation at a time whose words light up as it scrolls, with a floating
   avatar, attribution and previous and next buttons)
@@ -110,6 +102,16 @@ Dedicated visual components built from the primitives. Private helpers of one co
   linked destinations, with a looping signal and a pause control; server
   markup with the client layer `marketing-hub-diagram-motion`; a node with an
   `illustration` shows it at 48 px, and its disc turns gold with the signal)
+- `@okrenahealth/ui/components/marketing-check-list` (short phrases, each
+  after a green tick: product features, waitlist benefits)
+- `@okrenahealth/ui/components/marketing-statistics` (a row of headline
+  figures, such as the waitlist numbers under the hero)
+- `@okrenahealth/ui/components/marketing-newsletter-form` (a one-field
+  email sign-up with the shared form contract, such as the footer's)
+- `@okrenahealth/ui/components/marketing-solutions-orbit` (solutions in a
+  ring round a hub, joined by gold threads over a dotted map of Africa, for a
+  dark brand panel; each solution shows its GitLab-style illustration on a
+  pale disc; a two-column grid on phones; each node is a link)
 - `@okrenahealth/ui/components/marketing-location-map` (an address card beside
   an embedded map, loaded lazily)
 - `@okrenahealth/ui/components/marketing-job-list` (open roles as a job board:
@@ -126,9 +128,6 @@ Dedicated visual components built from the primitives. Private helpers of one co
 - `@okrenahealth/ui/components/marketing-scroll-to-top` (a small green, shadowed
   button fixed bottom right that returns to the top once the page has scrolled
   a screen; focus moves to `focusTargetIdentifier`)
-- `@okrenahealth/ui/components/marketing-question-assistant` (an AI question
-  box for under an FAQ: posts one question to `endpoint` and shows the answer
-  with a contact link; pass it to `MarketingFAQ` as `assistant`)
 - `@okrenahealth/ui/components/marketing-figure`
 - `@okrenahealth/ui/components/marketing-closing-band`
 - `@okrenahealth/ui/components/marketing-section-heading` (a section heading
@@ -152,6 +151,10 @@ Dedicated visual components built from the primitives. Private helpers of one co
 Decorative SVG artwork, hidden from assistive technology. Use these as focal or background pictures, never as interface icons.
 
 - `@okrenahealth/ui/illustrations/contour-pattern-illustration`
+- `@okrenahealth/ui/illustrations/brand-glow-illustration` (soft mint and
+  gold light for a large dark brand panel; pass it as a `decoration`)
+- `@okrenahealth/ui/illustrations/africa-dots-illustration` (a dotted map of
+  Africa in the current text colour, for backgrounds)
 - `@okrenahealth/ui/illustrations/radiant-arcs-illustration` (faint
   concentric arcs rising from below a brand field, in the current text
   colour; the homepage hero's `decoration`)
@@ -164,10 +167,8 @@ Decorative SVG artwork, hidden from assistive technology. Use these as focal or 
   background disc. Show them at 48 px or larger. Their colours come from
   theme tokens in `illustration-colours.ts`, which also keeps the MIT notice;
   a container can set `--illustration-base` to recolour the disc.
-- `@okrenahealth/ui/illustrations/offline-illustration`,
-  `low-bandwidth-illustration`, `text-message-illustration`,
-  `multilingual-illustration` and `facility-scale-illustration`: the same
-  style, one for each operating condition the products are built for.
+- `@okrenahealth/ui/illustrations/facility-scale-illustration`: the same
+  style, a facility growing into a network.
 
 GitLab's own catalogue has no healthcare artwork, so institution
 illustrations are drawn here in its style: flat geometry, white surfaces and
@@ -184,8 +185,6 @@ or import it, and never copy GitLab's logo or any third-party brand logo.
 - `@okrenahealth/ui/lib/form-control-variants` holds the surface, focus and
   height variants shared by the input, text area and select trigger.
 - `@okrenahealth/ui/types/form-definition` describes form fields and their groups
-- `@okrenahealth/ui/types/marketing-question-assistant` is the request and
-  response contract between the question assistant and its route
   for `DynamicFormFields`.
 - `@okrenahealth/ui/forms/form-field-validation` checks defined fields against
   their controls and returns a message for each one that fails.

@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { MarketingNavigation } from "@okrenahealth/ui/components/marketing-navigation";
 import { LogoLink } from "~/components/ui/okrena-health-brand";
 import { PRODUCT_ILLUSTRATIONS_BY_NAME } from "~/shared/products/config/product-illustrations";
-import { PRODUCTS } from "~/shared/products/config/products";
 import {
   BRAND_HEADER_ROUTES,
   NAVIGATION_LINKS,
@@ -21,11 +20,10 @@ import {
 import { SITE_ROUTES } from "~/config/routes";
 import { scrollToSamePageSection } from "~/shared/navigation/utilities/scroll-to-same-page-section";
 import { SOLUTION_GROUPS } from "~/shared/products/config/solution-groups";
-import { useProducts } from "~/shared/products/store/products-provider";
+import { createProductAnchor } from "~/shared/products/utilities/create-product-anchor";
 
 export default function SiteHeader() {
   const currentPath = usePathname();
-  const { selectProduct } = useProducts();
 
   return (
     <MarketingNavigation
@@ -40,9 +38,6 @@ export default function SiteHeader() {
             const institution = INSTITUTIONS.find(
               (candidate) => candidate.product === productName
             );
-            const productIndex = PRODUCTS.findIndex(
-              (product) => product.name === productName
-            );
 
             if (!institution) {
               return [];
@@ -56,15 +51,14 @@ export default function SiteHeader() {
                   PRODUCT_ILLUSTRATIONS_BY_NAME[institution.product],
                 link: (
                   <Link
-                    href={`${SITE_ROUTES.home}#products`}
-                    onClick={(clickEvent) => {
-                      selectProduct(Math.max(productIndex, 0));
+                    href={`${SITE_ROUTES.home}#${createProductAnchor(institution.product)}`}
+                    onClick={(clickEvent) =>
                       scrollToSamePageSection(
                         clickEvent,
-                        `${SITE_ROUTES.home}#products`,
+                        `${SITE_ROUTES.home}#${createProductAnchor(institution.product)}`,
                         currentPath
-                      );
-                    }}
+                      )
+                    }
                   />
                 ),
               },

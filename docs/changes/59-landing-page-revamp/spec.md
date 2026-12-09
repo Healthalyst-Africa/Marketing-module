@@ -357,7 +357,9 @@ authority.
   designer.
 - **Product names and claims.**
   - The Figma file names the payments product "OkrenaWallet" in one place and
-    "HealthPay" in two others. Which is right?
+    "HealthPay" in two others. Which is right? Decided 2026-12-09:
+    **OkrenaWallet**. Where Figma says HealthPay (footer, waitlist), the site
+    uses OkrenaWallet.
   - Every product, feature and the "Seven solutions" claim must match what
     really exists or is approved to announce.
 

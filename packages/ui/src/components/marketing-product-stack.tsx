@@ -4,13 +4,17 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { ArrowRightIcon, CapabilityIcon } from "@okrenahealth/icons";
+import { ArrowRightIcon } from "@okrenahealth/icons";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
+import { MarketingCheckList } from "@okrenahealth/ui/components/marketing-check-list";
 import { cn } from "@okrenahealth/ui/lib/utilities";
+import { CrossPatternIllustration } from "@okrenahealth/ui/illustrations/cross-pattern-illustration";
 
 /** One product as a card: photo, name, summary, features and a link. */
 export interface MarketingProduct {
   name: string;
+  /** The card's `id`, so links can open this card directly. */
+  identifier?: string;
   summary: string;
   /** Three to five short features, each a phrase. */
   features: readonly string[];
@@ -43,7 +47,9 @@ function MarketingProductCard({
       <div className="relative aspect-[4/3] bg-accent-subtle sm:aspect-[16/9] lg:aspect-auto [&>img]:absolute [&>img]:inset-0 [&>img]:size-full [&>img]:object-cover">
         {product.image}
       </div>
-      <div className="flex flex-col bg-secondary p-6 sm:p-8 lg:p-10">
+      <div className="relative isolate flex flex-col overflow-hidden bg-secondary p-6 sm:p-8 lg:p-10">
+        {/* The closing band's faint crosses, in the brand green, behind the text. */}
+        <CrossPatternIllustration className="-z-10 text-primary" />
         <h3 className="font-sans text-card-title font-semibold tracking-[-0.01em] text-ink">
           {product.name}
         </h3>
@@ -53,22 +59,7 @@ function MarketingProductCard({
         <h4 className="mt-6 text-body font-semibold text-ink">
           {featuresLabel}
         </h4>
-        <ul className="mt-3 grid gap-2.5">
-          {product.features.map((feature) => (
-            <li
-              key={feature}
-              className="flex items-start gap-3 text-body text-copy"
-            >
-              <span
-                aria-hidden="true"
-                className="mt-[0.2em] grid size-5 shrink-0 place-content-center rounded-full bg-success text-white"
-              >
-                <CapabilityIcon className="size-3" strokeWidth={3} />
-              </span>
-              {feature}
-            </li>
-          ))}
-        </ul>
+        <MarketingCheckList items={product.features} className="mt-3" />
         <div className="mt-8 lg:mt-auto lg:pt-8">
           <ActionLink variant="outline">
             {cloneElement(product.exploreLink, {
@@ -113,12 +104,13 @@ export function MarketingProductStack({
       {products.map((product, productIndex) => (
         <li
           key={product.name}
+          id={product.identifier}
           style={
             {
               "--stack-offset": `${productIndex * STACK_STEP_IN_PIXELS}px`,
             } as CSSProperties
           }
-          className="lg:sticky lg:top-[calc(var(--site-header-height,5rem)+1.5rem+var(--stack-offset))] motion-reduce:lg:static"
+          className="scroll-mt-[calc(var(--site-header-height,5rem)+1.5rem)] lg:sticky lg:top-[calc(var(--site-header-height,5rem)+1.5rem+var(--stack-offset))] motion-reduce:lg:static"
         >
           <MarketingProductCard
             product={product}
