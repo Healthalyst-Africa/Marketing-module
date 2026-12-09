@@ -148,13 +148,16 @@ export function MarketingHubDiagram({
           {layout.connectorPaths.map((path, pathIndex) => (
             <g key={path}>
               <path
+                data-hub-connector=""
                 d={path}
+                pathLength={100}
                 fill="none"
                 className={connectorTone.line}
                 strokeWidth="2"
                 strokeLinecap="round"
               />
               <circle
+                data-hub-connector-end=""
                 cx={layout.connectorEnds[pathIndex]?.[0]}
                 cy={layout.connectorEnds[pathIndex]?.[1]}
                 r="4"
@@ -169,6 +172,7 @@ export function MarketingHubDiagram({
         </svg>
 
         <div
+          data-hub-centre=""
           className={cn(
             "relative mx-auto flex size-44 items-center justify-center",
             layout.hubBoxClasses
@@ -192,6 +196,7 @@ export function MarketingHubDiagram({
           {nodes.map((node, nodeIndex) =>
             isDisc ? (
               <li
+                data-hub-destination=""
                 key={node.title}
                 className={cn(
                   "lg:absolute lg:w-[9.17%] lg:-translate-x-1/2 lg:-translate-y-1/2",
@@ -235,6 +240,7 @@ export function MarketingHubDiagram({
               </li>
             ) : (
               <li
+                data-hub-destination=""
                 key={node.title}
                 className={cn(
                   "lg:absolute lg:w-[23%] lg:-translate-y-1/2",

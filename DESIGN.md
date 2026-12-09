@@ -396,7 +396,10 @@ The green page header card, then white sections built with
   and fade back after about a second. Each pill links to that product's enquiry. The loop holds
   under the pointer or focus, stops off screen, has a "Pause animation"
   control and does not run under reduced motion. On phones and tablets the
-  hub sits above the pills in one or two columns. The four ways of working
+  hub sits above the pills in one or two columns. The first time the diagram
+  scrolls into view (GSAP) it assembles itself before the loop starts: the
+  hub grows in, the connectors draw outward, their end dots appear and the
+  destinations pop in one after another. The four ways of working
   follow as one centred sentence (`#how-we-work`).
   The homepage's "Eight Solutions, One System" uses the same diagram with
   eight products, four a side (`nodeStyle="disc"`, `tone="brand"`): each

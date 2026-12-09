@@ -4,6 +4,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PauseIcon, PlayIcon } from "@okrenahealth/icons";
 import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import { SHOW_MOTION_CONTROLS } from "@okrenahealth/ui/config/motion-controls";
+import {
+  FULL_MOTION_QUERY,
+  REDUCED_MOTION_QUERY,
+  gsap,
+  useGSAP,
+} from "@okrenahealth/ui/lib/motion";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** Time between pulses; each pulse reaches every destination at once. */
@@ -32,8 +38,13 @@ function usePrefersReducedMotion() {
  * The motion layer of `MarketingHubDiagram`. It wraps the server-rendered
  * diagram, marks the signal as arrived through `data-signal` (the diagram's
  * own classes light every node up), and draws the signals travelling along
- * every connector together, the hub's pulse and the pause control. Without it, or under reduced motion,
- * the diagram is complete and still.
+ * every connector together, the hub's pulse and the pause control.
+ *
+ * The first time the diagram scrolls into view it assembles itself: the hub
+ * grows in, the connectors draw outward from it, their end dots appear and
+ * the destinations pop in one after another. Only then does the signal loop
+ * start. Without scripts, or under reduced motion, the diagram is complete
+ * and still.
  */
 export function MarketingHubDiagramMotion({
   pauseLabel,
@@ -68,7 +79,76 @@ export function MarketingHubDiagramMotion({
   const [isPaused, setIsPaused] = useState(false);
   const [isHeld, setIsHeld] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const isRunning = !prefersReducedMotion && !isPaused && !isHeld && isVisible;
+  const [hasEntered, setHasEntered] = useState(false);
+  const isRunning =
+    hasEntered && !prefersReducedMotion && !isPaused && !isHeld && isVisible;
+
+  useGSAP(
+    () => {
+      const diagram = diagramReference.current;
+      if (!diagram) {
+        return;
+      }
+
+      const motion = gsap.matchMedia();
+      motion.add(REDUCED_MOTION_QUERY, () => setHasEntered(true));
+      motion.add(FULL_MOTION_QUERY, () => {
+        const connectors = diagram.querySelectorAll("[data-hub-connector]");
+        gsap.set(connectors, { strokeDasharray: 100 });
+
+        gsap
+          .timeline({
+            scrollTrigger: { trigger: diagram, start: "top 75%", once: true },
+            onComplete: () => setHasEntered(true),
+          })
+          .from("[data-hub-centre] > *", {
+            autoAlpha: 0,
+            scale: 0.6,
+            duration: 0.7,
+            ease: "back.out(1.6)",
+            clearProps: "opacity,visibility,transform",
+          })
+          .from(
+            connectors,
+            {
+              strokeDashoffset: 100,
+              duration: 0.8,
+              ease: "power2.inOut",
+              stagger: 0.04,
+            },
+            "-=0.3"
+          )
+          .from(
+            "[data-hub-connector-end]",
+            {
+              autoAlpha: 0,
+              scale: 0,
+              transformOrigin: "50% 50%",
+              duration: 0.35,
+              ease: "back.out(3)",
+              stagger: 0.04,
+            },
+            "-=0.35"
+          )
+          .from(
+            "[data-hub-destination] > *",
+            {
+              autoAlpha: 0,
+              scale: 0.6,
+              y: 16,
+              duration: 0.6,
+              ease: "back.out(1.7)",
+              stagger: 0.07,
+              clearProps: "opacity,visibility,transform",
+            },
+            "-=0.3"
+          );
+      });
+
+      return () => motion.revert();
+    },
+    { scope: diagramReference }
+  );
 
   useEffect(() => {
     const diagram = diagramReference.current;
