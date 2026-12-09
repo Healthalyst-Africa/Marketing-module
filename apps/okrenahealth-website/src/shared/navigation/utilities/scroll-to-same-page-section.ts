@@ -2,11 +2,11 @@ import type { MouseEvent } from "react";
 
 /**
  * Scrolls to a section when a link points at the page already shown, such as
- * FAQ (`/#faq`) on the homepage. Next.js ignores a click on a link whose
- * address matches the current one, so a second click after scrolling away
- * would do nothing. The page's own `scroll-behavior` sets the motion, and the
- * address is updated as a normal link would. Clicks that open a new tab are
- * left to the browser.
+ * the products (`/#products`) on the homepage. Next.js ignores a click on a
+ * link whose address matches the current one, so a second click after
+ * scrolling away would do nothing. The page's own `scroll-behavior` sets the
+ * motion, and the address is updated as a normal link would. Clicks that open
+ * a new tab are left to the browser.
  *
  * A link in the mobile menu is clicked while the menu holds the page still,
  * so the scroll waits until the closing menu releases it.
