@@ -156,9 +156,6 @@ Decorative SVG artwork, hidden from assistive technology. Use these as focal or 
   gold light for a large dark brand panel; pass it as a `decoration`)
 - `@okrenahealth/ui/illustrations/africa-dots-illustration` (a dotted map of
   Africa in the current text colour, for backgrounds)
-- `@okrenahealth/ui/illustrations/radiant-arcs-illustration` (faint
-  concentric arcs rising from below a brand field, in the current text
-  colour; the homepage hero's `decoration`)
 - `@okrenahealth/ui/illustrations/care-network-illustration` (decorative hero pattern
   for `MarketingPageHeader`'s `decoration` slot)
 - `@okrenahealth/ui/illustrations/hospital-illustration`,

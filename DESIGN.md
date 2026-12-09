@@ -237,9 +237,10 @@ surfaces only; a white version for dark surfaces is still to come.
   across on phones, three on tablets, five from laptops. The list is
   `APPROVED_ORGANIZATIONS` and holds an organisation only once it has
   agreed to appear, so for now the section does not render.
-- **Hero.** Figma's content with bamboohr.com's finish. On the hero green,
-  faint concentric arcs rise from below (`RadiantArcsIllustration`), as in
-  Figma, and the field ends in a sweep, low on the left and rising to the right,
+- **Hero.** Figma's content with bamboohr.com's finish. The background is
+  Figma's own image, "Layered Teal Radiant Arcs"
+  (`public/images/hero-arcs.webp`): deep green at the top, with soft
+  concentric arcs brightening to a teal glow behind the screens. The field ends in a sweep, low on the left and rising to the right,
   not a straight line. The Young Serif heading "A better way to deliver
   healthcare.", the lede, the gold Join Waitlist pill (to `/#waitlist`) and
   Explore Products as white text (to `/#products`), both 56 px tall and full
