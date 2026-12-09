@@ -28,8 +28,6 @@ export const WAITLIST_CONTENT = {
 
 /** What the server says, safe to show to the visitor. */
 export const WAITLIST_MESSAGES = {
-  alreadyOnList:
-    "This email address is already on our waitlist, so there's nothing more to do. We'll be in touch as our products become available.",
   acknowledgementFailed:
     "You're on the waitlist, but we couldn't send a confirmation email. There's nothing more you need to do.",
   invalid: "Check the highlighted fields and try again.",

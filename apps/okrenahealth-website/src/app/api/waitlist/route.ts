@@ -18,8 +18,7 @@ import { readClientAddress } from "~/shared/requests/utilities/read-client-addre
 
 /**
  * Adds a visitor to the waitlist in Neon, then sends a confirmation through
- * Resend. Responses use the shared form's `{ status, message }` contract;
- * "already on the list" is its `alreadyReceived` status.
+ * Resend. Responses use the shared form's `{ status, message }` contract.
  */
 
 export const runtime = "nodejs";
@@ -127,11 +126,10 @@ export async function POST(request: Request): Promise<Response> {
     );
   }
 
+  // A repeat sign-up gets the same answer as a new one and no second email,
+  // so the form never reveals whether an address is already on the list.
   if (storageOutcome.outcome === "alreadyOnList") {
-    return respond(
-      { status: "alreadyReceived", message: WAITLIST_MESSAGES.alreadyOnList },
-      200
-    );
+    return respond({ status: "saved" }, 201);
   }
 
   const acknowledgementOutcome = await sendWaitlistAcknowledgement(

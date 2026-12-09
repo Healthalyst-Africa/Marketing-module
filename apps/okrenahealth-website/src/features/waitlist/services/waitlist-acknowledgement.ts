@@ -24,7 +24,7 @@ function escapeMarkup(value: string): string {
 
 /**
  * Sends a short confirmation to a new sign-up. It repeats none of their
- * details beyond their first name, and says how to leave the list.
+ * details, and says how to leave the list.
  */
 export async function sendWaitlistAcknowledgement(
   signup: WaitlistSignup
@@ -37,9 +37,10 @@ export async function sendWaitlistAcknowledgement(
     return { outcome: "unavailable" };
   }
 
-  const firstName = signup.fullName.split(" ")[0] || "there";
+  // Nothing the visitor typed is repeated: the address is not yet proven to
+  // be theirs, so the email must not carry text an impostor could choose.
   const paragraphs = [
-    `Hello ${firstName},`,
+    "Hello,",
     "Thank you for joining the Okrena Health waitlist. You'll be among the first to hear as our products become available.",
     signup.wantsProductUpdates
       ? "You also asked for product updates, so we'll send you news about launches and what's coming next."

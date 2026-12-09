@@ -169,8 +169,11 @@ at 1440 × 900 and 375 × 812 with no console errors and no sideways scroll at
     specification, focus to the first error and to the confirmation.
     As built: the form reuses `MarketingEnquiryForm` (new `headingLevel` and
     `fullWidthSubmit` options; an "already on the list" message from the
-    server replaces the success text). The wire status for "already on the
-    list" is the shared contract's `alreadyReceived`. Products listed are the
+    server replaces the success text, for later use). Departure from the
+    spec, after a security review: a repeat sign-up answers `saved` like a
+    new one and gets no second email, so the form cannot be used to check
+    whether an address is on the list; the confirmation greets "Hello," and
+    repeats nothing the visitor typed. Products listed are the
     site's eight. The table also takes footer newsletter rows (no name or
     organisation) for step 11.
 11. **Closing band and footer** — the section order and the deletions below
