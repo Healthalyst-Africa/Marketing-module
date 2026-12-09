@@ -127,6 +127,7 @@ Shadows are soft and green-tinted, never grey.
 | -------- | ----------------- | -------------------------------------------------- |
 | Flat     | none, 1 px edge   | Fields, the footer, product panels                 |
 | Raised   | `shadow-raised`   | Cards at rest                                      |
+| Stacked  | `shadow-stacked`  | Product cards held in the stack, except the last   |
 | Floating | `shadow-floating` | Hero product screens, the form card, menus         |
 | Header   | `shadow-header`   | The sticky header once the page has scrolled       |
 | Hover    | raised → floating | Linked cards lift 4 px on hover and keyboard focus |
