@@ -281,12 +281,21 @@ export const HOMEPAGE_PRODUCT_SUITE_CONTENT = {
 
 export const HOMEPAGE_ECOSYSTEM_CONTENT = {
   identifier: "ecosystem",
-  heading: "One connected ecosystem",
+  heading: "Eight Solutions, One System.",
   introduction:
-    "Together, the products form one ecosystem: a patient's journey across hospitals, laboratories, pharmacies and imaging centres becomes a single, coherent digital experience.",
-  example:
-    "A laboratory result processed in LabConnect flows automatically into HealthSchedule. A prescription verified in PharmaDesk creates a traceable dispensing record.",
-  listLabel: "Products in the ecosystem",
+    "Healthcare doesn't happen in isolation, and neither should the technology behind it. We're bringing clinical care, diagnostics, pharmacy, medical procurement and healthcare payments together in one connected ecosystem.",
+  listLabel: "Okrena Health solutions",
+  /** The ring's order, clockwise from the top, as in Figma. */
+  productOrder: [
+    "HealthSchedule",
+    "PharmaDesk",
+    "MedSupply",
+    "ImagingHub",
+    "LabConnect",
+    "DentaFlow",
+    "OkrenaWallet",
+    "My Okrena",
+  ],
 } as const;
 
 export const HOMEPAGE_CONDITIONS_CONTENT = {
