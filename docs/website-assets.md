@@ -23,9 +23,20 @@ the card's heading names the product.
 | `labconnect.webp`     | LabConnect     | 1200 × 800  | ChatGPT Image Dec 5, 2026, 10_45_22 PM     |
 | `medsupply.webp`      | MedSupply      | 1200 × 680  | Rows of High-Tech Ventilators              |
 
-Not added: the payments product's photograph (Figma name `images (2).png`,
-640 × 480). It is too small for the card and appears to come from a web
-search with no known licence; it needs a replacement before that card ships.
+Added 9 December 2026, at the user's request to use Figma's own images on
+the last two cards. Both are the original image fills downloaded from the
+Figma file and converted the same way:
+
+| Asset               | Product      | Pixels     | Figma image name |
+| ------------------- | ------------ | ---------- | ---------------- |
+| `okrenawallet.webp` | OkrenaWallet | 864 × 1152 | download.png     |
+| `my-okrena.webp`    | My Okrena    | 1200 × 800 | my okrena.png    |
+
+The OkrenaWallet image replaces the earlier `images (2).png` (640 × 480),
+which was left out for its size and unknown licence. Neither new image has a
+recorded source or licence ("download.png" suggests a web download), so the
+company owner must confirm the right to use both before the site goes to
+`main`.
 
 ## Removed: AI-generated healthcare collaboration image — 20 October 2026
 

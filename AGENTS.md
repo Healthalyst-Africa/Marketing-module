@@ -137,9 +137,10 @@ src/features/<feature>/
   utilities/    Pure transformations and validation owned by the feature
 ```
 
-Features are `homepage`, `about`, `contact-enquiry`, `careers`,
-`site-navigation` and `site-maintenance` (the holding page and the
-maintenance switch read by `src/proxy.ts`).
+Features are `homepage`, `about`, `contact-enquiry`, `careers`, `waitlist`
+(the homepage sign-up form and `/api/waitlist`, stored in the table from
+`db/waitlist-signups.sql`), `site-navigation` and `site-maintenance` (the
+holding page and the maintenance switch read by `src/proxy.ts`).
 `shared/products` owns the product catalogue, institutions, product icons and
 the product selection store; `shared/contact` builds contact page addresses;
 `shared/page-sections` holds sections reused by several pages;

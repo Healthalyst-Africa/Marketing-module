@@ -46,18 +46,18 @@ site never shows half of the new page.
 
 These do not block pull requests 1–3 but do block the sections named.
 
-| Input                                                      | Needed by | Owner           |
-| ---------------------------------------------------------- | --------- | --------------- |
-| Figma connector authorised (`/mcp`), to confirm values     | 1         | Product owner   |
-| Logo SVGs: lockup, mark, light and dark                    | 1 (swap)  | Product owner   |
-| Hero product screens exported from Figma                   | 4         | Designer        |
-| Payments product photograph: licensed, at least 1200 px    | 6         | Designer        |
-| Consent from the ten organisations, and their logo files   | 5         | Company owner   |
-| Payments product name (OkrenaWallet or HealthPay)          | 6, 9, 10  | Product owner   |
-| "DentaFlow" (current site) or "DentalFlow" (Figma)         | 6, 9, 10  | Product owner   |
-| Explore link destinations                                  | 6         | Product owner   |
-| Privacy notice updated; impact assessment decision         | 10        | Data protection |
-| Footer newsletter: keep (stored as waitlist entry) or drop | 11        | Product owner   |
+| Input                                                                               | Needed by | Owner           |
+| ----------------------------------------------------------------------------------- | --------- | --------------- |
+| Figma connector authorised (`/mcp`), to confirm values                              | 1         | Product owner   |
+| Logo SVGs: lockup, mark, light and dark                                             | 1 (swap)  | Product owner   |
+| Hero product screens exported from Figma                                            | 4         | Designer        |
+| Photographs for OkrenaWallet and My Okrena: licensed, 1200 px or wider              | 6         | Designer        |
+| Consent from the ten organisations, and their logo files                            | 5         | Company owner   |
+| ~~Payments product name~~: decided 2026-12-09, **OkrenaWallet** (HealthPay retired) | 6, 9, 10  | Product owner   |
+| "DentaFlow" (current site) or "DentalFlow" (Figma)                                  | 6, 9, 10  | Product owner   |
+| Explore link destinations                                                           | 6         | Product owner   |
+| Privacy notice updated; impact assessment decision                                  | 10        | Data protection |
+| Footer newsletter: keep (stored as waitlist entry) or drop                          | 11        | Product owner   |
 
 ## Files that change
 
@@ -149,9 +149,16 @@ at 1440 × 900 and 375 × 812 with no console errors and no sideways scroll at
    each Explore link reaches its destination.
 7. **African realities** — proof: six features, headings in order.
 8. **Audiences** — proof: cards render at both widths; linked cards lift on
-   hover and focus.
-9. **Hub panel** — proof: seven products around the logo; the diagram has a
-   text alternative listing them.
+   hover and focus. Figma's ten audiences; four new illustrations (clinic,
+   specialist clinic, patients, primary health centre). Added in the build:
+   each product card has an anchor (`#product-<name>`), and the audience
+   cards, footer and Solutions menu link to it. Their old "select a product"
+   step stopped working when step 6 replaced the tabs with the stack.
+9. **Hub panel** — proof: eight products around the logo; the diagram has a
+   text alternative listing them. Built as a new `MarketingSolutionsOrbit`
+   (the About page keeps `MarketingHubDiagram`), with a dotted Africa
+   drawn for the background; on phones the products become a two-column
+   grid. Each node opens its product card.
 10. **Waitlist** — first the table: a person applies `db/waitlist-signups.sql`
     to the database in `DATABASE_URL` before the pull request merges. Proof:
     requests to the local route return `saved` 201 (row stored, email sent to
@@ -160,7 +167,21 @@ at 1440 × 900 and 375 × 812 with no console errors and no sideways scroll at
     `saved` with no row, repeated posts `throttled` 429, and with the database
     address broken `unavailable` 503. In the browser: every form state in the
     specification, focus to the first error and to the confirmation.
-11. **Closing band and footer** — proof: the homepage matches the Figma order
+    As built: the form reuses `MarketingEnquiryForm` (new `headingLevel` and
+    `fullWidthSubmit` options; an "already on the list" message from the
+    server replaces the success text, for later use). Departure from the
+    spec, after a security review: a repeat sign-up answers `saved` like a
+    new one and gets no second email, so the form cannot be used to check
+    whether an address is on the list; the confirmation greets "Hello," and
+    repeats nothing the visitor typed. Products listed are the
+    site's eight. The table also takes footer newsletter rows (no name or
+    organisation) for step 11.
+11. **Closing band and footer** — the section order and the deletions below
+    were done early, at the owner's request (2026-12-09), before steps 9 and
+    10; the closing band and footer remain. Also deleted then: the shared
+    `MarketingFAQ`, `MarketingQuestionAssistant` (and its types) and
+    `MarketingNumberedSteps`, which nothing else used, and the Gemini
+    variables in `.env.example` and `turbo.json`. Proof: the homepage matches the Figma order
     top to bottom; no import of a deleted file remains; `/api/faq-assistant`
     answers 404; About, Careers and Contact still render with the new header
     and footer. Screenshot of the whole page at both widths.
@@ -221,3 +242,27 @@ form; reduced motion emulated; no console errors or failed requests; the
 waitlist states from step 10 repeated against the preview deployment.
 Screenshots of each section go to Slack `#healthalyst-development-frontend`
 with its pull request, never into the repository.
+
+## Step 11 as built (2026-12-09)
+
+- Closing band: `MarketingClosingBand` gains a centred `mint` tone; the
+  homepage uses it with Figma's wording and Join Waitlist. The About page
+  keeps the brand-tone band.
+- Footer to Figma: description, newsletter field, Product / Company /
+  Legal, copyright, faint wordmark. Pricing and Help Center are left out
+  until their pages exist; legal links stay disabled until theirs do. The
+  office address and the Connect column are gone, as in Figma; the address
+  is still on the contact page.
+- The newsletter posts to `/api/waitlist` with `source` "footer-newsletter"
+  and is stored as a waitlist row with updates ticked. A repeat sign-up
+  changes nothing, consent included (security review): recording later
+  consent for an existing entry needs a confirmation link first.
+- Hero figures (120+, 85+, 60+, 45+) from Figma are shown under the hero
+  and marked UNCONFIRMED in `homepage-content.ts`: an accountable owner
+  must confirm them before `main`, or they come out.
+- Not changed: Figma spells the dental product "DentalFlow"; the site keeps
+  "DentaFlow" until the product name is confirmed.
+- Removed "Built for African operating conditions" (step 7): the section is
+  not in the Figma design (product owner, 2026-12-09). Its carousel, the
+  four operating-condition illustrations and their unused icons go with it;
+  the facility-scale illustration stays for the control panel preview.

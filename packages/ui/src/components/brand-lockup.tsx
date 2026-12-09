@@ -26,6 +26,11 @@ const brandLockupVariants = createClassVariants(
          */
         initial:
           "items-baseline [&_[data-slot=brand-mark]]:-mr-[0.1em] [&_[data-slot=brand-mark]]:size-[1.25em] [&_[data-slot=brand-mark]]:translate-y-[0.06em]",
+        /**
+         * The artwork is a designer's logo file that already holds the name:
+         * it keeps its own proportions at the size's height.
+         */
+        artwork: "items-center [&_[data-slot=brand-mark]>img]:!w-auto",
       },
       tone: {
         /** Brand-colour name on light surfaces. */
@@ -35,6 +40,17 @@ const brandLockupVariants = createClassVariants(
       },
     },
     compoundVariants: [
+      {
+        size: "default",
+        markPlacement: "artwork",
+        className: "[&_[data-slot=brand-mark]]:h-9",
+      },
+      {
+        size: "large",
+        markPlacement: "artwork",
+        className:
+          "[&_[data-slot=brand-mark]]:h-11 sm:[&_[data-slot=brand-mark]]:h-14",
+      },
       {
         size: "default",
         markPlacement: "beside",
@@ -58,7 +74,7 @@ const brandLockupVariants = createClassVariants(
 export type BrandLockupProperties = VariantProperties<
   typeof brandLockupVariants
 > & {
-  /** The artwork of the mark, drawn to fill its box. */
+  /** The artwork of the mark (an `svg` or `img`), drawn to fill its box. */
   mark: ReactNode;
   /**
    * The text set after the mark. With `markPlacement="initial"` it is the
@@ -98,7 +114,7 @@ export function BrandLockup({
       <span
         data-slot="brand-mark"
         aria-hidden="true"
-        className="inline-flex shrink-0 [&>svg]:size-full"
+        className="inline-flex shrink-0 [&>img]:size-full [&>img]:object-contain [&>svg]:size-full"
       >
         {mark}
       </span>

@@ -227,15 +227,33 @@ export const HOMEPAGE_TRUSTED_BY_CONTENT = {
   heading: "Healthcare organisations working with Okrena Health",
 } as const;
 
-export const HOMEPAGE_BUILT_FOR_LABEL =
-  "Built for the institutions that deliver care";
-
-export const HOMEPAGE_BENEFITS_CONTENT = {
-  identifier: "why-okrena-health",
-  heading: "Why Okrena Health",
+export const HOMEPAGE_AUDIENCES_CONTENT = {
+  identifier: "audiences",
+  heading: "Healthcare looks different for everyone. We've built for that.",
   introduction:
-    "Four commitments shape every product we build and every institution we work with.",
+    "From independent practices to large healthcare organisations, we're building solutions around the unique needs of the people who keep healthcare moving.",
 } as const;
+
+/**
+ * The people and organisations the products serve, worded and tinted as in
+ * Figma, each paired with the product its card opens.
+ */
+export const HOMEPAGE_AUDIENCES = [
+  { label: "Hospitals", tint: "blue", product: "HealthSchedule" },
+  { label: "Clinics", tint: "green", product: "HealthSchedule" },
+  { label: "Specialist Clinics", tint: "violet", product: "HealthSchedule" },
+  { label: "Pharmacy", tint: "teal", product: "PharmaDesk" },
+  { label: "Medical Labs", tint: "amber", product: "LabConnect" },
+  {
+    label: "Diagnostic & Imaging Centres",
+    tint: "indigo",
+    product: "ImagingHub",
+  },
+  { label: "Dental Practices", tint: "rose", product: "DentaFlow" },
+  { label: "Patients & Individuals", tint: "slate", product: "My Okrena" },
+  { label: "Medical Suppliers", tint: "orange", product: "MedSupply" },
+  { label: "Primary Health Centres", tint: "lime", product: "HealthSchedule" },
+] as const;
 
 /**
  * The product cards, worded as in the Figma design. Figma also has a
@@ -256,68 +274,53 @@ export const HOMEPAGE_PRODUCT_SUITE_CONTENT = {
     "ImagingHub",
     "LabConnect",
     "MedSupply",
+    "OkrenaWallet",
+    "My Okrena",
   ],
 } as const;
 
 export const HOMEPAGE_ECOSYSTEM_CONTENT = {
   identifier: "ecosystem",
-  heading: "One connected ecosystem",
+  heading: "Eight Solutions, One System.",
   introduction:
-    "Together, the products form one ecosystem: a patient's journey across hospitals, laboratories, pharmacies and imaging centres becomes a single, coherent digital experience.",
-  example:
-    "A laboratory result processed in LabConnect flows automatically into HealthSchedule. A prescription verified in PharmaDesk creates a traceable dispensing record.",
-  listLabel: "Products in the ecosystem",
-} as const;
-
-export const HOMEPAGE_APPROACH_CONTENT = {
-  identifier: "how-we-work",
-  heading: "How we work with you",
-  introduction:
-    "Four stages take your organisation from first conversation to a product your staff rely on every day.",
-  action: "Start a conversation",
-} as const;
-
-export const HOMEPAGE_CONDITIONS_CONTENT = {
-  identifier: "african-conditions",
-  heading: "Built for African operating conditions",
-  introduction:
-    "Our platforms are designed from first principles for African operating conditions. These are foundations, not optional features.",
-  carouselLabel: "Operating conditions our products are built for",
+    "Healthcare doesn't happen in isolation, and neither should the technology behind it. We're bringing clinical care, diagnostics, pharmacy, medical procurement and healthcare payments together in one connected ecosystem.",
+  listLabel: "Okrena Health solutions",
+  /** The ring's order, clockwise from the top, as in Figma. */
+  productOrder: [
+    "HealthSchedule",
+    "PharmaDesk",
+    "MedSupply",
+    "ImagingHub",
+    "LabConnect",
+    "DentaFlow",
+    "OkrenaWallet",
+    "My Okrena",
+  ],
 } as const;
 
 /**
- * The operating conditions from the approved "African infrastructure first"
- * pillar and about copy. Titles and sentences are drafts awaiting approval.
+ * The figures under the hero, as in Figma. UNCONFIRMED: these are adoption
+ * claims. An accountable company owner must confirm each against the
+ * waitlist before this reaches the live site, or the row must come out.
  */
-export const HOMEPAGE_CONDITIONS = [
-  {
-    title: "Works offline",
-    description:
-      "Offline-first architecture, so products keep working in low-connectivity environments.",
-  },
-  {
-    title: "Low bandwidth",
-    description:
-      "Low-bandwidth optimisation is part of the design from the start, not added later.",
-  },
-  {
-    title: "SMS and USSD fallback",
-    description:
-      "Short message service and unstructured supplementary service data fallback are built into the foundation.",
-  },
-  {
-    title: "Multilingual",
-    description:
-      "Multilingual support, so teams can work in the languages they use every day.",
-  },
-  {
-    title: "From one facility to a continent",
-    description:
-      "Products scale from a single-facility deployment to continent-wide rollout.",
-  },
-] as const;
+export const HOMEPAGE_STATISTICS_CONTENT = {
+  label: "Okrena Health's waitlist so far",
+  statistics: [
+    { value: "120+", description: "Hospitals & clinics on the waitlist" },
+    { value: "85+", description: "Pharmacies registered" },
+    {
+      value: "60+",
+      description: "Laboratories and diagnostic centres interested",
+    },
+    { value: "45+", description: "Dental practices on the waitlist" },
+  ],
+} as const;
 
-export const HOMEPAGE_FAQ_CONTENT = {
-  heading: "Frequently asked questions",
-  introduction: "Answers to the questions institutions ask us most often.",
+/** The closing band, worded as in Figma. */
+export const HOMEPAGE_CLOSING_CONTENT = {
+  /** Kept as `contact` so existing links to `/#contact` still land here. */
+  identifier: "contact",
+  heading: "For the people who dedicate their lives to care.",
+  description:
+    "We're building better tools to empower healthcare professionals working towards a healthier, more connected Africa.",
 } as const;

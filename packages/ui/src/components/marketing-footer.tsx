@@ -1,81 +1,58 @@
 import type { ReactNode } from "react";
 import { MarketingContainer } from "@okrenahealth/ui/components/marketing-section";
-import { cn } from "@okrenahealth/ui/lib/utilities";
+import { FooterWordmark } from "./marketing-footer/footer-wordmark";
 
 /**
- * The site footer: brand, description and address, link groups, and a closing
- * line. `decoration`, such as `ContourPatternIllustration`, sits behind the
- * content as it does in `MarketingContentSection`.
+ * The site footer: brand, description and an optional sign-up on the left,
+ * link groups on the right, a centred copyright line, and an optional large
+ * wordmark that runs off the bottom edge, whose letters rise into view.
  */
 export function MarketingFooter({
   brand,
   description,
-  address,
-  location,
+  signup,
   groups,
   copyright,
-  closingText,
-  decoration,
+  wordmark,
 }: {
   brand: ReactNode;
   description: string;
-  /** A postal address shown under the description, one entry per line. */
-  address?: { label: string; lines: readonly string[] };
-  location: string;
+  /** A short form under the description, such as a newsletter sign-up. */
+  signup?: ReactNode;
   groups: readonly { heading: string; links: ReactNode }[];
   copyright: string;
-  closingText: string;
-  decoration?: ReactNode;
+  /** Decorative: hidden from assistive technology, which has the brand. */
+  wordmark?: string;
 }) {
   return (
-    <footer
-      className={cn(
-        "bg-accent-subtle py-12 text-primary md:py-16",
-        decoration !== undefined && "relative isolate overflow-hidden"
-      )}
-    >
-      {decoration}
-      <MarketingContainer
-        className={cn(decoration !== undefined && "relative")}
-      >
-        <div className="mb-12 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div className="col-span-2 lg:col-span-1">
+    <footer className="overflow-hidden bg-secondary/60 pt-14 text-primary md:pt-20">
+      <MarketingContainer>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="max-w-md">
             {brand}
-            <p className="mb-5 mt-6 max-w-[30ch] text-sm leading-[1.8] text-muted-foreground">
+            <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
               {description}
             </p>
-            {address && (
-              <div className="mb-5">
-                <p className="text-sm font-medium text-primary">
-                  {address.label}
-                </p>
-                <address className="mt-1 text-sm font-light not-italic leading-[1.8] text-muted-foreground">
-                  {address.lines.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </address>
-              </div>
-            )}
-            <p className="text-sm text-muted-foreground">{location}</p>
+            {signup && <div className="mt-8">{signup}</div>}
           </div>
-          {groups.map((group) => (
-            <nav key={group.heading} aria-label={`Footer ${group.heading}`}>
-              <h2 className="mb-4 text-sm font-medium text-primary">
-                {group.heading}
-              </h2>
-              <div className="flex flex-col items-start gap-1 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:rounded-sm [&_a]:text-sm [&_a]:text-muted-foreground hover:[&_a]:underline focus-visible:[&_a]:outline focus-visible:[&_a]:outline-2 focus-visible:[&_a]:outline-ring">
-                {group.links}
-              </div>
-            </nav>
-          ))}
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+            {groups.map((group) => (
+              <nav key={group.heading} aria-label={`Footer ${group.heading}`}>
+                <h2 className="mb-3 text-sm font-medium text-muted-foreground">
+                  {group.heading}
+                </h2>
+                <div className="flex flex-col items-start [&_a]:inline-flex [&_a]:min-h-10 [&_a]:items-center [&_a]:rounded-sm [&_a]:text-[15px] [&_a]:text-primary [&_a]:transition-colors hover:[&_a]:text-primary/70 focus-visible:[&_a]:outline focus-visible:[&_a]:outline-2 focus-visible:[&_a]:outline-ring">
+                  {group.links}
+                </div>
+              </nav>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-wrap justify-between gap-5 pt-6 text-sm text-muted-foreground">
-          <p>{copyright}</p>
-          <p>{closingText}</p>
-        </div>
+        <p className="mt-14 border-t border-border pt-6 text-center text-sm text-muted-foreground">
+          {copyright}
+        </p>
       </MarketingContainer>
+      {wordmark && <FooterWordmark wordmark={wordmark} />}
     </footer>
   );
 }

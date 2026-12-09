@@ -170,4 +170,55 @@ export const PRODUCTS: Product[] = [
       "Last-mile delivery coordination and tracking",
     ],
   },
+  {
+    number: "07",
+    name: "OkrenaWallet",
+    cardSummary:
+      "Focus on getting the care you need, not how to pay for it. Fund your digital wallet and conveniently pay for healthcare services across the Okrena Health ecosystem. One wallet, multiple healthcare services, fewer payment hassles.",
+    keyFeatures: [
+      "Dedicated healthcare wallet",
+      "Convenient wallet funding",
+      "Seamless healthcare payments",
+      "Cross-platform payment integration",
+    ],
+    category: "Healthcare Payments",
+    tagline: "Healthcare payments",
+    headline: "Focus on getting the care you need, not how to pay for it",
+    supportingHeadline: "Digital healthcare wallet",
+    description:
+      "Fund your digital wallet and conveniently pay for healthcare services across the Okrena Health ecosystem. One wallet, multiple healthcare services, fewer payment hassles.",
+    builtFor:
+      "Patients · Healthcare facilities across the Okrena Health ecosystem",
+    capabilities: [
+      "Dedicated healthcare wallet",
+      "Convenient wallet funding",
+      "Seamless healthcare payments",
+      "Cross-platform payment integration",
+    ],
+  },
+  {
+    number: "08",
+    name: "My Okrena",
+    cardSummary:
+      "Finding the care you need shouldn't be complicated. With My Okrena, you can discover healthcare facilities near you, book appointments and pay for healthcare services with OkrenaWallet, all from your mobile phone. Take charge of your healthcare, wherever life takes you.",
+    keyFeatures: [
+      "Discover nearby healthcare facilities",
+      "Connect with hospitals, pharmacies and diagnostic centres",
+      "Book appointments with healthcare providers",
+      "Make healthcare payments with OkrenaWallet",
+    ],
+    category: "Patient App",
+    tagline: "Patient app",
+    headline: "Finding the care you need shouldn't be complicated",
+    supportingHeadline: "Healthcare from your mobile phone",
+    description:
+      "Discover healthcare facilities near you, book appointments and pay for healthcare services with OkrenaWallet, all from your mobile phone.",
+    builtFor: "Patients",
+    capabilities: [
+      "Discover nearby healthcare facilities",
+      "Connect with hospitals, pharmacies and diagnostic centres",
+      "Book appointments with healthcare providers",
+      "Make healthcare payments with OkrenaWallet",
+    ],
+  },
 ];
