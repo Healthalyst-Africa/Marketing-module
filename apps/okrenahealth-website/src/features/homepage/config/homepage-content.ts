@@ -298,46 +298,6 @@ export const HOMEPAGE_ECOSYSTEM_CONTENT = {
   ],
 } as const;
 
-export const HOMEPAGE_CONDITIONS_CONTENT = {
-  identifier: "african-conditions",
-  heading: "Built for African operating conditions",
-  introduction:
-    "Our platforms are designed from first principles for African operating conditions. These are foundations, not optional features.",
-  carouselLabel: "Operating conditions our products are built for",
-} as const;
-
-/**
- * The operating conditions from the approved "African infrastructure first"
- * pillar and about copy. Titles and sentences are drafts awaiting approval.
- */
-export const HOMEPAGE_CONDITIONS = [
-  {
-    title: "Works offline",
-    description:
-      "Offline-first architecture, so products keep working in low-connectivity environments.",
-  },
-  {
-    title: "Low bandwidth",
-    description:
-      "Low-bandwidth optimisation is part of the design from the start, not added later.",
-  },
-  {
-    title: "SMS and USSD fallback",
-    description:
-      "Short message service and unstructured supplementary service data fallback are built into the foundation.",
-  },
-  {
-    title: "Multilingual",
-    description:
-      "Multilingual support, so teams can work in the languages they use every day.",
-  },
-  {
-    title: "From one facility to a continent",
-    description:
-      "Products scale from a single-facility deployment to continent-wide rollout.",
-  },
-] as const;
-
 /**
  * The figures under the hero, as in Figma. UNCONFIRMED: these are adoption
  * claims. An accountable company owner must confirm each against the

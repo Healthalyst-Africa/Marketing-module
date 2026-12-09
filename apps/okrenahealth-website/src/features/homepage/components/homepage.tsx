@@ -1,4 +1,3 @@
-import AfricanConditions from "~/features/homepage/components/african-conditions";
 import BuiltFor from "~/features/homepage/components/built-for";
 import Ecosystem from "~/features/homepage/components/ecosystem";
 import Hero from "~/features/homepage/components/hero";
@@ -17,7 +16,6 @@ export default function Homepage() {
       {/* Renders nothing until an organisation agrees to appear. */}
       <TrustedBy />
       <ProductSuite />
-      <AfricanConditions />
       <BuiltFor />
       <Ecosystem />
       <WaitlistSection />

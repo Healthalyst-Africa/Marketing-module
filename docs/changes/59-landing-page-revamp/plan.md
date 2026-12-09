@@ -262,3 +262,7 @@ with its pull request, never into the repository.
   must confirm them before `main`, or they come out.
 - Not changed: Figma spells the dental product "DentalFlow"; the site keeps
   "DentaFlow" until the product name is confirmed.
+- Removed "Built for African operating conditions" (step 7): the section is
+  not in the Figma design (product owner, 2026-12-09). Its carousel, the
+  four operating-condition illustrations and their unused icons go with it;
+  the facility-scale illustration stays for the control panel preview.

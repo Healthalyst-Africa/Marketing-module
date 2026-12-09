@@ -91,9 +91,6 @@ Dedicated visual components built from the primitives. Private helpers of one co
   at 80 px in place of the ringed icon)
 - `@okrenahealth/ui/components/marketing-reveal` (marks content revealed when it
   scrolls into view; visible before scripts run)
-- `@okrenahealth/ui/components/marketing-feature-carousel` (a carousel of
-  feature cards with previous and next controls; a feature with an `illustration` shows it at
-  80 px in place of the ringed icon)
 - `@okrenahealth/ui/components/marketing-testimonials` (one oversized
   quotation at a time whose words light up as it scrolls, with a floating
   avatar, attribution and previous and next buttons)
@@ -167,10 +164,8 @@ Decorative SVG artwork, hidden from assistive technology. Use these as focal or 
   background disc. Show them at 48 px or larger. Their colours come from
   theme tokens in `illustration-colours.ts`, which also keeps the MIT notice;
   a container can set `--illustration-base` to recolour the disc.
-- `@okrenahealth/ui/illustrations/offline-illustration`,
-  `low-bandwidth-illustration`, `text-message-illustration`,
-  `multilingual-illustration` and `facility-scale-illustration`: the same
-  style, one for each operating condition the products are built for.
+- `@okrenahealth/ui/illustrations/facility-scale-illustration`: the same
+  style, a facility growing into a network.
 
 GitLab's own catalogue has no healthcare artwork, so institution
 illustrations are drawn here in its style: flat geometry, white surfaces and
