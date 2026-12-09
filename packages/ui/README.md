@@ -53,7 +53,6 @@ Dedicated visual components built from the primitives. Private helpers of one co
   panel spans the screen and rolls down to open and up to close; menu items
   take an `illustration`, shown at 48 px, or an `icon`; an optional
   `phoneLink` shows a phone icon and the number, icon only on phones)
-- `@okrenahealth/ui/components/marketing-faq`
 - `@okrenahealth/ui/components/marketing-contact`
 - `@okrenahealth/ui/components/marketing-footer`
 - `@okrenahealth/ui/components/marketing-page-header`
@@ -90,8 +89,6 @@ Dedicated visual components built from the primitives. Private helpers of one co
 - `@okrenahealth/ui/components/marketing-product-suite` (pill tabs by need over
   product cards on a brand band; a product with an `illustration` shows it
   at 80 px in place of the ringed icon)
-- `@okrenahealth/ui/components/marketing-numbered-steps` (outlined numerals and
-  ringed icons that rise in order)
 - `@okrenahealth/ui/components/marketing-reveal` (marks content revealed when it
   scrolls into view; visible before scripts run)
 - `@okrenahealth/ui/components/marketing-feature-carousel` (a carousel of
@@ -124,9 +121,6 @@ Dedicated visual components built from the primitives. Private helpers of one co
 - `@okrenahealth/ui/components/marketing-scroll-to-top` (a small green, shadowed
   button fixed bottom right that returns to the top once the page has scrolled
   a screen; focus moves to `focusTargetIdentifier`)
-- `@okrenahealth/ui/components/marketing-question-assistant` (an AI question
-  box for under an FAQ: posts one question to `endpoint` and shows the answer
-  with a contact link; pass it to `MarketingFAQ` as `assistant`)
 - `@okrenahealth/ui/components/marketing-figure`
 - `@okrenahealth/ui/components/marketing-closing-band`
 - `@okrenahealth/ui/components/marketing-section-heading` (a section heading
@@ -182,8 +176,6 @@ or import it, and never copy GitLab's logo or any third-party brand logo.
 - `@okrenahealth/ui/lib/form-control-variants` holds the surface, focus and
   height variants shared by the input, text area and select trigger.
 - `@okrenahealth/ui/types/form-definition` describes form fields and their groups
-- `@okrenahealth/ui/types/marketing-question-assistant` is the request and
-  response contract between the question assistant and its route
   for `DynamicFormFields`.
 - `@okrenahealth/ui/forms/form-field-validation` checks defined fields against
   their controls and returns a message for each one that fails.

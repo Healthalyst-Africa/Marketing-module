@@ -255,13 +255,6 @@ export const HOMEPAGE_AUDIENCES = [
   { label: "Primary Health Centres", tint: "lime", product: "HealthSchedule" },
 ] as const;
 
-export const HOMEPAGE_BENEFITS_CONTENT = {
-  identifier: "why-okrena-health",
-  heading: "Why Okrena Health",
-  introduction:
-    "Four commitments shape every product we build and every institution we work with.",
-} as const;
-
 /**
  * The product cards, worded as in the Figma design. Figma also has a
  * payments product; it is left out until it is approved, and the
@@ -294,14 +287,6 @@ export const HOMEPAGE_ECOSYSTEM_CONTENT = {
   example:
     "A laboratory result processed in LabConnect flows automatically into HealthSchedule. A prescription verified in PharmaDesk creates a traceable dispensing record.",
   listLabel: "Products in the ecosystem",
-} as const;
-
-export const HOMEPAGE_APPROACH_CONTENT = {
-  identifier: "how-we-work",
-  heading: "How we work with you",
-  introduction:
-    "Four stages take your organisation from first conversation to a product your staff rely on every day.",
-  action: "Start a conversation",
 } as const;
 
 export const HOMEPAGE_CONDITIONS_CONTENT = {
@@ -343,8 +328,3 @@ export const HOMEPAGE_CONDITIONS = [
       "Products scale from a single-facility deployment to continent-wide rollout.",
   },
 ] as const;
-
-export const HOMEPAGE_FAQ_CONTENT = {
-  heading: "Frequently asked questions",
-  introduction: "Answers to the questions institutions ask us most often.",
-} as const;

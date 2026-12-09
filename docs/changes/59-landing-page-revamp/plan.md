@@ -164,7 +164,12 @@ at 1440 × 900 and 375 × 812 with no console errors and no sideways scroll at
     `saved` with no row, repeated posts `throttled` 429, and with the database
     address broken `unavailable` 503. In the browser: every form state in the
     specification, focus to the first error and to the confirmation.
-11. **Closing band and footer** — proof: the homepage matches the Figma order
+11. **Closing band and footer** — the section order and the deletions below
+    were done early, at the owner's request (2026-12-09), before steps 9 and
+    10; the closing band and footer remain. Also deleted then: the shared
+    `MarketingFAQ`, `MarketingQuestionAssistant` (and its types) and
+    `MarketingNumberedSteps`, which nothing else used, and the Gemini
+    variables in `.env.example` and `turbo.json`. Proof: the homepage matches the Figma order
     top to bottom; no import of a deleted file remains; `/api/faq-assistant`
     answers 404; About, Careers and Contact still render with the new header
     and footer. Screenshot of the whole page at both widths.
