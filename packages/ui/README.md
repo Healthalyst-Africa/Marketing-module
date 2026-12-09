@@ -30,6 +30,8 @@ shadcn registry primitives. Applications never import them; compositions in `com
 - `@okrenahealth/ui/primitives/sheet`
 - `@okrenahealth/ui/primitives/breadcrumb`
 - `@okrenahealth/ui/primitives/navigation-menu`
+- `@okrenahealth/ui/primitives/checkbox` (used by the `checkboxGroup` and
+  `checkbox` field kinds of `dynamic-form-fields`)
 
 ### Compositions (`src/components`)
 
@@ -39,20 +41,42 @@ Dedicated visual components built from the primitives. Private helpers of one co
 - `@okrenahealth/ui/components/action-link`
 - `@okrenahealth/ui/components/dynamic-form-fields`
 - `@okrenahealth/ui/components/color-swatch`
-- `@okrenahealth/ui/components/palette-selector`
-- `@okrenahealth/ui/components/design-preview`
-- `@okrenahealth/ui/components/design-control-panel`
-- `@okrenahealth/ui/components/theme-preference-provider`
+- `@okrenahealth/ui/components/design-control-panel` (the design system
+  preview: colours, type steps, corners, shadows, buttons and logo versions
+  supplied by the application, then any sections it passes as children;
+  `DesignPreviewSection` titles each one)
+- `@okrenahealth/ui/components/brand-lockup` (a logo: the mark with the name
+  as live text, or the mark alone, announced once by its accessible name)
 - `@okrenahealth/ui/components/marketing-section`
-- `@okrenahealth/ui/components/marketing-navigation` (sticky header; the
-  Solutions panel spans the screen and rolls down to open and up to close;
-  menu items take an `illustration`, shown at 48 px, or an `icon`)
+- `@okrenahealth/ui/components/marketing-navigation` (sticky header at
+  `--site-header-height`, with a shadow once the page scrolls; the Solutions
+  panel spans the screen and rolls down to open and up to close; menu items
+  take an `illustration`, shown at 48 px, or an `icon`; an optional
+  `phoneLink` shows a phone icon and the number, icon only on phones)
 - `@okrenahealth/ui/components/marketing-faq`
 - `@okrenahealth/ui/components/marketing-contact`
 - `@okrenahealth/ui/components/marketing-footer`
 - `@okrenahealth/ui/components/marketing-page-header`
 - `@okrenahealth/ui/components/marketing-content-section`
-- `@okrenahealth/ui/components/marketing-rotating-hero` (homepage hero: a
+- `@okrenahealth/ui/components/marketing-hero` (homepage hero: a centred
+  `h1`, lede and actions on a brand field that ends in a curved sweep, with a
+  wide product picture whose lower part, `mediaOverhang`, hangs below the
+  field; on phones the picture keeps 672 px, is cropped and centres the
+  point at `mediaFocus`)
+- `@okrenahealth/ui/components/marketing-floating-screens` (product screens
+  as separate floating cards, placed by percentage on a stage, with rounded
+  corners and a light, soft shadow; read as one image by its `label`)
+- `@okrenahealth/ui/components/marketing-form-replay` (a product form that
+  fills itself in, field by field, in sections, then may choose an option
+  card and press its submit button, with a notice; a few plays, then it
+  stays filled; hidden from assistive technology, still under reduced
+  motion, paused by `MarketingMotionPauseProvider`; scales with its card)
+- `@okrenahealth/ui/components/marketing-screen-tour` (a product screenshot
+  quietly used: a soft highlight steps through list rows or rings cards,
+  with an optional pointer that glides and presses; stops in percent of the
+  picture; a few rounds, then plain; hidden from assistive technology,
+  still under reduced motion, paused by `MarketingMotionPauseProvider`)
+- `@okrenahealth/ui/components/marketing-rotating-hero` (About page hero: a
   rotating audience word with a matching background photograph that
   crossfades behind a brand wash)
 - `@okrenahealth/ui/components/marketing-text-rotator` (a word that changes in
@@ -107,12 +131,30 @@ Dedicated visual components built from the primitives. Private helpers of one co
   with a contact link; pass it to `MarketingFAQ` as `assistant`)
 - `@okrenahealth/ui/components/marketing-figure`
 - `@okrenahealth/ui/components/marketing-closing-band`
+- `@okrenahealth/ui/components/marketing-section-heading` (a section heading
+  with an optional lede: centred or split, default or inverse tone)
+- `@okrenahealth/ui/components/marketing-surface-card` (a raised, flat or panel
+  card; given `link`, the whole card is the link and lifts on hover and focus)
+- `@okrenahealth/ui/components/marketing-dark-panel` (a rounded brand-green
+  panel with an optional decoration layer behind its content)
+- `@okrenahealth/ui/components/marketing-feature-grid` (ringed icons with a
+  title and description, up to three columns)
+- `@okrenahealth/ui/components/marketing-audience-grid` (tinted cards, each a
+  line illustration and a label, optionally linked)
+- `@okrenahealth/ui/components/marketing-product-stack` (product cards with a
+  photograph beside the text, that stack while scrolling on laptops and form a list on phones and with reduced
+  motion)
+- `@okrenahealth/ui/components/marketing-logo-wall` (named logos in a grid;
+  renders nothing for an empty list)
 
 ### Illustrations (`src/illustrations`)
 
 Decorative SVG artwork, hidden from assistive technology. Use these as focal or background pictures, never as interface icons.
 
 - `@okrenahealth/ui/illustrations/contour-pattern-illustration`
+- `@okrenahealth/ui/illustrations/radiant-arcs-illustration` (faint
+  concentric arcs rising from below a brand field, in the current text
+  colour; the homepage hero's `decoration`)
 - `@okrenahealth/ui/illustrations/care-network-illustration` (decorative hero pattern
   for `MarketingPageHeader`'s `decoration` slot)
 - `@okrenahealth/ui/illustrations/hospital-illustration`,
@@ -139,7 +181,6 @@ or import it, and never copy GitLab's logo or any third-party brand logo.
 
 ### Types, forms, configuration and utilities
 
-- `@okrenahealth/ui/lib/theme-preference`
 - `@okrenahealth/ui/lib/form-control-variants` holds the surface, focus and
   height variants shared by the input, text area and select trigger.
 - `@okrenahealth/ui/types/form-definition` describes form fields and their groups
@@ -195,7 +236,8 @@ spacing.
   `inverse` (primary action on a brand-coloured field), `inverseGhost` (a quiet
   control on a brand-coloured field, such as pausing decoration) and
   `inverseOutline`
-  (secondary action on a brand-coloured field). `size`: `small`, `default`,
+  (secondary action on a brand-coloured field) and `inverseText` (the same,
+  as text alone). `size`: `small`, `default`,
   `large` (44 px), `extraLarge` (48 px), `icon` and `largeIcon` (44 px).
   `shape`: `default` or `pill`. Hover tints use `secondary`, never `accent`.
   The `unstyled` variant and size remain only for branded wrappers in an

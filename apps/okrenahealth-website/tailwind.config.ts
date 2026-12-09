@@ -7,9 +7,14 @@ const tailwindConfiguration = {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      // Page margins: 20 px on phones, 32 px on tablets, 40 px from laptops.
+      padding: {
+        DEFAULT: "1.25rem",
+        md: "2rem",
+        lg: "2.5rem",
+      },
       screens: {
-        "2xl": "1200px",
+        "2xl": "1280px",
       },
     },
     extend: {
@@ -61,6 +66,25 @@ const tailwindConfiguration = {
           DEFAULT: "rgb(var(--brand-ink) / <alpha-value>)",
           soft: "rgb(var(--brand-ink-soft) / <alpha-value>)",
         },
+        hero: {
+          start: "rgb(var(--brand-hero-start) / <alpha-value>)",
+          end: "rgb(var(--brand-hero-end) / <alpha-value>)",
+          arc: "rgb(var(--brand-hero-arc) / <alpha-value>)",
+        },
+        mint: {
+          DEFAULT: "rgb(var(--brand-mint) / <alpha-value>)",
+          deep: "rgb(var(--brand-mint-deep) / <alpha-value>)",
+        },
+        page: "rgb(var(--brand-page) / <alpha-value>)",
+        panel: "rgb(var(--brand-panel) / <alpha-value>)",
+        mist: "rgb(var(--brand-mist) / <alpha-value>)",
+        /** Body text. Not `text`, which would read `text-text`. */
+        copy: "rgb(var(--brand-copy) / <alpha-value>)",
+        edge: {
+          DEFAULT: "rgb(var(--brand-edge) / <alpha-value>)",
+          strong: "rgb(var(--brand-edge-strong) / <alpha-value>)",
+        },
+        success: "rgb(var(--brand-success) / <alpha-value>)",
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
@@ -79,11 +103,78 @@ const tailwindConfiguration = {
         // Young Serif for headings; Inter for everything else.
         serif: ["var(--font-heading)", "Georgia", "serif"],
         mono: ["var(--font-sans)"],
+        // JetBrains Mono for phone numbers.
+        numeric: ["var(--font-numeric)", "ui-monospace", "monospace"],
+      },
+      /**
+       * The type scale from DESIGN.md. Each step shrinks smoothly from its
+       * desktop size to its phone size, so one class serves every width.
+       * Colour names must not repeat these names: both use `text-`.
+       */
+      fontSize: {
+        display: [
+          "clamp(2.5rem, 1.8rem + 2.6vw, 4rem)",
+          { lineHeight: "1.05", letterSpacing: "-0.01em" },
+        ],
+        section: [
+          "clamp(2rem, 1.6rem + 1.6vw, 3rem)",
+          { lineHeight: "1.1", letterSpacing: "-0.01em" },
+        ],
+        "card-title": [
+          "clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem)",
+          { lineHeight: "1.25", letterSpacing: "-0.01em" },
+        ],
+        "item-title": [
+          "clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem)",
+          { lineHeight: "1.3", fontWeight: "600" },
+        ],
+        lede: [
+          "clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem)",
+          { lineHeight: "1.6" },
+        ],
+        body: [
+          "clamp(1rem, 0.98rem + 0.1vw, 1.0625rem)",
+          { lineHeight: "1.65" },
+        ],
+        label: ["0.9375rem", { lineHeight: "1.4", fontWeight: "500" }],
+        small: ["0.875rem", { lineHeight: "1.5" }],
+      },
+      maxWidth: {
+        /** The content column. */
+        content: "1200px",
+      },
+      spacing: {
+        /** Section padding: 72 px on phones up to 128 px on desktops. */
+        section: "clamp(4.5rem, 3rem + 5vw, 8rem)",
+        /** Heading to content: 32 px on phones up to 48 px on desktops. */
+        "section-heading": "clamp(2rem, 1.6rem + 1.4vw, 3rem)",
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        /** Fields. */
+        field: "12px",
+        /** Cards: features, audiences, product interfaces. */
+        card: "20px",
+        /** Product cards and the form card. */
+        "card-large": "24px",
+        /** Dark panel and closing band. */
+        panel: "32px",
+      },
+      boxShadow: {
+        /** Cards at rest. */
+        raised: "0 1px 2px rgb(19 48 30 / 6%), 0 8px 24px rgb(19 48 30 / 8%)",
+        /** Hero product screens, the form card, menus, linked cards on hover. */
+        floating: "0 12px 32px rgb(19 48 30 / 14%)",
+        /** The header once the page has scrolled. */
+        header: "0 1px 0 rgb(19 48 30 / 6%), 0 4px 16px rgb(19 48 30 / 6%)",
+      },
+      backgroundImage: {
+        "hero-field":
+          "linear-gradient(180deg, rgb(var(--brand-hero-start)) 0%, rgb(var(--brand-hero-end)) 100%)",
+        "mint-band":
+          "linear-gradient(135deg, rgb(var(--brand-mint)) 0%, rgb(var(--brand-mint-deep)) 100%)",
       },
       keyframes: {
         "accordion-down": {

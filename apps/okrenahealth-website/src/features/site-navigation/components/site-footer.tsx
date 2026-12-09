@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MarketingFooter } from "@okrenahealth/ui/components/marketing-footer";
 import { ContourPatternIllustration } from "@okrenahealth/ui/illustrations/contour-pattern-illustration";
-import { LogoMark } from "~/components/ui/healthalyst-brand";
+import { OkrenaHealthLogo } from "~/components/ui/okrena-health-brand";
 import { COMPANY_OFFICE_ADDRESS } from "~/config/company-office";
 import {
   FOOTER_COMPANY_LINKS,
@@ -45,7 +45,7 @@ export default function SiteFooter() {
   const currentYear = new Date().getFullYear();
   return (
     <MarketingFooter
-      brand={<LogoMark />}
+      brand={<OkrenaHealthLogo size="large" />}
       description="Building the digital infrastructure of African healthcare, one institution at a time."
       address={COMPANY_OFFICE_ADDRESS}
       location="Pan-African / Health technology"

@@ -7,7 +7,12 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { ArrowRightIcon, MenuIcon } from "@okrenahealth/icons";
+import {
+  ArrowRightIcon,
+  MenuIcon,
+  NigeriaFlagIcon,
+  PhoneIcon,
+} from "@okrenahealth/icons";
 import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
 import { MarketingContainer } from "@okrenahealth/ui/components/marketing-section";
@@ -98,7 +103,7 @@ export interface MarketingMenu {
  */
 export type MarketingNavigationTone = "default" | "brand";
 
-/** Pixels scrolled before a brand-toned header switches to its light state. */
+/** Pixels scrolled before the header gains its shadow (and a brand-toned one turns light). */
 const SCROLL_THRESHOLD = 8;
 
 function useHasScrolled(): boolean {
@@ -123,6 +128,7 @@ export function MarketingNavigation({
   navigationLinks,
   primaryAction,
   secondaryAction,
+  phoneLink,
   tone = "default",
 }: {
   brand: ReactElement;
@@ -133,6 +139,12 @@ export function MarketingNavigation({
   primaryAction: ReactElement;
   /** An optional quieter action beside it, such as a link to sign in. */
   secondaryAction?: ReactElement;
+  /**
+   * An optional `tel:` link whose text is the number. It sits before the
+   * actions with the Nigerian flag and a phone icon; on phones only the icons
+   * show, and the number stays its accessible name.
+   */
+  phoneLink?: ReactElement<{ className?: string; children?: ReactNode }>;
   tone?: MarketingNavigationTone;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -144,10 +156,14 @@ export function MarketingNavigation({
     <header
       data-inverse={isInverse ? "" : undefined}
       className={cn(
-        "group/header sticky top-0 z-40 transition-colors duration-200 motion-reduce:transition-none",
+        "group/header sticky top-0 z-40 transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none",
         isInverse
           ? "bg-primary text-primary-foreground"
-          : "bg-card text-foreground"
+          : "bg-card text-foreground",
+        !isInverse &&
+          (hasScrolled
+            ? "shadow-header"
+            : "shadow-[0_1px_0_hsl(var(--border))]")
       )}
     >
       <a
@@ -157,11 +173,13 @@ export function MarketingNavigation({
         Skip to content
       </a>
       {/* The header is the dropdown's positioned ancestor, so the panel spans the screen. */}
-      <MarketingContainer className="flex h-16 items-center justify-between gap-6 md:h-[72px]">
+      {/* The bar spans the whole screen width, with the page margins at the
+          edges, so the logo and the actions sit at the screen's sides. */}
+      <MarketingContainer className="flex h-[var(--site-header-height)] max-w-none items-center gap-6 md:px-8 xl:px-12">
         {brand}
         <NavigationMenu
           aria-label="Main navigation"
-          className="hidden flex-none lg:flex"
+          className="hidden flex-none lg:ml-6 lg:flex"
           delayDuration={150}
           viewportPlacement="screen"
         >
@@ -266,7 +284,27 @@ export function MarketingNavigation({
             ))}
           </NavigationMenuList>
         </NavigationMenu>
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          {phoneLink &&
+            cloneElement(phoneLink, {
+              className: cn(
+                "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-0 text-[15px] font-semibold tracking-[-0.01em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none md:px-2",
+                isInverse ? "hover:bg-white/10" : "hover:bg-secondary",
+                phoneLink.props.className
+              ),
+              children: (
+                <>
+                  <NigeriaFlagIcon
+                    aria-hidden="true"
+                    className="h-auto w-5 shrink-0"
+                  />
+                  <PhoneIcon aria-hidden="true" className="size-[18px]" />
+                  <span className="sr-only md:not-sr-only">
+                    {phoneLink.props.children}
+                  </span>
+                </>
+              ),
+            })}
           {secondaryAction && (
             <ActionLink
               variant={isInverse ? "inverseOutline" : "outline"}
@@ -279,7 +317,6 @@ export function MarketingNavigation({
           )}
           <ActionLink
             variant={isInverse ? "inverse" : "default"}
-            size="large"
             shape="pill"
             className="hidden sm:inline-flex"
           >
@@ -360,6 +397,23 @@ export function MarketingNavigation({
                 </ul>
               </nav>
               <div className="mt-auto flex shrink-0 flex-col gap-3">
+                {phoneLink &&
+                  cloneElement(phoneLink, {
+                    className: cn(
+                      "flex min-h-12 items-center justify-center gap-2 rounded-full text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      phoneLink.props.className
+                    ),
+                    children: (
+                      <>
+                        <NigeriaFlagIcon
+                          aria-hidden="true"
+                          className="h-auto w-5 shrink-0"
+                        />
+                        <PhoneIcon aria-hidden="true" className="size-[18px]" />
+                        {phoneLink.props.children}
+                      </>
+                    ),
+                  })}
                 <ActionLink
                   size="extraLarge"
                   shape="pill"

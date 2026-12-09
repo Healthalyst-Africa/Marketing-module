@@ -6,6 +6,15 @@
   :root {
     --radius: 0.25rem;
     color-scheme: light;
+    /* The sticky header's height: product cards pin below it, and jumps to
+       a section stop clear of it. */
+    --site-header-height: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --site-header-height: 4.5rem;
+    }
   }
 
   * {
@@ -14,18 +23,14 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--site-header-height) + 1rem);
   }
 
+  /* Body text is regular (400) in the warm copy colour. Headings inherit
+     the colour around them, so text on dark fields stays light. */
   body {
-    @apply bg-cream font-sans text-ink antialiased;
+    @apply bg-page font-sans text-body text-copy antialiased;
     overflow-x: hidden;
-  }
-
-  /* Running text is light so it supports headings and labels instead of
-     competing with them. A weight utility on the element still wins. */
-  p,
-  dd {
-    @apply font-light;
   }
 }
 
@@ -33,5 +38,13 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

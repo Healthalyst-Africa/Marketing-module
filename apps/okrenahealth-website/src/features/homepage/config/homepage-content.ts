@@ -1,28 +1,230 @@
-import { SOLUTION_GROUPS } from "~/shared/products/config/solution-groups";
-
 /**
  * Copy for the rebuilt homepage (`docs/website-refactor-plan.md`). Section
  * headings, ledes and labels are drafts awaiting approval; the facts come
  * from approved content.
  */
+/** The hero, worded as in the Figma design. */
 export const HOMEPAGE_HERO_CONTENT = {
-  headingLead: "Digital infrastructure for",
-  /** Shown instead of the rotation under reduced motion. */
-  stillWord: "African healthcare",
-  spokenEnding:
-    "hospitals, laboratories, pharmacies, dental practices, imaging centres and medical suppliers",
-  lede: "Purpose-built products that run the daily work of the institutions delivering care across Africa.",
-  /** Beside Get started, which uses the shared sign-up label. */
-  secondaryAction: "Talk to our team",
-  /** Each institution type and the photograph shown behind it. */
-  slides: [
-    { word: "hospitals", source: "/images/hero-hospital.webp" },
-    { word: "laboratories", source: "/images/hero-laboratory.webp" },
-    { word: "pharmacies", source: "/images/hero-pharmacy.webp" },
-    { word: "dental practices", source: "/images/hero-dental.webp" },
-    { word: "imaging centres", source: "/images/hero-imaging.webp" },
-    { word: "medical suppliers", source: "/images/hero-supply.webp" },
-  ],
+  identifier: "hero",
+  heading: "A better way to deliver healthcare.",
+  lede: "Okrena Health brings your everyday healthcare operations together, making it easier to manage patients, coordinate care and stay connected with technology that keeps working even when the internet doesn't. Together, we're building a healthier, more connected Africa.",
+  /** Beside Join Waitlist, which the header shares. */
+  exploreAction: {
+    label: "Explore Products",
+    destination: "/#products",
+  },
+  /**
+   * HealthSchedule's screens as floating cards: four close-up screenshots
+   * with sample data, and the vital-signs and registration forms drawn in
+   * code, filling themselves in with invented sample values. Positions are
+   * percentages of a 1200 × 551 stage; `aspectRatio` is each card's shape.
+   * Three columns, 288, 600 and 288 wide, with the same 12 px gap between
+   * every card, across and down; the side columns are centred in height.
+   */
+  productScreens: {
+    aspectRatio: 1200 / 551,
+    /** Kept centred on phones: the overview's middle. */
+    focus: 0.5,
+    label:
+      "HealthSchedule at work: the day's overview, a patient being registered at the front desk, vital signs recorded with a triage band, the vital-signs queue, bills waiting to be paid, and bookable calendars.",
+    screens: [
+      {
+        kind: "screenshot",
+        source: "/images/hero-close-ups/cashier.webp",
+        width: 1412,
+        height: 602,
+        widthInCard: 160,
+        position: { left: 0, top: 20, width: 24, layer: 1 },
+        /** Stops in percent of the picture; the bills are read in turn. */
+        tour: {
+          startDelayInMilliseconds: 3600,
+          stops: [
+            { kind: "row", left: 3.3, top: 34.2, width: 93.4, height: 19.2 },
+            { kind: "row", left: 3.3, top: 53.4, width: 93.4, height: 19.2 },
+            { kind: "row", left: 3.3, top: 72.6, width: 93.4, height: 19.2 },
+          ],
+        },
+      },
+      {
+        kind: "screenshot",
+        source: "/images/hero-close-ups/overview-with-sidebar.webp",
+        width: 1568,
+        height: 548,
+        /** Over 100 shows the picture larger than its card, cropped. */
+        widthInCard: 100,
+        position: { left: 25, top: 0, width: 50, layer: 1 },
+        /** A pointer finds its way: two of the day's tasks, the sidebar, a search. */
+        tour: {
+          hasPointer: true,
+          startDelayInMilliseconds: 1200,
+          stops: [
+            {
+              kind: "target",
+              left: 22.4,
+              top: 49.3,
+              width: 24.1,
+              height: 21.7,
+            },
+            { kind: "target", left: 47.5, top: 49.3, width: 24, height: 21.7 },
+            { kind: "target", left: 1.5, top: 62.4, width: 16.3, height: 8.4 },
+            { kind: "target", left: 72.6, top: 73.7, width: 24, height: 21.7 },
+          ],
+        },
+      },
+      {
+        kind: "form",
+        aspectRatio: 0.74,
+        position: { left: 76, top: 2.2, width: 24, layer: 1 },
+        form: {
+          title: "Register a patient",
+          isTitleProminent: true,
+          description:
+            "Possible duplicates appear as you type. Pick the existing patient rather than registering the same person twice.",
+          referenceWidth: 480,
+          startDelayInMilliseconds: 0,
+          sections: [
+            {
+              heading: "Patient",
+              columns: 2,
+              fields: [
+                { label: "First name", value: "Amina", isRequired: true },
+                { label: "Last name", value: "Okafor", isRequired: true },
+                { label: "Middle name", value: "Ifeoma" },
+                {
+                  label: "Sex",
+                  value: "Female",
+                  kind: "menu",
+                  placeholder: "Choose",
+                  isRequired: true,
+                },
+                {
+                  label: "Date of birth",
+                  value: "14/03/1991",
+                  placeholder: "dd/mm/yyyy",
+                  isRequired: true,
+                },
+                { label: "Folder number", value: "F-1042" },
+              ],
+            },
+            {
+              heading: "Contact",
+              columns: 2,
+              fields: [
+                {
+                  label: "Phone number",
+                  value: "0803 123 4567",
+                  isRequired: true,
+                },
+                { label: "Email", value: "" },
+                {
+                  label: "Address",
+                  value: "Plot 12, Garki II, Abuja",
+                  isFullWidth: true,
+                },
+              ],
+            },
+          ],
+          actions: {
+            cancelLabel: "Cancel",
+            submitLabel: "Register and check in",
+            confirmation: "Amina Okafor is registered and checked in",
+          },
+        },
+      },
+      {
+        kind: "screenshot",
+        source: "/images/hero-close-ups/queue-with-triage.webp",
+        width: 1007,
+        height: 390,
+        widthInCard: 110,
+        position: { left: 0, top: 57.8, width: 24, layer: 1 },
+        tour: {
+          startDelayInMilliseconds: 5200,
+          stops: [
+            { kind: "row", left: 0.3, top: 40, width: 99.4, height: 29.7 },
+            { kind: "row", left: 0.3, top: 69.7, width: 99.4, height: 29.7 },
+          ],
+        },
+      },
+      {
+        kind: "screenshot",
+        source: "/images/hero-close-ups/calendars.webp",
+        width: 1413,
+        height: 412,
+        widthInCard: 150,
+        position: { left: 76, top: 75, width: 24, layer: 1 },
+        tour: {
+          startDelayInMilliseconds: 6800,
+          stops: [
+            { kind: "row", left: 0, top: 15.5, width: 100, height: 28.2 },
+            { kind: "row", left: 0, top: 43.7, width: 100, height: 28.2 },
+            { kind: "row", left: 0, top: 71.8, width: 100, height: 28.2 },
+          ],
+        },
+      },
+      {
+        kind: "form",
+        /** The product's own width: three columns, every field. */
+        aspectRatio: 1.82,
+        position: { left: 25, top: 40.2, width: 50, layer: 1 },
+        form: {
+          title: "Vital signs",
+          referenceWidth: 990,
+          startDelayInMilliseconds: 2400,
+          sections: [
+            {
+              columns: 3,
+              fields: [
+                { label: "Temperature (°C)", value: "36.8" },
+                { label: "Pulse (per minute)", value: "84" },
+                { label: "Breathing rate (per minute)", value: "18" },
+                { label: "Blood pressure, upper (mmHg)", value: "124" },
+                { label: "Blood pressure, lower (mmHg)", value: "78" },
+                { label: "Oxygen saturation (%)", value: "98" },
+                {
+                  label: "Consciousness",
+                  value: "Alert",
+                  kind: "menu",
+                  placeholder: "Choose",
+                },
+                {
+                  label: "Pain score",
+                  value: "2",
+                  kind: "menu",
+                  placeholder: "Choose 0 to 10",
+                },
+                { label: "Blood glucose (mmol/L)", value: "5.6" },
+                { label: "Weight (kg)", value: "68" },
+                { label: "Height (cm)", value: "172" },
+              ],
+            },
+          ],
+          choice: {
+            label: "Triage band",
+            options: [
+              {
+                label: "Emergency",
+                description:
+                  "Seen first. Goes to the front of the doctor's queue.",
+              },
+              { label: "Urgent", description: "Seen before routine patients." },
+              { label: "Routine", description: "Seen in order of arrival." },
+            ],
+            chosenOptionIndex: 2,
+          },
+        },
+      },
+    ],
+  },
+} as const;
+
+/**
+ * The logo wall after the hero, shown only with approved organisations. The
+ * heading is a draft: it claims no more than that these organisations work
+ * with the company, which their agreement confirms.
+ */
+export const HOMEPAGE_TRUSTED_BY_CONTENT = {
+  heading: "Healthcare organisations working with Okrena Health",
 } as const;
 
 export const HOMEPAGE_BUILT_FOR_LABEL =
@@ -35,16 +237,27 @@ export const HOMEPAGE_BENEFITS_CONTENT = {
     "Four commitments shape every product we build and every institution we work with.",
 } as const;
 
+/**
+ * The product cards, worded as in the Figma design. Figma also has a
+ * payments product; it is left out until it is approved, and the
+ * introduction leaves payments out with it.
+ */
 export const HOMEPAGE_PRODUCT_SUITE_CONTENT = {
   identifier: "products",
-  heading: "Our product suite",
+  heading: "Better tools for every part of healthcare.",
   introduction:
-    "Six products, grouped by the work they support. Each one is built for its own kind of institution.",
-  groupsLabel: "Product groups",
+    "From managing patients and delivering diagnostics to sourcing medical supplies, our solutions work together to make healthcare simpler and more connected.",
+  listLabel: "Products",
+  /** The cards in the Figma design's order. */
+  productOrder: [
+    "HealthSchedule",
+    "DentaFlow",
+    "PharmaDesk",
+    "ImagingHub",
+    "LabConnect",
+    "MedSupply",
+  ],
 } as const;
-
-/** Product groups by need; shared with the Solutions menu. */
-export const HOMEPAGE_PRODUCT_GROUPS = SOLUTION_GROUPS;
 
 export const HOMEPAGE_ECOSYSTEM_CONTENT = {
   identifier: "ecosystem",

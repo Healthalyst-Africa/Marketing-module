@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
 import type React from "react";
-import { Inter, Young_Serif } from "next/font/google";
-import { ThemePreferenceProvider } from "@okrenahealth/ui/components/theme-preference-provider";
-import { createThemeInitializationScript } from "@okrenahealth/ui/lib/theme-preference";
-import {
-  THEME_PREFERENCE_CONFIGURATION,
-  WEBSITE_THEME_STYLES,
-} from "~/config/design-palettes";
+import { Inter, JetBrains_Mono, Young_Serif } from "next/font/google";
+import { WEBSITE_THEME_STYLES } from "~/config/design-palettes";
 import "@okrenahealth/ui/styles.css";
 import "./globals.css";
 
@@ -16,6 +11,15 @@ const interFont = Inter({
   subsets: ["latin"],
   axes: ["opsz"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+// JetBrains Mono sets phone numbers: a monospaced, terminal-style face whose
+// figures are clear and even, so a number reads digit by digit.
+const numericFont = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: "500",
+  variable: "--font-numeric",
   display: "swap",
 });
 
@@ -48,8 +52,8 @@ export const metadata: Metadata = {
     "radiology imaging platform",
     "medical supply procurement",
   ],
-  // There is no logo yet: the icons and the social image are drawn from the
-  // Young Serif wordmark.
+  // The icons and the social image are drawn from the logo's mark
+  // (`components/ui/okrena-health-brand.tsx`).
   icons: {
     icon: "/brand/okrena-health-icon.png",
     apple: "/brand/okrena-health-apple-icon.png",
@@ -91,26 +95,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-palette={THEME_PREFERENCE_CONFIGURATION.defaultIdentifier}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${interFont.variable} ${headingFont.variable}`}
+      className={`${interFont.variable} ${headingFont.variable} ${numericFont.variable}`}
     >
       <head>
         <style id="website-palette-tokens">{WEBSITE_THEME_STYLES}</style>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: createThemeInitializationScript(
-              THEME_PREFERENCE_CONFIGURATION
-            ),
-          }}
-        />
       </head>
-      <body className={interFont.className}>
-        <ThemePreferenceProvider configuration={THEME_PREFERENCE_CONFIGURATION}>
-          {children}
-        </ThemePreferenceProvider>
-      </body>
+      <body className={interFont.className}>{children}</body>
     </html>
   );
 }

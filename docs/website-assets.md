@@ -1,5 +1,32 @@
 # Homepage imagery
 
+## Product card photographs from Figma — 8 December 2026
+
+The landing page revamp (#59) shows the Figma design's own photographs on
+the product cards, at the user's decision on 8 December 2026. Several are
+AI-generated (three are files named "ChatGPT Image"; the others have no
+recorded source). For product cards only, this replaces the 20 October rule
+below that the site uses real, openly licensed photographs; everywhere else
+that rule stands.
+
+Each is exported from the Figma file's image fill, scaled to fit 1200 px
+and saved as WebP at quality 78 in `public/images/products/`, mapped by
+`shared/products/config/product-photographs.ts`. Alternative text is empty:
+the card's heading names the product.
+
+| Asset                 | Product        | Pixels      | Figma image name                           |
+| --------------------- | -------------- | ----------- | ------------------------------------------ |
+| `healthschedule.webp` | HealthSchedule | 1200 × 900  | ChatGPT Image Dec 7, 2026, 09_19_28 PM     |
+| `dentalflow.webp`     | DentaFlow      | 1200 × 882  | Close-Up Dental Examination                |
+| `pharmadesk.webp`     | PharmaDesk     | 1200 × 882  | Pharmacy Consultation with Medicine Sample |
+| `imaginghub.webp`     | ImagingHub     | 1200 × 1200 | ChatGPT Image Dec 5, 2026, 10_45_41 PM (1) |
+| `labconnect.webp`     | LabConnect     | 1200 × 800  | ChatGPT Image Dec 5, 2026, 10_45_22 PM     |
+| `medsupply.webp`      | MedSupply      | 1200 × 680  | Rows of High-Tech Ventilators              |
+
+Not added: the payments product's photograph (Figma name `images (2).png`,
+640 × 480). It is too small for the card and appears to come from a web
+search with no known licence; it needs a replacement before that card ships.
+
 ## Removed: AI-generated healthcare collaboration image — 20 October 2026
 
 `public/images/healthcare-collaboration.webp`, generated with an AI image
@@ -50,20 +77,13 @@ encoded as WebP with the existing Sharp dependency. Licence:
 attribution required, no endorsement implied. None of them depicts
 Okrena Health staff, customers, offices or products.
 
-### Hero backgrounds (one per institution type)
+### Hero backgrounds (removed 8 December 2026)
 
-Decorative backgrounds behind the hero's rotating word (empty alternative
-text; the heading carries the meaning), 2000 × 1125 (16:9), under a
-brand-colour wash.
-
-| Asset                  | Word              | Crop from the original                                                                                                     | Source and photographer                                                                                                                                                         |
-| ---------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `hero-hospital.webp`   | hospitals         | 2400 × 1350 from y 125                                                                                                     | [RDNE Stock project, Pexels](https://www.pexels.com/photo/a-doctor-reading-a-document-6129198/)                                                                                 |
-| `hero-laboratory.webp` | laboratories      | 2000 × 1125 from y 450 (close-up)                                                                                          | [cottonbro studio, Pexels](https://www.pexels.com/photo/a-woman-looking-through-a-microscope-5721681/)                                                                          |
-| `hero-pharmacy.webp`   | pharmacies        | 2000 × 1125 from y 104                                                                                                     | [Ninthgrid, Pexels](https://www.pexels.com/photo/african-customers-shopping-in-lagos-pharmacy-30678215/) (Lagos)                                                                |
-| `hero-dental.webp`     | dental practices  | full frame                                                                                                                 | [Shedrack Salami, Pexels](https://www.pexels.com/photo/dentist-in-medical-uniform-curing-patient-teeth-in-clinic-16903641/) (Lagos clinic; the patient's face is mostly hidden) |
-| `hero-imaging.webp`    | imaging centres   | 2400 × 1350 from y 125                                                                                                     | [Tima Miroshnichenko, Pexels](https://www.pexels.com/photo/a-woman-operating-the-machine-6234990/)                                                                              |
-| `hero-supply.webp`     | medical suppliers | 1850 × 1040 from x 160, y 560, below the original's retailer signs (Walmart, Sams Mexico), so no third-party brand appears | [EqualStock IN, Pexels](https://www.pexels.com/photo/warehouse-worker-organizing-inventory-shelves-31112251/)                                                                   |
+Six backgrounds behind the old rotating hero, one per institution type
+(`hero-hospital`, `hero-laboratory`, `hero-pharmacy`, `hero-dental`,
+`hero-imaging` and `hero-supply`, all Pexels). The Figma hero replaced them
+(see "Hero product screens" below) and the files were deleted. The sources
+are still listed where crops of them remain in use.
 
 ### Section photographs
 
@@ -73,7 +93,7 @@ brand-colour wash.
 | `doctors-discussing.webp`       | 1600 × 1067, 93,600 | "Why Okrena Health", closing band | [Tima Miroshnichenko, Pexels](https://www.pexels.com/photo/men-in-white-coat-standing-beside-woman-in-white-coat-5452189/) |
 
 The Lagos pharmacy photograph shows customers, not pharmacy staff. "Why
-Okrena Health" also shows `hero-dental.webp` (infrastructure) and
+Okrena Health" also showed `hero-dental.webp` (infrastructure) and
 `clinician-tablet.webp` (security). The portrait crops made
 for the earlier three-photograph hero were removed with it.
 
@@ -126,7 +146,20 @@ elsewhere, and `doctors-reviewing-tablet.webp` is now unused.
 The partnership photograph shows community health education, not staff
 training; replace it if a training image is preferred.
 
-## Brand wordmark — 1 December 2026
+## Logo — 8 December 2026
+
+The logo is the one in the company's Figma landing page: a thick ring (the
+"O") crossed by a gold sweep, with a gold plus at its upper right, followed by
+"Okrena Health" in bold Inter, with the mark standing in for the "O". Until the designer's SVG arrives, the mark is
+traced by hand in `apps/okrenahealth-website/src/components/ui/okrena-health-brand.tsx`
+and drawn through `BrandLockup` from
+`@okrenahealth/ui/components/brand-lockup`. The favicon, Apple touch icon and
+social sharing image in `public/brand/` were rendered from the same tracing
+(forest ring on white for the icons; white logo on forest for the
+1200 × 630 social image). Replace all of them with exports of the designer's
+SVG when it arrives.
+
+## Brand wordmark — 1 December 2026 (replaced)
 
 Okrena Health has no logo yet. The brand mark is the text wordmark
 "Okrena Health" in Young Serif, drawn by `BrandWordmark` from
@@ -153,3 +186,30 @@ openly licensed photographs instead of illustrations.
 not recorded above. The about-section alternative text and the Pexels entry
 for `clinical-team.webp` describe different scenes. Record the source, licence
 and photographer for both, or replace them, before release.
+
+## Hero product screens — 8 December 2026
+
+Four WebP screenshots in `public/images/hero-close-ups/`, taken from
+HealthSchedule (healthschedule.okrenahealth.com) in a signed-in browser at
+1.6× page zoom, cropped to a detail, and converted with the existing Sharp
+dependency at quality 92. They are served unresized (`unoptimized`), as
+resampling blurred their small text.
+
+| File                         | Shows                                                                                      | Size, bytes        |
+| ---------------------------- | ------------------------------------------------------------------------------------------ | ------------------ |
+| `overview-with-sidebar.webp` | The sidebar, "Welcome, Chioma" and two full rows of the three columns of "Your work today" | 1568 × 548, 60,644 |
+| `queue-with-triage.webp`     | The vital-signs queue: number, patient, status, triage                                     | 1007 × 390, 22,474 |
+| `cashier.webp`               | Waiting to pay: three bills still owed                                                     | 1412 × 602, 51,402 |
+| `calendars.webp`             | Three bookable calendars: two staff members and a room                                     | 1413 × 412, 36,532 |
+
+The queue's waiting-time column is left out: the sample data's waits run to
+hundreds of hours. The cashier's takings for the day (all ₦0.00) are left
+out too. The people and patient numbers shown are sample data in
+HealthSchedule; confirm that before release, and retake the screenshots when
+the product's screens change.
+
+The registration and vital-signs forms beside them are not pictures: they
+are drawn in code (`MarketingFormReplay`) after HealthSchedule's forms, with
+their labels, and fill themselves in with invented sample values (the
+patient Amina Okafor, the app's own example phone number) set in
+`homepage-content.ts`.

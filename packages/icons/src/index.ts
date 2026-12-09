@@ -46,3 +46,4 @@ export {
   X as CloseIcon,
 } from "lucide-react";
 export { WhatsAppIcon } from "./whatsapp-icon";
+export { NigeriaFlagIcon } from "./nigeria-flag-icon";

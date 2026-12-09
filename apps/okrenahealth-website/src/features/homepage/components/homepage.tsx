@@ -4,6 +4,7 @@ import Ecosystem from "~/features/homepage/components/ecosystem";
 import FAQ from "~/features/homepage/components/faq";
 import Hero from "~/features/homepage/components/hero";
 import ProductSuite from "~/features/homepage/components/product-suite";
+import TrustedBy from "~/features/homepage/components/trusted-by";
 import Testimonials from "~/shared/page-sections/components/testimonials";
 import { HOMEPAGE_BENEFITS_CONTENT } from "~/features/homepage/config/homepage-content";
 import { ClosingCall } from "~/shared/page-sections/components/closing-call";
@@ -13,6 +14,8 @@ export default function Homepage() {
   return (
     <>
       <Hero />
+      {/* Renders nothing until an organisation agrees to appear. */}
+      <TrustedBy />
       <BuiltFor />
       <PrinciplesStory {...HOMEPAGE_BENEFITS_CONTENT} />
       <ProductSuite />

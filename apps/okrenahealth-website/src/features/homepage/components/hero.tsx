@@ -1,59 +1,96 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
-import { MarketingArrowLink } from "@okrenahealth/ui/components/marketing-arrow-link";
-import { CareNetworkIllustration } from "@okrenahealth/ui/illustrations/care-network-illustration";
-import { MarketingRotatingHero } from "@okrenahealth/ui/components/marketing-rotating-hero";
+import { MarketingFloatingScreens } from "@okrenahealth/ui/components/marketing-floating-screens";
+import { MarketingFormReplay } from "@okrenahealth/ui/components/marketing-form-replay";
+import { MarketingHero } from "@okrenahealth/ui/components/marketing-hero";
+import { MarketingScreenTour } from "@okrenahealth/ui/components/marketing-screen-tour";
+import { RadiantArcsIllustration } from "@okrenahealth/ui/illustrations/radiant-arcs-illustration";
 import { HOMEPAGE_HERO_CONTENT } from "~/features/homepage/config/homepage-content";
-import {
-  ORGANIZATION_APP_ACTIONS,
-  ORGANIZATION_APP_ROUTES,
-} from "~/config/organization-app";
-import { SITE_ROUTES } from "~/config/routes";
+import { WAITLIST_ACTION } from "~/features/site-navigation/config/site-navigation";
+import { SamePageSectionLink } from "~/shared/navigation/components/same-page-section-link";
 
+const { productScreens } = HOMEPAGE_HERO_CONTENT;
+
+/**
+ * The homepage hero, as in Figma: promise, two actions, product screens. The
+ * screens float as separate cards, two of them forms that fill themselves
+ * in and the others quietly toured, and the field ends in a curve, as on
+ * bamboohr.com.
+ */
 export default function Hero() {
   return (
-    <MarketingRotatingHero
-      identifier="hero"
-      headingLead={HOMEPAGE_HERO_CONTENT.headingLead}
-      spokenEnding={HOMEPAGE_HERO_CONTENT.spokenEnding}
-      stillWord={HOMEPAGE_HERO_CONTENT.stillWord}
-      decoration={<CareNetworkIllustration showNetwork={false} />}
-      slides={HOMEPAGE_HERO_CONTENT.slides.map((slide, slideIndex) => ({
-        word: slide.word,
-        photograph: (
-          <Image
-            src={slide.source}
-            alt=""
-            fill
-            preload={slideIndex === 0}
-            sizes="100vw"
-            className="object-cover"
-          />
-        ),
-      }))}
+    <MarketingHero
+      identifier={HOMEPAGE_HERO_CONTENT.identifier}
+      fieldClassName="bg-hero-field text-primary-foreground"
+      decoration={<RadiantArcsIllustration className="text-hero-arc" />}
+      heading={HOMEPAGE_HERO_CONTENT.heading}
       lede={<p>{HOMEPAGE_HERO_CONTENT.lede}</p>}
       actions={
         <>
           <ActionLink
-            variant="inverse"
+            variant="accent"
             size="extraLarge"
-            shape="pill"
             className="w-full sm:w-auto"
           >
-            <a href={ORGANIZATION_APP_ROUTES.signUp}>
-              {ORGANIZATION_APP_ACTIONS.signUpLabel}
-            </a>
+            <SamePageSectionLink href={WAITLIST_ACTION.destination}>
+              {WAITLIST_ACTION.label}
+            </SamePageSectionLink>
           </ActionLink>
-          <MarketingArrowLink
-            tone="inverse"
-            link={
-              <Link href={SITE_ROUTES.contact}>
-                {HOMEPAGE_HERO_CONTENT.secondaryAction}
-              </Link>
-            }
-          />
+          <ActionLink
+            variant="inverseText"
+            size="extraLarge"
+            className="w-full sm:w-auto"
+          >
+            <SamePageSectionLink
+              href={HOMEPAGE_HERO_CONTENT.exploreAction.destination}
+            >
+              {HOMEPAGE_HERO_CONTENT.exploreAction.label}
+            </SamePageSectionLink>
+          </ActionLink>
         </>
+      }
+      mediaAspectRatio={productScreens.aspectRatio}
+      mediaOverhang={0.4}
+      mediaFocus={productScreens.focus}
+      media={
+        <MarketingFloatingScreens
+          aspectRatio={productScreens.aspectRatio}
+          label={productScreens.label}
+          screens={productScreens.screens.map((screen) =>
+            screen.kind === "form"
+              ? {
+                  ...screen.position,
+                  aspectRatio: screen.aspectRatio,
+                  image: <MarketingFormReplay {...screen.form} />,
+                }
+              : {
+                  ...screen.position,
+                  /* The card shows the picture's left part, the share of
+                     its width that fits. */
+                  aspectRatio:
+                    screen.width / screen.height / (screen.widthInCard / 100),
+                  image: (
+                    <MarketingScreenTour
+                      pictureWidthInCard={screen.widthInCard}
+                      {...screen.tour}
+                      picture={
+                        /* Served as captured: resampling blurs the small
+                           interface text, and the files are already small. */
+                        <Image
+                          src={screen.source}
+                          alt=""
+                          width={screen.width}
+                          height={screen.height}
+                          unoptimized
+                          preload
+                          className="h-auto"
+                        />
+                      }
+                    />
+                  ),
+                }
+          )}
+        />
       }
     />
   );
