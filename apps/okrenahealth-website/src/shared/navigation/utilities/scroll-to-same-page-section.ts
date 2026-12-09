@@ -40,7 +40,32 @@ export function scrollToSamePageSection(
 
   clickEvent.preventDefault();
   window.history.pushState(null, "", `#${sectionIdentifier}`);
-  whenPageCanScroll(() => section.scrollIntoView());
+  whenPageCanScroll(() => scrollToElement(section));
+}
+
+/**
+ * Scrolls so the element sits at the top of the page, less its
+ * `scroll-margin-top`. A sticky element, such as a card in the product stack,
+ * is measured where it sits in the page's flow rather than where it is held:
+ * from below a stack, every card is held at the stack's end, and scrolling
+ * there would show the last card instead of the one asked for.
+ */
+function scrollToElement(element: HTMLElement): void {
+  const elementStyle = window.getComputedStyle(element);
+
+  if (elementStyle.position !== "sticky") {
+    element.scrollIntoView();
+    return;
+  }
+
+  const inlinePosition = element.style.position;
+  element.style.position = "static";
+  const flowTop = element.getBoundingClientRect().top + window.scrollY;
+  element.style.position = inlinePosition;
+
+  window.scrollTo({
+    top: flowTop - Number.parseFloat(elementStyle.scrollMarginTop || "0"),
+  });
 }
 
 /** Longest wait for a closing dialog to release the page. */

@@ -227,8 +227,33 @@ export const HOMEPAGE_TRUSTED_BY_CONTENT = {
   heading: "Healthcare organisations working with Okrena Health",
 } as const;
 
-export const HOMEPAGE_BUILT_FOR_LABEL =
-  "Built for the institutions that deliver care";
+export const HOMEPAGE_AUDIENCES_CONTENT = {
+  identifier: "audiences",
+  heading: "Healthcare looks different for everyone. We've built for that.",
+  introduction:
+    "From independent practices to large healthcare organisations, we're building solutions around the unique needs of the people who keep healthcare moving.",
+} as const;
+
+/**
+ * The people and organisations the products serve, worded and tinted as in
+ * Figma, each paired with the product its card opens.
+ */
+export const HOMEPAGE_AUDIENCES = [
+  { label: "Hospitals", tint: "blue", product: "HealthSchedule" },
+  { label: "Clinics", tint: "green", product: "HealthSchedule" },
+  { label: "Specialist Clinics", tint: "violet", product: "HealthSchedule" },
+  { label: "Pharmacy", tint: "teal", product: "PharmaDesk" },
+  { label: "Medical Labs", tint: "amber", product: "LabConnect" },
+  {
+    label: "Diagnostic & Imaging Centres",
+    tint: "indigo",
+    product: "ImagingHub",
+  },
+  { label: "Dental Practices", tint: "rose", product: "DentaFlow" },
+  { label: "Patients & Individuals", tint: "slate", product: "My Okrena" },
+  { label: "Medical Suppliers", tint: "orange", product: "MedSupply" },
+  { label: "Primary Health Centres", tint: "lime", product: "HealthSchedule" },
+] as const;
 
 export const HOMEPAGE_BENEFITS_CONTENT = {
   identifier: "why-okrena-health",
