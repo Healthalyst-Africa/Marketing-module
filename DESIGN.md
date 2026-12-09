@@ -96,6 +96,9 @@ Phone numbers are set in JetBrains Mono Medium (`font-numeric`), a
 monospaced, terminal-style face, at 15 px in the brand colour, so a number
 reads clearly digit by digit (chosen over Figma's Roboto). Numbers are
 written as dialled in Nigeria, grouped with hyphens: 0813-618-7042.
+The headline figures under the hero (120+, 85+…) use the same face, at
+40 / 56 px with tight tracking, so their even-width digits hold still while
+they count up.
 
 Headings use −0.01em tracking, sentence case and at most 20 words. Colour
 names never repeat a type step's name, because both use the `text-` prefix

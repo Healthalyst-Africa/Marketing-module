@@ -26,7 +26,7 @@ export function MarketingStatistics({
               <dt className="order-last mt-2 max-w-[22ch] text-[15px] leading-snug text-muted-foreground">
                 {statistic.description}
               </dt>
-              <dd className="font-serif text-[40px] leading-none tracking-[-0.02em] text-primary md:text-[56px]">
+              <dd className="font-numeric text-[40px] font-medium leading-none tracking-[-0.04em] text-primary md:text-[56px]">
                 <CountingFigure
                   value={statistic.value}
                   order={statisticIndex}
