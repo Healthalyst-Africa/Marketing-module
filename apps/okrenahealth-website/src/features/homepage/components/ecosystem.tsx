@@ -8,6 +8,13 @@ import { HOMEPAGE_ECOSYSTEM_CONTENT } from "~/features/homepage/config/homepage-
 import { PRODUCTS } from "~/shared/products/config/products";
 import { createContactDestination } from "~/shared/contact/utilities/create-contact-destination";
 
+/**
+ * The current diagram has six fixed positions, so it shows the first six
+ * products. Revamp step 9 rebuilds it as Figma's "Eight Solutions, One
+ * System" with every product.
+ */
+const DIAGRAM_PRODUCTS = PRODUCTS.slice(0, 6);
+
 export default function Ecosystem() {
   return (
     <MarketingContentSection
@@ -19,7 +26,7 @@ export default function Ecosystem() {
       <MarketingHubDiagram
         hub={<OkrenaHealthLogo variant="mark" size="hub" />}
         listLabel={HOMEPAGE_ECOSYSTEM_CONTENT.listLabel}
-        nodes={PRODUCTS.map((product) => ({
+        nodes={DIAGRAM_PRODUCTS.map((product) => ({
           title: product.name,
           detail: product.tagline,
           icon: PRODUCT_ICONS_BY_NAME[product.name],
