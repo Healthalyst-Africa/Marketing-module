@@ -11,4 +11,6 @@ export const PRODUCT_PHOTOGRAPHS_BY_NAME: Readonly<Record<string, string>> = {
   DentaFlow: "/images/products/dentalflow.webp",
   ImagingHub: "/images/products/imaginghub.webp",
   MedSupply: "/images/products/medsupply.webp",
+  OkrenaWallet: "/images/products/okrenawallet.webp",
+  "My Okrena": "/images/products/my-okrena.webp",
 };
