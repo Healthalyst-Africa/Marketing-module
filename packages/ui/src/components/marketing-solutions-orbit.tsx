@@ -25,8 +25,6 @@ const CENTRE = GRID_SIZE / 2;
 const ORBIT_RADIUS = 212;
 const HUB_RADIUS = 78;
 const NODE_RADIUS = 50;
-/** A faint dashed ring outside the nodes, framing the drawing. */
-const OUTER_RING_RADIUS = 284;
 /** How far each connector bows to the side, as a share of its length. */
 const CONNECTOR_BOW = 0.18;
 
@@ -97,9 +95,10 @@ function SolutionDisc({
 
 /**
  * Solutions arranged in a ring round a hub, such as the logo, each joined to
- * it by a gold thread, over a dotted map of Africa. Each solution is shown by
- * its GitLab-style illustration on a pale disc. Made for a dark
- * brand panel: labels are light. From small tablets up the ring is drawn; on
+ * it by a gold thread, over a very faint dotted map of Africa; no ring lines
+ * are drawn, so the threads carry the shape. Each solution is shown by its
+ * GitLab-style illustration on a pale disc. Made for a dark brand panel:
+ * labels are light. From small tablets up the ring layout is used; on
  * phones the solutions become a two-column grid, since a ring that narrow
  * would crowd its labels. Every node is a link and lifts on hover and focus.
  * Suits six to eight solutions. Pass layout classes only.
@@ -126,36 +125,13 @@ export function MarketingSolutionsOrbit({
           aria-hidden="true"
           className="pointer-events-none absolute inset-[18%] rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.07)_0%,transparent_70%)]"
         />
-        <AfricaDotsIllustration className="absolute -inset-[3%] size-[106%] text-primary-foreground/[0.08]" />
+        <AfricaDotsIllustration className="absolute -inset-[17%] size-[134%] text-primary-foreground/[0.03]" />
         <svg
           viewBox={`0 0 ${GRID_SIZE} ${GRID_SIZE}`}
           aria-hidden="true"
           focusable="false"
           className="pointer-events-none absolute inset-0 size-full"
         >
-          {/* The orbit the nodes sit on, and a dashed ring framing it. */}
-          <circle
-            cx={CENTRE}
-            cy={CENTRE}
-            r={ORBIT_RADIUS}
-            fill="none"
-            stroke="currentColor"
-            strokeOpacity="0.24"
-            strokeWidth="1.25"
-            className="text-primary-foreground"
-          />
-          <circle
-            cx={CENTRE}
-            cy={CENTRE}
-            r={OUTER_RING_RADIUS}
-            fill="none"
-            stroke="currentColor"
-            strokeOpacity="0.3"
-            strokeWidth="2"
-            strokeDasharray="0.1 9"
-            strokeLinecap="round"
-            className="text-primary-foreground"
-          />
           {solutions.map((solution, solutionIndex) => (
             <path
               key={solution.title}
