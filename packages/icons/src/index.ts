@@ -17,6 +17,7 @@ export {
   ChevronUp as ChevronUpIcon,
   Circle as CircleIcon,
   CircleCheck as SuccessIcon,
+  Earth as LocalContextIcon,
   FlaskConical as LaboratoryIcon,
   GraduationCap as TrainingIcon,
   Handshake as PartnershipIcon,

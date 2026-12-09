@@ -279,41 +279,42 @@ export const HOMEPAGE_APPROACH_CONTENT = {
 
 export const HOMEPAGE_CONDITIONS_CONTENT = {
   identifier: "african-conditions",
-  heading: "Built for African operating conditions",
+  heading: "Built around the realities of African healthcare",
   introduction:
-    "Our platforms are designed from first principles for African operating conditions. These are foundations, not optional features.",
-  carouselLabel: "Operating conditions our products are built for",
+    "Africa deserves healthcare technology that understands its needs, embraces its diversity and supports its ambitions for a healthier future.",
 } as const;
 
-/**
- * The operating conditions from the approved "African infrastructure first"
- * pillar and about copy. Titles and sentences are drafts awaiting approval.
- */
+/** The six features of the "African realities" section, in Figma's order. */
 export const HOMEPAGE_CONDITIONS = [
   {
-    title: "Works offline",
+    title: "Seven solutions. One ecosystem.",
     description:
-      "Offline-first architecture, so products keep working in low-connectivity environments.",
+      "Manage clinical operations, diagnostics, pharmacies, medical procurement and healthcare payments within one connected ecosystem.",
   },
   {
-    title: "Low bandwidth",
+    title: "Care without disconnected workflows",
     description:
-      "Low-bandwidth optimisation is part of the design from the start, not added later.",
+      "Connect the front desk, nurses, doctors and other departments to create a more coordinated patient journey.",
   },
   {
-    title: "SMS and USSD fallback",
+    title: "One branch or many",
     description:
-      "Short message service and unstructured supplementary service data fallback are built into the foundation.",
+      "Manage multiple facilities, organise departments and coordinate teams across different locations from a central organisation account.",
   },
   {
-    title: "Multilingual",
+    title: "The right access for the right people",
     description:
-      "Multilingual support, so teams can work in the languages they use every day.",
+      "Give healthcare professionals access to the information they need through role-based permissions, restricted patient records and access tracking.",
   },
   {
-    title: "From one facility to a continent",
+    title: "Care doesn't stop when the internet does.",
     description:
-      "Products scale from a single-facility deployment to continent-wide rollout.",
+      "Keep essential healthcare operations running even when your internet connection is interrupted, so connectivity issues don't have to stand in the way of patient care.",
+  },
+  {
+    title: "Built with Africa in mind",
+    description:
+      "Technology that understands local healthcare realities, from walk-in patients and paper-based records to HMO arrangements and self-pay patients.",
   },
 ] as const;
 
