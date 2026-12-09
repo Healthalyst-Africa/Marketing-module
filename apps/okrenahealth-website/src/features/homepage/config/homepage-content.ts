@@ -337,3 +337,30 @@ export const HOMEPAGE_CONDITIONS = [
       "Products scale from a single-facility deployment to continent-wide rollout.",
   },
 ] as const;
+
+/**
+ * The figures under the hero, as in Figma. UNCONFIRMED: these are adoption
+ * claims. An accountable company owner must confirm each against the
+ * waitlist before this reaches the live site, or the row must come out.
+ */
+export const HOMEPAGE_STATISTICS_CONTENT = {
+  label: "Okrena Health's waitlist so far",
+  statistics: [
+    { value: "120+", description: "Hospitals & clinics on the waitlist" },
+    { value: "85+", description: "Pharmacies registered" },
+    {
+      value: "60+",
+      description: "Laboratories and diagnostic centres interested",
+    },
+    { value: "45+", description: "Dental practices on the waitlist" },
+  ],
+} as const;
+
+/** The closing band, worded as in Figma. */
+export const HOMEPAGE_CLOSING_CONTENT = {
+  /** Kept as `contact` so existing links to `/#contact` still land here. */
+  identifier: "contact",
+  heading: "For the people who dedicate their lives to care.",
+  description:
+    "We're building better tools to empower healthcare professionals working towards a healthier, more connected Africa.",
+} as const;

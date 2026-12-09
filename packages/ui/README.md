@@ -107,6 +107,10 @@ Dedicated visual components built from the primitives. Private helpers of one co
   `illustration` shows it at 48 px, and its disc turns gold with the signal)
 - `@okrenahealth/ui/components/marketing-check-list` (short phrases, each
   after a green tick: product features, waitlist benefits)
+- `@okrenahealth/ui/components/marketing-statistics` (a row of headline
+  figures, such as the waitlist numbers under the hero)
+- `@okrenahealth/ui/components/marketing-newsletter-form` (a one-field
+  email sign-up with the shared form contract, such as the footer's)
 - `@okrenahealth/ui/components/marketing-solutions-orbit` (solutions in a
   ring round a hub, joined by gold threads over a dotted map of Africa, for a
   dark brand panel; a two-column grid on phones; each node is a link)

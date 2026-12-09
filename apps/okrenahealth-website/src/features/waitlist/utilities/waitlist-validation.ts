@@ -31,6 +31,49 @@ export type WaitlistValidationResult =
       fieldErrors: Partial<Record<WaitlistFieldName, string>>;
     };
 
+const FOOTER_NEWSLETTER_SOURCE = "footer-newsletter";
+
+function validateEmail(email: string): string | undefined {
+  if (email === "") {
+    return requiredMessage("email");
+  }
+
+  if (
+    email.length > WAITLIST_FIELD_LIMITS.email.maximum ||
+    !EMAIL_ADDRESS_PATTERN.test(email)
+  ) {
+    return "Enter an email address like name@example.com.";
+  }
+
+  return undefined;
+}
+
+/**
+ * The footer's newsletter field: an email address alone, which asks for
+ * product updates by being submitted.
+ */
+function validateNewsletterSubmission(email: string): WaitlistValidationResult {
+  const emailError = validateEmail(email);
+
+  if (emailError) {
+    return { outcome: "rejected", fieldErrors: { email: emailError } };
+  }
+
+  return {
+    outcome: "accepted",
+    signup: {
+      source: FOOTER_NEWSLETTER_SOURCE,
+      fullName: "",
+      email,
+      organizationName: "",
+      organizationType: "",
+      phoneNumber: "",
+      productsOfInterest: [],
+      wantsProductUpdates: true,
+    },
+  };
+}
+
 function requiredMessage(fieldName: WaitlistFieldName): string {
   const field = WAITLIST_FIELDS.find(
     (candidate) => candidate.name === fieldName
@@ -39,7 +82,8 @@ function requiredMessage(fieldName: WaitlistFieldName): string {
 }
 
 /**
- * Validates and normalises a waitlist submission. Unknown keys are ignored
+ * Validates and normalises a waitlist submission, from the form or, when
+ * `source` is "footer-newsletter", the footer's email field. Unknown keys are ignored
  * and values are trimmed. Products arrive as one comma-separated value, the
  * way the shared form sends a checkbox group. Messages are written for the
  * visitor. The server is the authority; the browser only mirrors these rules.
@@ -50,6 +94,10 @@ export function validateWaitlistSubmission(
   const read = (fieldName: WaitlistFieldName) =>
     (submittedValues[fieldName] ?? "").trim();
   const fieldErrors: Partial<Record<WaitlistFieldName, string>> = {};
+
+  if ((submittedValues["source"] ?? "").trim() === FOOTER_NEWSLETTER_SOURCE) {
+    return validateNewsletterSubmission(read("email"));
+  }
 
   const fullName = read("fullName").replace(/\s+/g, " ");
   if (fullName === "") {
@@ -64,13 +112,9 @@ export function validateWaitlistSubmission(
   }
 
   const email = read("email");
-  if (email === "") {
-    fieldErrors.email = requiredMessage("email");
-  } else if (
-    email.length > WAITLIST_FIELD_LIMITS.email.maximum ||
-    !EMAIL_ADDRESS_PATTERN.test(email)
-  ) {
-    fieldErrors.email = "Enter an email address like name@example.com.";
+  const emailError = validateEmail(email);
+  if (emailError) {
+    fieldErrors.email = emailError;
   }
 
   const organizationName = read("organizationName").replace(/\s+/g, " ");
