@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import {
   DentalIcon,
+  HealthcareWalletIcon,
   ImagingIcon,
   LaboratoryIcon,
+  PatientAppIcon,
   PharmacyIcon,
   SchedulingIcon,
   SupplyIcon,
@@ -16,4 +18,6 @@ export const PRODUCT_ICONS_BY_NAME: Readonly<Record<string, ReactNode>> = {
   DentaFlow: <DentalIcon />,
   ImagingHub: <ImagingIcon />,
   MedSupply: <SupplyIcon />,
+  OkrenaWallet: <HealthcareWalletIcon />,
+  "My Okrena": <PatientAppIcon />,
 };

@@ -256,6 +256,8 @@ export const HOMEPAGE_PRODUCT_SUITE_CONTENT = {
     "ImagingHub",
     "LabConnect",
     "MedSupply",
+    "OkrenaWallet",
+    "My Okrena",
   ],
 } as const;
 
