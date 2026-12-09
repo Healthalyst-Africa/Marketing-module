@@ -1,5 +1,3 @@
-import { SOLUTION_GROUPS } from "~/shared/products/config/solution-groups";
-
 /**
  * Copy for the rebuilt homepage (`docs/website-refactor-plan.md`). Section
  * headings, ledes and labels are drafts awaiting approval; the facts come
@@ -220,6 +218,15 @@ export const HOMEPAGE_HERO_CONTENT = {
   },
 } as const;
 
+/**
+ * The logo wall after the hero, shown only with approved organisations. The
+ * heading is a draft: it claims no more than that these organisations work
+ * with the company, which their agreement confirms.
+ */
+export const HOMEPAGE_TRUSTED_BY_CONTENT = {
+  heading: "Healthcare organisations working with Okrena Health",
+} as const;
+
 export const HOMEPAGE_BUILT_FOR_LABEL =
   "Built for the institutions that deliver care";
 
@@ -230,16 +237,27 @@ export const HOMEPAGE_BENEFITS_CONTENT = {
     "Four commitments shape every product we build and every institution we work with.",
 } as const;
 
+/**
+ * The product cards, worded as in the Figma design. Figma also has a
+ * payments product; it is left out until it is approved, and the
+ * introduction leaves payments out with it.
+ */
 export const HOMEPAGE_PRODUCT_SUITE_CONTENT = {
   identifier: "products",
-  heading: "Our product suite",
+  heading: "Better tools for every part of healthcare.",
   introduction:
-    "Six products, grouped by the work they support. Each one is built for its own kind of institution.",
-  groupsLabel: "Product groups",
+    "From managing patients and delivering diagnostics to sourcing medical supplies, our solutions work together to make healthcare simpler and more connected.",
+  listLabel: "Products",
+  /** The cards in the Figma design's order. */
+  productOrder: [
+    "HealthSchedule",
+    "DentaFlow",
+    "PharmaDesk",
+    "ImagingHub",
+    "LabConnect",
+    "MedSupply",
+  ],
 } as const;
-
-/** Product groups by need; shared with the Solutions menu. */
-export const HOMEPAGE_PRODUCT_GROUPS = SOLUTION_GROUPS;
 
 export const HOMEPAGE_ECOSYSTEM_CONTENT = {
   identifier: "ecosystem",

@@ -116,8 +116,8 @@ const SAMPLE_AUDIENCES = [
 
 const SAMPLE_PRODUCTS = PRODUCTS.map((product) => ({
   name: product.name,
-  summary: product.description,
-  features: product.capabilities.slice(0, 4),
+  summary: product.cardSummary,
+  features: product.keyFeatures,
   image: (
     <Image
       src={PRODUCT_PHOTOGRAPHS_BY_NAME[product.name] ?? ""}

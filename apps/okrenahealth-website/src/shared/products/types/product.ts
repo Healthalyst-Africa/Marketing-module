@@ -11,6 +11,10 @@ export interface Product {
   /** Human-readable list of the institution types this product serves. */
   builtFor: string;
   capabilities: string[];
+  /** The paragraph on the product's homepage card, worded as in Figma. */
+  cardSummary: string;
+  /** The card's "Key Features:" list, worded as in Figma: four phrases. */
+  keyFeatures: string[];
 }
 
 /** An institution type listed in the Contact section. */

@@ -4,6 +4,14 @@ export const PRODUCTS: Product[] = [
   {
     number: "01",
     name: "HealthSchedule",
+    cardSummary:
+      "Take control of your everyday healthcare operations. Manage patient records, coordinate appointments, streamline clinical workflows and simplify billing, all in one place. Give your team more time to focus on what matters most: delivering quality care.",
+    keyFeatures: [
+      "Patient registration and electronic medical records",
+      "Appointment scheduling, queues and triage",
+      "Clinical workflows and referrals",
+      "Billing, payments and HMO management",
+    ],
     category: "Scheduling & Patient Flow",
     tagline: "Scheduling & patient flow",
     headline: "The scheduling layer for hospitals and clinics",
@@ -25,6 +33,14 @@ export const PRODUCTS: Product[] = [
   {
     number: "02",
     name: "LabConnect",
+    cardSummary:
+      "Keep your laboratory running smoothly with organised test requests, efficient sample tracking and streamlined result reporting. Help healthcare providers get the answers they need to make timely, informed decisions about patient care.",
+    keyFeatures: [
+      "Laboratory test request management",
+      "Sample collection and tracking",
+      "Quality control and result validation",
+      "Laboratory results and reporting",
+    ],
     category: "Laboratory & Diagnostics",
     tagline: "Laboratory & diagnostics",
     headline: "End-to-end digital workflow for diagnostic laboratories",
@@ -45,6 +61,14 @@ export const PRODUCTS: Product[] = [
   {
     number: "03",
     name: "PharmaDesk",
+    cardSummary:
+      "Stay on top of your stock, keep prescriptions organised and simplify medication dispensing. Spend less time managing your pharmacy and more time helping people get the medication and care they need.",
+    keyFeatures: [
+      "Medication inventory and stock control",
+      "Prescription verification",
+      "Medication dispensing",
+      "Batch and expiry tracking",
+    ],
     category: "Pharmacy & Dispensing",
     tagline: "Pharmacy & dispensing",
     headline: "Digital pharmacy operations from prescription to dispensing",
@@ -65,6 +89,14 @@ export const PRODUCTS: Product[] = [
   {
     number: "04",
     name: "DentaFlow",
+    cardSummary:
+      "Give your patients more reasons to smile. Bring patient records, dental appointments and treatment workflows together, making everyday tasks easier for your team and every visit a better experience for your patients.",
+    keyFeatures: [
+      "Digital dental records",
+      "Dental treatment planning",
+      "Specialty treatment templates",
+      "Dental procedure workflows",
+    ],
     category: "Dental Practice Management",
     tagline: "Dental practice management",
     headline: "Scheduling and clinical management built for dentistry",
@@ -85,6 +117,14 @@ export const PRODUCTS: Product[] = [
   {
     number: "05",
     name: "ImagingHub",
+    cardSummary:
+      "Make every step from imaging requests to diagnostic reports easier to manage. Keep patient information organised, coordinate imaging appointments and help healthcare professionals get the information they need to make informed decisions.",
+    keyFeatures: [
+      "Imaging requests and referrals",
+      "Diagnostic examination scheduling",
+      "Radiology reporting",
+      "Diagnostic results management",
+    ],
     category: "Radiology & Imaging",
     tagline: "Radiology & imaging",
     headline: "Digital referral and reporting platform for imaging centres",
@@ -105,6 +145,14 @@ export const PRODUCTS: Product[] = [
   {
     number: "06",
     name: "MedSupply",
+    cardSummary:
+      "Get the medical supplies you need without the complexities of traditional procurement. Discover suppliers, source medical essentials, manage orders and keep your facility stocked with the resources it needs to deliver uninterrupted care.",
+    keyFeatures: [
+      "Medical supplies marketplace",
+      "Supplier discovery and sourcing",
+      "Procurement and order management",
+      "Order tracking and fulfilment",
+    ],
     category: "Equipment & Supply Procurement",
     tagline: "Equipment & supply procurement",
     headline: "Digital procurement for medical equipment and supplies",
