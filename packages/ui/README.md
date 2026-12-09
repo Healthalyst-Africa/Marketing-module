@@ -105,6 +105,9 @@ Dedicated visual components built from the primitives. Private helpers of one co
   linked destinations, with a looping signal and a pause control; server
   markup with the client layer `marketing-hub-diagram-motion`; a node with an
   `illustration` shows it at 48 px, and its disc turns gold with the signal)
+- `@okrenahealth/ui/components/marketing-solutions-orbit` (solutions in a
+  ring round a hub, joined by gold threads over a dotted map of Africa, for a
+  dark brand panel; a two-column grid on phones; each node is a link)
 - `@okrenahealth/ui/components/marketing-location-map` (an address card beside
   an embedded map, loaded lazily)
 - `@okrenahealth/ui/components/marketing-job-list` (open roles as a job board:
@@ -144,6 +147,8 @@ Dedicated visual components built from the primitives. Private helpers of one co
 Decorative SVG artwork, hidden from assistive technology. Use these as focal or background pictures, never as interface icons.
 
 - `@okrenahealth/ui/illustrations/contour-pattern-illustration`
+- `@okrenahealth/ui/illustrations/africa-dots-illustration` (a dotted map of
+  Africa in the current text colour, for backgrounds)
 - `@okrenahealth/ui/illustrations/radiant-arcs-illustration` (faint
   concentric arcs rising from below a brand field, in the current text
   colour; the homepage hero's `decoration`)

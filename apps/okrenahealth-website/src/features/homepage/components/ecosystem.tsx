@@ -1,43 +1,31 @@
-import Link from "next/link";
 import { MarketingContentSection } from "@okrenahealth/ui/components/marketing-content-section";
-import { MarketingHubDiagram } from "@okrenahealth/ui/components/marketing-hub-diagram";
-import { OkrenaHealthLogo } from "~/components/ui/okrena-health-brand";
-import { PRODUCT_ICONS_BY_NAME } from "~/shared/products/config/product-icons";
-import { PRODUCT_ILLUSTRATIONS_BY_NAME } from "~/shared/products/config/product-illustrations";
+import { MarketingSolutionsOrbit } from "@okrenahealth/ui/components/marketing-solutions-orbit";
+import { OkrenaHealthMark } from "~/components/ui/okrena-health-brand";
 import { HOMEPAGE_ECOSYSTEM_CONTENT } from "~/features/homepage/config/homepage-content";
-import { PRODUCTS } from "~/shared/products/config/products";
-import { createContactDestination } from "~/shared/contact/utilities/create-contact-destination";
+import { PRODUCT_ICONS_BY_NAME } from "~/shared/products/config/product-icons";
+import { ProductCardLink } from "~/shared/products/components/product-card-link";
 
-/**
- * The current diagram has six fixed positions, so it shows the first six
- * products. Revamp step 9 rebuilds it as Figma's "Eight Solutions, One
- * System" with every product.
- */
-const DIAGRAM_PRODUCTS = PRODUCTS.slice(0, 6);
-
+/** "Eight Solutions, One System.": every product round the logo. */
 export default function Ecosystem() {
   return (
     <MarketingContentSection
       identifier={HOMEPAGE_ECOSYSTEM_CONTENT.identifier}
+      tone="brand"
       alignment="center"
       heading={HOMEPAGE_ECOSYSTEM_CONTENT.heading}
       introduction={<p>{HOMEPAGE_ECOSYSTEM_CONTENT.introduction}</p>}
     >
-      <MarketingHubDiagram
-        hub={<OkrenaHealthLogo variant="mark" size="hub" />}
-        listLabel={HOMEPAGE_ECOSYSTEM_CONTENT.listLabel}
-        nodes={DIAGRAM_PRODUCTS.map((product) => ({
-          title: product.name,
-          detail: product.tagline,
-          icon: PRODUCT_ICONS_BY_NAME[product.name],
-          illustration: PRODUCT_ILLUSTRATIONS_BY_NAME[product.name],
-          accessibleSuffix: `: enquire about ${product.name}`,
-          link: <Link href={createContactDestination(product.name)} />,
-        }))}
+      <MarketingSolutionsOrbit
+        hub={<OkrenaHealthMark />}
+        label={HOMEPAGE_ECOSYSTEM_CONTENT.listLabel}
+        solutions={HOMEPAGE_ECOSYSTEM_CONTENT.productOrder.map(
+          (productName) => ({
+            title: productName,
+            icon: PRODUCT_ICONS_BY_NAME[productName],
+            link: <ProductCardLink productName={productName} />,
+          })
+        )}
       />
-      <p className="mx-auto mt-10 max-w-[60ch] lg:mt-4 text-center text-base leading-relaxed text-muted-foreground md:text-[17px]">
-        {HOMEPAGE_ECOSYSTEM_CONTENT.example}
-      </p>
     </MarketingContentSection>
   );
 }

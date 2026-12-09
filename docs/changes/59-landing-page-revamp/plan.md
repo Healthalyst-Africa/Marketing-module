@@ -154,8 +154,11 @@ at 1440 × 900 and 375 × 812 with no console errors and no sideways scroll at
    each product card has an anchor (`#product-<name>`), and the audience
    cards, footer and Solutions menu link to it. Their old "select a product"
    step stopped working when step 6 replaced the tabs with the stack.
-9. **Hub panel** — proof: seven products around the logo; the diagram has a
-   text alternative listing them.
+9. **Hub panel** — proof: eight products around the logo; the diagram has a
+   text alternative listing them. Built as a new `MarketingSolutionsOrbit`
+   (the About page keeps `MarketingHubDiagram`), with a dotted Africa
+   drawn for the background; on phones the products become a two-column
+   grid. Each node opens its product card.
 10. **Waitlist** — first the table: a person applies `db/waitlist-signups.sql`
     to the database in `DATABASE_URL` before the pull request merges. Proof:
     requests to the local route return `saved` 201 (row stored, email sent to
