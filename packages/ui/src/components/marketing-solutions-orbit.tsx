@@ -125,7 +125,7 @@ export function MarketingSolutionsOrbit({
           aria-hidden="true"
           className="pointer-events-none absolute inset-[18%] rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.07)_0%,transparent_70%)]"
         />
-        <AfricaDotsIllustration className="absolute -inset-[17%] size-[134%] text-primary-foreground/[0.03]" />
+        <AfricaDotsIllustration className="absolute -inset-[17%] size-[134%] translate-y-[8%] text-primary-foreground/[0.03]" />
         <svg
           viewBox={`0 0 ${GRID_SIZE} ${GRID_SIZE}`}
           aria-hidden="true"
