@@ -25,6 +25,8 @@ const CENTRE = GRID_SIZE / 2;
 const ORBIT_RADIUS = 212;
 const HUB_RADIUS = 78;
 const NODE_RADIUS = 50;
+/** A faint dashed ring outside the nodes, framing the drawing. */
+const OUTER_RING_RADIUS = 284;
 /** How far each connector bows to the side, as a share of its length. */
 const CONNECTOR_BOW = 0.18;
 
@@ -131,6 +133,29 @@ export function MarketingSolutionsOrbit({
           focusable="false"
           className="pointer-events-none absolute inset-0 size-full"
         >
+          {/* The orbit the nodes sit on, and a dashed ring framing it. */}
+          <circle
+            cx={CENTRE}
+            cy={CENTRE}
+            r={ORBIT_RADIUS}
+            fill="none"
+            stroke="currentColor"
+            strokeOpacity="0.24"
+            strokeWidth="1.25"
+            className="text-primary-foreground"
+          />
+          <circle
+            cx={CENTRE}
+            cy={CENTRE}
+            r={OUTER_RING_RADIUS}
+            fill="none"
+            stroke="currentColor"
+            strokeOpacity="0.3"
+            strokeWidth="2"
+            strokeDasharray="0.1 9"
+            strokeLinecap="round"
+            className="text-primary-foreground"
+          />
           {solutions.map((solution, solutionIndex) => (
             <path
               key={solution.title}
