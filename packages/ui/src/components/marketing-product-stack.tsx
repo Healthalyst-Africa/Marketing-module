@@ -7,6 +7,7 @@ import {
 import { ArrowRightIcon, CapabilityIcon } from "@okrenahealth/icons";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
 import { cn } from "@okrenahealth/ui/lib/utilities";
+import { CrossPatternIllustration } from "@okrenahealth/ui/illustrations/cross-pattern-illustration";
 
 /** One product as a card: photo, name, summary, features and a link. */
 export interface MarketingProduct {
@@ -43,7 +44,9 @@ function MarketingProductCard({
       <div className="relative aspect-[4/3] bg-accent-subtle sm:aspect-[16/9] lg:aspect-auto [&>img]:absolute [&>img]:inset-0 [&>img]:size-full [&>img]:object-cover">
         {product.image}
       </div>
-      <div className="flex flex-col bg-secondary p-6 sm:p-8 lg:p-10">
+      <div className="relative isolate flex flex-col overflow-hidden bg-secondary p-6 sm:p-8 lg:p-10">
+        {/* The closing band's faint crosses, in the brand green, behind the text. */}
+        <CrossPatternIllustration className="-z-10 text-primary" />
         <h3 className="font-sans text-card-title font-semibold tracking-[-0.01em] text-ink">
           {product.name}
         </h3>
