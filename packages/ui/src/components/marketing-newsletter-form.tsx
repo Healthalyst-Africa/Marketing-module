@@ -158,7 +158,7 @@ export function MarketingNewsletterForm({
               aria-describedby={
                 state.kind === "failed" ? messageIdentifier : undefined
               }
-              className="sm:max-w-[16rem]"
+              className="sm:flex-1"
             />
             <ActionButton
               type="submit"

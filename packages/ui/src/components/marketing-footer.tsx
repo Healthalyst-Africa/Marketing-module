@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { MarketingContainer } from "@okrenahealth/ui/components/marketing-section";
+import { FooterWordmark } from "./marketing-footer/footer-wordmark";
 
 /**
  * The site footer: brand, description and an optional sign-up on the left,
  * link groups on the right, a centred copyright line, and an optional large
- * wordmark that runs off the bottom edge.
+ * wordmark that runs off the bottom edge, whose letters rise into view.
  */
 export function MarketingFooter({
   brand,
@@ -51,14 +52,7 @@ export function MarketingFooter({
           {copyright}
         </p>
       </MarketingContainer>
-      {wordmark && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none mt-6 h-[0.62em] select-none overflow-hidden whitespace-nowrap text-center font-serif text-[clamp(3rem,13.5vw,13.5rem)] leading-none tracking-[-0.03em] text-primary/[0.14]"
-        >
-          {wordmark}
-        </div>
-      )}
+      {wordmark && <FooterWordmark wordmark={wordmark} />}
     </footer>
   );
 }
