@@ -13,9 +13,9 @@ const MAXIMUM_STORAGE_ATTEMPTS =
 
 /*
  * One row per email address, whatever its case. A repeat sign-up changes
- * nothing, unless it asks for updates the first did not: then that consent
- * and its time are recorded. `inserted` tells a new row from that update;
- * no row means nothing changed.
+ * nothing, consent included: an unauthenticated request must not change
+ * what an existing entry agreed to. Recording later consent needs a
+ * confirmation link sent to the address first.
  */
 const INSERT_WAITLIST_SIGNUP_STATEMENT = `
   INSERT INTO waitlist_signups (
@@ -40,17 +40,14 @@ const INSERT_WAITLIST_SIGNUP_STATEMENT = `
     $8::boolean,
     CASE WHEN $8::boolean THEN now() ELSE NULL END
   )
-  ON CONFLICT ((lower(email_address))) DO UPDATE
-    SET wants_product_updates = true,
-        updates_consented_at = now()
-    WHERE $8::boolean AND NOT waitlist_signups.wants_product_updates
-  RETURNING (xmax = 0) AS inserted
+  ON CONFLICT ((lower(email_address))) DO NOTHING
+  RETURNING signup_id
 `;
 
 /** Outcome of writing one sign-up. */
 export type WaitlistStorageOutcome =
   | { outcome: "stored" }
-  /** Already on the list; consent to updates may just have been added. */
+  /** Already on the list; nothing was changed. */
   | { outcome: "alreadyOnList" };
 
 /**
@@ -122,7 +119,7 @@ export async function storeWaitlistSignup(
         signupParameters
       );
 
-      return insertedRows[0]?.["inserted"] === true
+      return insertedRows.length > 0
         ? { outcome: "stored" }
         : { outcome: "alreadyOnList" };
     } catch (error: unknown) {

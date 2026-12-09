@@ -255,7 +255,8 @@ with its pull request, never into the repository.
   is still on the contact page.
 - The newsletter posts to `/api/waitlist` with `source` "footer-newsletter"
   and is stored as a waitlist row with updates ticked. A repeat sign-up
-  that asks for updates records that consent; otherwise nothing changes.
+  changes nothing, consent included (security review): recording later
+  consent for an existing entry needs a confirmation link first.
 - Hero figures (120+, 85+, 60+, 45+) from Figma are shown under the hero
   and marked UNCONFIRMED in `homepage-content.ts`: an accountable owner
   must confirm them before `main`, or they come out.
