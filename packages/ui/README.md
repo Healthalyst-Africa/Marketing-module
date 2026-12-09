@@ -105,6 +105,8 @@ Dedicated visual components built from the primitives. Private helpers of one co
   linked destinations, with a looping signal and a pause control; server
   markup with the client layer `marketing-hub-diagram-motion`; a node with an
   `illustration` shows it at 48 px, and its disc turns gold with the signal)
+- `@okrenahealth/ui/components/marketing-check-list` (short phrases, each
+  after a green tick: product features, waitlist benefits)
 - `@okrenahealth/ui/components/marketing-solutions-orbit` (solutions in a
   ring round a hub, joined by gold threads over a dotted map of Africa, for a
   dark brand panel; each solution shows its GitLab-style illustration on a

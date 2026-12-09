@@ -167,6 +167,15 @@ at 1440 × 900 and 375 × 812 with no console errors and no sideways scroll at
     `saved` with no row, repeated posts `throttled` 429, and with the database
     address broken `unavailable` 503. In the browser: every form state in the
     specification, focus to the first error and to the confirmation.
+    As built: the form reuses `MarketingEnquiryForm` (new `headingLevel` and
+    `fullWidthSubmit` options; an "already on the list" message from the
+    server replaces the success text, for later use). Departure from the
+    spec, after a security review: a repeat sign-up answers `saved` like a
+    new one and gets no second email, so the form cannot be used to check
+    whether an address is on the list; the confirmation greets "Hello," and
+    repeats nothing the visitor typed. Products listed are the
+    site's eight. The table also takes footer newsletter rows (no name or
+    organisation) for step 11.
 11. **Closing band and footer** — the section order and the deletions below
     were done early, at the owner's request (2026-12-09), before steps 9 and
     10; the closing band and footer remain. Also deleted then: the shared
