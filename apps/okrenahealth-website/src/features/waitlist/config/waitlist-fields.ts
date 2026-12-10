@@ -18,7 +18,7 @@ export const WAITLIST_ORGANIZATION_TYPES = [
 ] as const;
 
 /**
- * The products to tick, in Figma's order: two columns, read across. My
+ * The products to tick, in Figma's order, read across three columns. My
  * Okrena, the patient app, is left out at the owner's request.
  */
 const WAITLIST_PRODUCT_ORDER = [
@@ -100,7 +100,7 @@ export const WAITLIST_FIELDS: readonly WaitlistField[] = [
     name: "productsOfInterest",
     kind: "checkboxGroup",
     label: "Which of our products are you interested in?",
-    columns: 2,
+    columns: 3,
     options: WAITLIST_PRODUCT_ORDER.map((productName) => ({
       value: productName,
       label: productName,
