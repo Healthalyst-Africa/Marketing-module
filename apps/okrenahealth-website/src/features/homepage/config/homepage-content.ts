@@ -23,8 +23,6 @@ export const HOMEPAGE_HERO_CONTENT = {
    */
   productScreens: {
     aspectRatio: 1200 / 551,
-    /** Kept centred on phones: the overview's middle. */
-    focus: 0.5,
     label:
       "HealthSchedule at work: the day's overview, a patient being registered at the front desk, vital signs recorded with a triage band, the vital-signs queue, bills waiting to be paid, and bookable calendars.",
     screens: [

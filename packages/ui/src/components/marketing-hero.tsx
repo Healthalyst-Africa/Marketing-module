@@ -3,15 +3,12 @@ import { MarketingContainer } from "@okrenahealth/ui/components/marketing-sectio
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
- * The picture's width: the container's, up to 1248 px, but never under
- * 672 px, so on phones it stays legible and is cropped at both sides (the
- * section clips it). It is centred while it fits; below 712 px (672 px plus
- * the page margins) the point at `mediaFocus` is centred instead. The spacer
- * below the field shares these classes: inside each, the overhang is a
- * percentage, which is measured against this width.
+ * The picture's width: the container's, up to 1248 px, centred. On phones it
+ * scales down with the screen so the whole picture shows. The spacer below
+ * the field shares these classes: inside each, the overhang is a percentage,
+ * which is measured against this width.
  */
-const MEDIA_WIDTH_CLASSES =
-  "ml-[50%] w-full min-w-[42rem] max-w-[78rem] -translate-x-1/2 max-[711px]:translate-x-[calc(var(--hero-media-focus)*-100%)]";
+const MEDIA_WIDTH_CLASSES = "ml-[50%] w-full max-w-[78rem] -translate-x-1/2";
 
 /**
  * A centred hero on a brand field: the page's one `h1`, a lede, the actions,
@@ -27,8 +24,6 @@ const MEDIA_WIDTH_CLASSES =
  * `media` fills a box of `mediaAspectRatio` (width over height), such as a
  * Next.js `Image` with `fill` or `MarketingFloatingScreens`. `mediaOverhang` is the share
  * of its height that hangs below the field: 0 keeps it inside, 0.5 halves it.
- * `mediaFocus` is the point across the picture, from 0 (left) to 1 (right),
- * kept in the middle of the screen where the picture is cropped on phones.
  */
 export function MarketingHero({
   identifier,
@@ -38,7 +33,6 @@ export function MarketingHero({
   media,
   mediaAspectRatio,
   mediaOverhang = 0.4,
-  mediaFocus = 0.5,
   decoration,
   fieldClassName,
   className,
@@ -50,7 +44,6 @@ export function MarketingHero({
   media?: ReactNode;
   mediaAspectRatio?: number;
   mediaOverhang?: number;
-  mediaFocus?: number;
   decoration?: ReactNode;
   fieldClassName: string;
   className?: string;
@@ -65,7 +58,6 @@ export function MarketingHero({
     media && mediaAspectRatio
       ? ({
           "--hero-media-overhang": `${(mediaOverhang / mediaAspectRatio) * 100}%`,
-          "--hero-media-focus": mediaFocus,
         } as CSSProperties)
       : undefined;
 
