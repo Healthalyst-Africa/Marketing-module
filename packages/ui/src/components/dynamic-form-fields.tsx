@@ -70,7 +70,7 @@ function describedByIdentifiers(
 }
 
 const CHOICE_ROW_CLASSES =
-  "flex min-h-11 cursor-pointer items-center gap-3 text-body leading-snug text-foreground has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60";
+  "flex min-h-11 cursor-pointer items-center gap-3 text-small leading-snug text-foreground has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60";
 
 /** A group of checkboxes inside its own fieldset, the field label as legend. */
 function CheckboxGroupFormField({
@@ -116,7 +116,11 @@ function CheckboxGroupFormField({
         </FieldDescription>
       )}
       <div
-        className={cn("grid gap-x-6", field.columns === 2 && "sm:grid-cols-2")}
+        className={cn(
+          "grid gap-x-6",
+          field.columns === 2 && "sm:grid-cols-2",
+          field.columns === 3 && "grid-cols-2 sm:grid-cols-3"
+        )}
       >
         {field.options.map((option) => {
           const optionIdentifier = `${controlIdentifier}-${option.value}`;

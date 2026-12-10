@@ -60,7 +60,6 @@ export default function Hero() {
       }
       mediaAspectRatio={productScreens.aspectRatio}
       mediaOverhang={0.4}
-      mediaFocus={productScreens.focus}
       media={
         <MarketingFloatingScreens
           aspectRatio={productScreens.aspectRatio}
