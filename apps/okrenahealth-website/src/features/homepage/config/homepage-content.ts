@@ -374,3 +374,8 @@ export const HOMEPAGE_CLOSING_CONTENT = {
   description:
     "We're building better tools to empower healthcare professionals working towards a healthier, more connected Africa.",
 } as const;
+
+export const HOMEPAGE_FAQ_CONTENT = {
+  heading: "Frequently asked questions",
+  introduction: "Answers to the questions institutions ask us most often.",
+} as const;

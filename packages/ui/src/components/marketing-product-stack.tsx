@@ -55,9 +55,6 @@ function MarketingProductCard({
         isLast ? "shadow-raised" : "shadow-stacked"
       )}
     >
-      <div className="relative aspect-[4/3] bg-accent-subtle sm:aspect-[16/9] lg:aspect-auto [&>img]:absolute [&>img]:inset-0 [&>img]:size-full [&>img]:object-cover">
-        {product.image}
-      </div>
       <div className="relative isolate flex flex-col overflow-hidden bg-secondary p-6 sm:p-8 lg:p-10">
         {/* The closing band's faint crosses, in the brand green, behind the text. */}
         <CrossPatternIllustration className="-z-10 text-primary" />
@@ -87,6 +84,13 @@ function MarketingProductCard({
             })}
           </ActionLink>
         </div>
+      </div>
+      {/*
+        The photograph follows the text, so on phones the name, features and
+        Explore button come first. From laptops up it moves to the left.
+      */}
+      <div className="relative aspect-[4/3] bg-accent-subtle sm:aspect-[16/9] lg:order-first lg:aspect-auto [&>img]:absolute [&>img]:inset-0 [&>img]:size-full [&>img]:object-cover">
+        {product.image}
       </div>
     </article>
   );

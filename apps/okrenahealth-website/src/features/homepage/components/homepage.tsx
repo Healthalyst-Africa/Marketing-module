@@ -1,5 +1,6 @@
 import BuiltFor from "~/features/homepage/components/built-for";
 import Ecosystem from "~/features/homepage/components/ecosystem";
+import FAQ from "~/features/homepage/components/faq";
 import Hero from "~/features/homepage/components/hero";
 import HeroStatistics from "~/features/homepage/components/hero-statistics";
 import ProductSuite from "~/features/homepage/components/product-suite";
@@ -21,6 +22,7 @@ export default function Homepage() {
       <BuiltFor />
       <Ecosystem />
       <WaitlistSection />
+      <FAQ />
       <HomepageClosingCall />
     </>
   );
