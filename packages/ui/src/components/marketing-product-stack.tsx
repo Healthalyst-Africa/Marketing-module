@@ -76,7 +76,7 @@ function MarketingProductCard({
           className="mt-3"
         />
         <div className="mt-8 lg:mt-auto lg:pt-8">
-          <ActionLink variant="default">
+          <ActionLink variant="default" className="w-full sm:w-auto">
             {cloneElement(product.exploreLink, {
               children: (
                 <>
