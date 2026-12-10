@@ -141,8 +141,8 @@ export function MarketingNavigation({
   secondaryAction?: ReactElement;
   /**
    * An optional `tel:` link whose text is the number. It sits before the
-   * actions with the Nigerian flag and a phone icon; on phones only the icons
-   * show, and the number stays its accessible name.
+   * actions with the Nigerian flag and a phone icon from tablets up. On
+   * phones it is left out of the bar and shown in the menu instead.
    */
   phoneLink?: ReactElement<{ className?: string; children?: ReactNode }>;
   tone?: MarketingNavigationTone;
@@ -288,7 +288,7 @@ export function MarketingNavigation({
           {phoneLink &&
             cloneElement(phoneLink, {
               className: cn(
-                "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-0 text-[15px] font-semibold tracking-[-0.01em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none md:px-2",
+                "hidden min-h-11 min-w-11 md:inline-flex items-center justify-center gap-2 rounded-full px-0 text-[15px] font-semibold tracking-[-0.01em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none md:px-2",
                 isInverse ? "hover:bg-white/10" : "hover:bg-secondary",
                 phoneLink.props.className
               ),
