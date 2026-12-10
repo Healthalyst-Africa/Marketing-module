@@ -84,18 +84,21 @@ export function MarketingHero({
             {decoration}
           </div>
         )}
-        {/* The field ends in a sweep, low on the left and rising to the
-            right, in the page colour, behind the picture. It reaches a pixel
-            past the field so no hairline of the field shows beneath it. */}
+        {/* The field ends in a sweep, in the page colour, behind the
+            picture: it dips just past the left edge, then rises in one long
+            curve to the right, as on bamboohr.com's hero (traced from it).
+            Its height is a fixed share of the width, so the curve keeps its
+            shape at every size. It reaches a pixel past the field so no
+            hairline of the field shows beneath it. */}
         <svg
           aria-hidden="true"
           focusable="false"
-          viewBox="0 0 1440 200"
+          viewBox="0 0 1440 190"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-x-0 -bottom-px -z-10 h-[clamp(4rem,11vw,10rem)] w-full text-background"
+          className="pointer-events-none absolute inset-x-0 -bottom-px -z-10 aspect-[1440/190] w-full text-background"
         >
           <path
-            d="M0 200V172C260 190 540 184 810 146C1050 112 1270 58 1440 0V200Z"
+            d="M0 190V178C16 179.5 64 185.6 96 187C128 188.4 160 188 192 186.5C224 185 256 181.6 288 178C320 174.4 352 170 384 165C416 160 448 154.1 480 148C512 141.9 544 135.3 576 128.5C608 121.8 640 114.4 672 107.5C704 100.6 736 93.5 768 87C800 80.5 832 74.4 864 68.5C896 62.6 928 57 960 51.5C992 46 1024 40.5 1056 35.5C1088 30.5 1120 25.5 1152 21.5C1184 17.5 1216 14.3 1248 11.5C1280 8.8 1312 6.7 1344 5C1376 3.3 1424 2.1 1440 1.5V190Z"
             fill="currentColor"
           />
         </svg>
