@@ -253,11 +253,11 @@ export function MarketingEnquiryForm({
           <PanelHeading
             ref={confirmationReference}
             tabIndex={-1}
-            className="text-2xl font-serif font-normal tracking-[-0.01em] text-foreground focus:outline-none"
+            className="font-serif text-card-title font-normal text-foreground focus:outline-none"
           >
             {successHeading}
           </PanelHeading>
-          <p className="max-w-[48ch] text-base font-normal leading-relaxed text-muted-foreground">
+          <p className="max-w-[48ch] text-body font-normal text-muted-foreground">
             {sentMessage}
           </p>
           <ActionButton
@@ -278,12 +278,12 @@ export function MarketingEnquiryForm({
     <Card id={identifier} className={PANEL_LAYOUT_CLASS_NAME}>
       <PanelHeading
         id="enquiry-form-heading"
-        className="text-2xl font-serif font-normal tracking-[-0.01em] text-foreground md:text-[28px]"
+        className="font-serif text-card-title font-normal text-foreground"
       >
         {heading}
       </PanelHeading>
       {description && (
-        <p className="mt-2 text-base font-normal leading-relaxed text-muted-foreground">
+        <p className="mt-2 text-body font-normal text-muted-foreground">
           {description}
         </p>
       )}

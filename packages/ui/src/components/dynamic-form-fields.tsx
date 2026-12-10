@@ -70,7 +70,7 @@ function describedByIdentifiers(
 }
 
 const CHOICE_ROW_CLASSES =
-  "flex min-h-11 cursor-pointer items-center gap-3 text-[15px] leading-snug text-foreground has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60";
+  "flex min-h-11 cursor-pointer items-center gap-3 text-small leading-snug text-foreground has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60";
 
 /** A group of checkboxes inside its own fieldset, the field label as legend. */
 function CheckboxGroupFormField({
@@ -116,7 +116,11 @@ function CheckboxGroupFormField({
         </FieldDescription>
       )}
       <div
-        className={cn("grid gap-x-6", field.columns === 2 && "sm:grid-cols-2")}
+        className={cn(
+          "grid gap-x-6",
+          field.columns === 2 && "sm:grid-cols-2",
+          field.columns === 3 && "grid-cols-2 sm:grid-cols-3"
+        )}
       >
         {field.options.map((option) => {
           const optionIdentifier = `${controlIdentifier}-${option.value}`;
@@ -168,7 +172,8 @@ function CheckboxFormField({
   return (
     <Field
       data-invalid={errorMessage ? true : undefined}
-      className="gap-1 sm:col-span-2"
+      // Ruled above and below, as Figma sets the consent line apart.
+      className="gap-1 border-y border-edge-strong py-2 sm:col-span-2"
     >
       <label htmlFor={controlIdentifier} className={CHOICE_ROW_CLASSES}>
         <Checkbox
@@ -186,7 +191,8 @@ function CheckboxFormField({
           )}
           onCheckedChange={() => onFieldChange?.(field.name)}
         />
-        <span>
+        {/* A lone tick box is a consent line: smaller and quieter, as in Figma. */}
+        <span className="text-xs text-muted-foreground">
           {field.label}
           {field.required && (
             <span aria-hidden="true" className="ml-0.5 text-destructive">

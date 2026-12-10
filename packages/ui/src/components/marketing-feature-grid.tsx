@@ -2,18 +2,33 @@ import type { ReactNode } from "react";
 import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
-/** One feature: a ringed icon, a title and a sentence or two. */
-export interface MarketingFeature {
+/**
+ * One feature: a title, a sentence or two, and either a ringed icon or a
+ * square icon illustration.
+ */
+export type MarketingFeature = {
   title: string;
   description: string;
-  /** An icon from `@okrenahealth/icons`; it sits in the ringed icon badge. */
-  icon: ReactNode;
-}
+} & (
+  | {
+      /** An icon from `@okrenahealth/icons`; it sits in the ringed badge. */
+      icon: ReactNode;
+      illustration?: never;
+    }
+  | {
+      /**
+       * A square icon from `@okrenahealth/ui/illustrations`, such as the
+       * reason icons, shown as drawn in place of the ringed badge.
+       */
+      illustration: ReactNode;
+      icon?: never;
+    }
+);
 
 /**
  * Features in a grid: one column on phones, two on tablets, three from
- * laptops. Each is a ringed icon (the site's icon style), a title in the item
- * step and its description. Titles are `h3` unless `headingLevel` says
+ * laptops. Each is a ringed icon (the site's icon style) or a square icon
+ * illustration, a title in the item step and its description. Titles are `h3` unless `headingLevel` says
  * otherwise. Pass layout classes only.
  */
 export function MarketingFeatureGrid({
@@ -35,7 +50,13 @@ export function MarketingFeatureGrid({
     >
       {features.map((feature) => (
         <li key={feature.title} className="grid content-start gap-4">
-          <MarketingIconBadge icon={feature.icon} />
+          {feature.illustration ? (
+            <span className="size-[4.25rem] [&>svg]:size-full">
+              {feature.illustration}
+            </span>
+          ) : (
+            <MarketingIconBadge icon={feature.icon} />
+          )}
           <div className="grid gap-2">
             <HeadingElement className="text-item-title text-ink">
               {feature.title}

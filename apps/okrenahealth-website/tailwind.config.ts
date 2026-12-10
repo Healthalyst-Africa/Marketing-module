@@ -111,33 +111,52 @@ const tailwindConfiguration = {
        * desktop size to its phone size, so one class serves every width.
        * Colour names must not repeat these names: both use `text-`.
        */
+      /*
+       * The type scale grows in a straight line with the viewport, from a
+       * 360 px phone to a 1440 px desktop, and stops at both ends. Each step
+       * is clamp(phone size, intercept + slope, desktop size).
+       */
       fontSize: {
+        /** 32 px to 64 px: the hero heading. */
         display: [
-          "clamp(2.5rem, 1.8rem + 2.6vw, 4rem)",
+          "clamp(2rem, 1.3333rem + 2.963vw, 4rem)",
           { lineHeight: "1.05", letterSpacing: "-0.01em" },
         ],
+        /** 28 px to 48 px: section headings. */
         section: [
-          "clamp(2rem, 1.6rem + 1.6vw, 3rem)",
+          "clamp(1.75rem, 1.3333rem + 1.8519vw, 3rem)",
           { lineHeight: "1.1", letterSpacing: "-0.01em" },
         ],
+        /** 18 px to 24 px: card and panel titles. */
         "card-title": [
-          "clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem)",
+          "clamp(1.125rem, 1rem + 0.5556vw, 1.5rem)",
           { lineHeight: "1.25", letterSpacing: "-0.01em" },
         ],
+        /** 16 px to 20 px: feature and list item titles. */
         "item-title": [
-          "clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem)",
+          "clamp(1rem, 0.9167rem + 0.3704vw, 1.25rem)",
           { lineHeight: "1.3", fontWeight: "600" },
         ],
+        /** 16 px to 20 px: introductions under section headings. */
         lede: [
-          "clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem)",
+          "clamp(1rem, 0.9167rem + 0.3704vw, 1.25rem)",
           { lineHeight: "1.6" },
         ],
+        /** 15 px to 17 px: body text. */
         body: [
-          "clamp(1rem, 0.98rem + 0.1vw, 1.0625rem)",
+          "clamp(0.9375rem, 0.8958rem + 0.1852vw, 1.0625rem)",
           { lineHeight: "1.65" },
         ],
-        label: ["0.9375rem", { lineHeight: "1.4", fontWeight: "500" }],
-        small: ["0.875rem", { lineHeight: "1.5" }],
+        /** 14 px to 15 px: control labels. */
+        label: [
+          "clamp(0.875rem, 0.8542rem + 0.0926vw, 0.9375rem)",
+          { lineHeight: "1.4", fontWeight: "500" },
+        ],
+        /** 13 px to 14 px: captions and helper text. */
+        small: [
+          "clamp(0.8125rem, 0.7917rem + 0.0926vw, 0.875rem)",
+          { lineHeight: "1.5" },
+        ],
       },
       maxWidth: {
         /** The content column. */

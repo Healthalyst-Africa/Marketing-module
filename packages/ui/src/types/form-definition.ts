@@ -53,8 +53,11 @@ export interface FormChoiceOption {
 export interface CheckboxGroupFormFieldDefinition extends FormFieldBase {
   kind: "checkboxGroup";
   options: readonly FormChoiceOption[];
-  /** Columns from small screens up; phones always show one. */
-  columns?: 1 | 2;
+  /**
+   * Columns from small screens up. Phones show one, or two when three are
+   * asked for.
+   */
+  columns?: 1 | 2 | 3;
 }
 
 /**

@@ -138,6 +138,12 @@ Dedicated visual components built from the primitives. Private helpers of one co
   card; given `link`, the whole card is the link and lifts on hover and focus)
 - `@okrenahealth/ui/components/marketing-dark-panel` (a rounded brand-green
   panel with an optional decoration layer behind its content)
+- `@okrenahealth/ui/components/marketing-faq`
+- `@okrenahealth/ui/components/marketing-question-assistant` (an AI question
+  box for under an FAQ: posts one question to `endpoint` and shows the answer
+  with a contact link; pass it to `MarketingFAQ` as `assistant`)
+- `@okrenahealth/ui/types/marketing-question-assistant` is the request and
+  response contract between the question assistant and its route
 - `@okrenahealth/ui/components/marketing-feature-grid` (ringed icons with a
   title and description, up to three columns)
 - `@okrenahealth/ui/components/marketing-audience-grid` (white cards, each an
