@@ -70,7 +70,11 @@ function MarketingProductCard({
         <h4 className="mt-6 text-body font-semibold text-ink">
           {featuresLabel}
         </h4>
-        <MarketingCheckList items={product.features} className="mt-3" />
+        <MarketingCheckList
+          items={product.features}
+          size="small"
+          className="mt-3"
+        />
         <div className="mt-8 lg:mt-auto lg:pt-8">
           <ActionLink variant="default">
             {cloneElement(product.exploreLink, {
