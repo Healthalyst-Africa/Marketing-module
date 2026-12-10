@@ -299,6 +299,58 @@ export const HOMEPAGE_ECOSYSTEM_CONTENT = {
 } as const;
 
 /**
+ * "Why choose us", worded as in the Figma design with two changes: Figma
+ * says "Seven solutions", but the site lists eight (the ecosystem section
+ * says "Eight Solutions"), and Figma's "HMO arrangements" is written out
+ * as health insurance plans, since visible copy avoids abbreviations.
+ */
+export const HOMEPAGE_WHY_CHOOSE_US_CONTENT = {
+  identifier: "why-choose-us",
+  heading: "Built Around The Realities Of African Healthcare",
+  introduction:
+    "Africa deserves healthcare technology that understands its needs, embraces its diversity and supports its ambitions for a healthier future.",
+  /** The reasons in the Figma design's order. */
+  reasons: [
+    {
+      kind: "ecosystem",
+      title: "Eight solutions. One ecosystem.",
+      description:
+        "Manage clinical operations, diagnostics, pharmacies, medical procurement and healthcare payments within one connected ecosystem.",
+    },
+    {
+      kind: "workflows",
+      title: "Care without disconnected workflows",
+      description:
+        "Connect the front desk, nurses, doctors and other departments to create a more coordinated patient journey.",
+    },
+    {
+      kind: "branches",
+      title: "One branch or many",
+      description:
+        "Manage multiple facilities, organise departments and coordinate teams across different locations from a central organisation account.",
+    },
+    {
+      kind: "access",
+      title: "The right access for the right people",
+      description:
+        "Give healthcare professionals access to the information they need through role-based permissions, restricted patient records and access tracking.",
+    },
+    {
+      kind: "offline",
+      title: "Care doesn't stop when the internet does.",
+      description:
+        "Keep essential healthcare operations running even when your internet connection is interrupted, so connectivity issues don't have to stand in the way of patient care.",
+    },
+    {
+      kind: "local",
+      title: "Built with Africa in mind",
+      description:
+        "Technology that understands local healthcare realities, from walk-in patients and paper-based records to health insurance plans and self-pay patients.",
+    },
+  ],
+} as const;
+
+/**
  * The figures under the hero, as in Figma. UNCONFIRMED: these are adoption
  * claims. An accountable company owner must confirm each against the
  * waitlist before this reaches the live site, or the row must come out.
