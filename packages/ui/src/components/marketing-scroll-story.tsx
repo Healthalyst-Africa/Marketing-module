@@ -232,12 +232,12 @@ export function MarketingScrollStory({
     <div className="mx-auto max-w-[68ch] text-center">
       <h2
         id={headingIdentifier}
-        className="text-balance text-[28px] font-serif font-normal leading-[1.15] tracking-[-0.01em] text-foreground md:text-[40px]"
+        className="text-balance text-section font-bold text-foreground"
       >
         {heading}
       </h2>
       {introduction && (
-        <div className="text-base leading-relaxed [&_p]:font-normal text-muted-foreground md:text-[17px]">
+        <div className="text-body [&_p]:font-normal text-muted-foreground">
           {introduction}
         </div>
       )}
@@ -270,7 +270,7 @@ export function MarketingScrollStory({
                 {chapter.photograph}
               </div>
               <MarketingIconBadge icon={chapter.icon} />
-              <h3 className="mt-5 text-balance text-2xl font-serif font-normal leading-[1.15] tracking-[-0.01em] text-foreground">
+              <h3 className="mt-5 text-balance text-card-title font-bold text-foreground">
                 {chapter.title}
               </h3>
               <p className="mt-3 text-base font-normal leading-relaxed text-muted-foreground">
@@ -364,7 +364,7 @@ export function MarketingScrollStory({
                   <h3 className="mt-5 max-w-[20ch] text-balance text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] [color:color-mix(in_oklab,hsl(var(--accent))_calc(var(--story-focus)*100%),hsl(var(--muted-foreground)/0.45))]">
                     {chapter.title}
                   </h3>
-                  <p className="mt-3 max-w-[46ch] text-[17px] font-normal leading-relaxed [color:color-mix(in_oklab,hsl(var(--muted-foreground))_calc(var(--story-focus)*100%),hsl(var(--muted-foreground)/0.4))]">
+                  <p className="mt-3 max-w-[46ch] text-body font-normal [color:color-mix(in_oklab,hsl(var(--muted-foreground))_calc(var(--story-focus)*100%),hsl(var(--muted-foreground)/0.4))]">
                     {chapter.description}
                   </p>
                 </div>

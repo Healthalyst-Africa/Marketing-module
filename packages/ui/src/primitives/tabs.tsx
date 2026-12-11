@@ -50,7 +50,7 @@ const tabsTriggerVariants = createClassVariants(
         default:
           "inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium transition-all data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow",
         inversePill:
-          "inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-primary-foreground/40 px-5 text-[15px] font-semibold text-primary-foreground ring-offset-primary transition-colors duration-200 hover:bg-primary-foreground/10 focus-visible:ring-primary-foreground data-[state=active]:border-primary-foreground data-[state=active]:bg-primary-foreground data-[state=active]:text-primary motion-reduce:transition-none",
+          "inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-primary-foreground/40 px-5 text-label font-semibold text-primary-foreground ring-offset-primary transition-colors duration-200 hover:bg-primary-foreground/10 focus-visible:ring-primary-foreground data-[state=active]:border-primary-foreground data-[state=active]:bg-primary-foreground data-[state=active]:text-primary motion-reduce:transition-none",
       },
     },
     defaultVariants: {

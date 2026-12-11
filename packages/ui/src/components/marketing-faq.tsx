@@ -37,12 +37,12 @@ export function MarketingFAQ({
         <div className="lg:col-span-5">
           <h2
             id="faq-heading"
-            className="text-balance text-[28px] font-serif font-normal leading-[1.15] tracking-[-0.01em] text-foreground md:text-[40px]"
+            className="text-balance text-section font-bold text-foreground"
           >
             {heading}
           </h2>
           {introduction && (
-            <p className="max-w-[44ch] text-base font-normal leading-relaxed text-muted-foreground md:text-[17px]">
+            <p className="max-w-[44ch] text-body font-normal text-muted-foreground">
               {introduction}
             </p>
           )}

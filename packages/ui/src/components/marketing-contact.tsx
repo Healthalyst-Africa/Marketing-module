@@ -253,7 +253,7 @@ export function MarketingEnquiryForm({
           <PanelHeading
             ref={confirmationReference}
             tabIndex={-1}
-            className="font-serif text-card-title font-normal text-foreground focus:outline-none"
+            className="text-card-title font-bold text-foreground focus:outline-none"
           >
             {successHeading}
           </PanelHeading>
@@ -278,7 +278,7 @@ export function MarketingEnquiryForm({
     <Card id={identifier} className={PANEL_LAYOUT_CLASS_NAME}>
       <PanelHeading
         id="enquiry-form-heading"
-        className="font-serif text-card-title font-normal text-foreground"
+        className="text-card-title font-bold text-foreground"
       >
         {heading}
       </PanelHeading>

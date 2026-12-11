@@ -99,12 +99,9 @@ const tailwindConfiguration = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-sans)"],
-        // Young Serif for headings; Inter for everything else.
-        serif: ["var(--font-heading)", "Georgia", "serif"],
+        // Roboto for every text, as in the Figma design.
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-sans)"],
-        // JetBrains Mono for phone numbers.
-        numeric: ["var(--font-numeric)", "ui-monospace", "monospace"],
       },
       /**
        * The type scale from DESIGN.md. Each step shrinks smoothly from its
@@ -117,42 +114,42 @@ const tailwindConfiguration = {
        * is clamp(phone size, intercept + slope, desktop size).
        */
       fontSize: {
-        /** 32 px to 64 px: the hero heading. */
+        /** 36 px to 72 px: the hero heading (Figma: Roboto Bold 72/120%). */
         display: [
-          "clamp(2rem, 1.3333rem + 2.963vw, 4rem)",
-          { lineHeight: "1.05", letterSpacing: "-0.01em" },
+          "clamp(2.25rem, 1.5rem + 3.3333vw, 4.5rem)",
+          { lineHeight: "1.2" },
         ],
-        /** 28 px to 48 px: section headings. */
+        /** 30 px to 48 px: section headings (Figma: Roboto Bold 48/120%). */
         section: [
-          "clamp(1.75rem, 1.3333rem + 1.8519vw, 3rem)",
-          { lineHeight: "1.1", letterSpacing: "-0.01em" },
+          "clamp(1.875rem, 1.5rem + 1.6667vw, 3rem)",
+          { lineHeight: "1.2" },
         ],
-        /** 18 px to 24 px: card and panel titles. */
+        /** 20 px to 24 px: card and panel titles (Figma: Roboto Bold 24/140%). */
         "card-title": [
-          "clamp(1.125rem, 1rem + 0.5556vw, 1.5rem)",
-          { lineHeight: "1.25", letterSpacing: "-0.01em" },
+          "clamp(1.25rem, 1.1667rem + 0.3704vw, 1.5rem)",
+          { lineHeight: "1.4" },
         ],
-        /** 16 px to 20 px: feature and list item titles. */
+        /** 18 px to 20 px: feature and list item titles (Figma: Bold 20/140%). */
         "item-title": [
-          "clamp(1rem, 0.9167rem + 0.3704vw, 1.25rem)",
-          { lineHeight: "1.3", fontWeight: "600" },
+          "clamp(1.125rem, 1.0833rem + 0.1852vw, 1.25rem)",
+          { lineHeight: "1.4", fontWeight: "700" },
         ],
-        /** 16 px to 20 px: introductions under section headings. */
+        /** 18 px to 20 px: introductions under headings (Figma: 20/150%). */
         lede: [
-          "clamp(1rem, 0.9167rem + 0.3704vw, 1.25rem)",
-          { lineHeight: "1.6" },
+          "clamp(1.125rem, 1.0833rem + 0.1852vw, 1.25rem)",
+          { lineHeight: "1.5" },
         ],
-        /** 15 px to 17 px: body text. */
+        /** 16 px to 18 px: body text (Figma: Roboto Regular 18/150%). */
         body: [
-          "clamp(0.9375rem, 0.8958rem + 0.1852vw, 1.0625rem)",
-          { lineHeight: "1.65" },
+          "clamp(1rem, 0.9583rem + 0.1852vw, 1.125rem)",
+          { lineHeight: "1.5" },
         ],
-        /** 14 px to 15 px: control labels. */
+        /** 15 px to 16 px: buttons, navigation and labels (Figma: Medium 16). */
         label: [
-          "clamp(0.875rem, 0.8542rem + 0.0926vw, 0.9375rem)",
-          { lineHeight: "1.4", fontWeight: "500" },
+          "clamp(0.9375rem, 0.9167rem + 0.0926vw, 1rem)",
+          { lineHeight: "1.5", fontWeight: "500" },
         ],
-        /** 13 px to 14 px: captions and helper text. */
+        /** 13 px to 14 px: captions and helper text (Figma: Regular 14/150%). */
         small: [
           "clamp(0.8125rem, 0.7917rem + 0.0926vw, 0.875rem)",
           { lineHeight: "1.5" },

@@ -337,7 +337,7 @@ export function MarketingNavigation({
             </SheetTrigger>
             <SheetContent className="flex w-[min(100%,420px)] flex-col gap-8 overflow-y-auto bg-card px-6 py-10 text-foreground">
               <SheetHeader className="text-left">
-                <SheetTitle className="font-serif text-2xl font-normal tracking-[-0.01em]">
+                <SheetTitle className="text-card-title font-bold">
                   Menu
                 </SheetTitle>
                 <SheetDescription className="sr-only">
