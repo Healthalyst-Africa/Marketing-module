@@ -341,7 +341,9 @@ function DynamicFormField({
           defaultValue={defaultValue}
           placeholder={field.placeholder}
           required={field.required}
+          minLength={field.minLength}
           maxLength={field.maxLength}
+          pattern={field.pattern}
           aria-invalid={isInvalid}
           aria-describedby={describedBy}
           controlSize="large"

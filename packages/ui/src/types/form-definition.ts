@@ -19,7 +19,17 @@ export interface TextFormFieldDefinition extends FormFieldBase {
   autoComplete?: string;
   /** Example value shown inside an empty control. Never a substitute for the label. */
   placeholder?: string;
+  /** Fewest characters accepted; shorter values show `lengthMessage`. */
+  minLength?: number;
   maxLength?: number;
+  /** Message shown when the value is shorter than `minLength`. */
+  lengthMessage?: string;
+  /**
+   * The whole value must match this HTML `pattern` (a regular expression
+   * compiled with the `v` flag, so `-` is escaped inside a character class).
+   * Mirror the server's rule; a mismatch shows `formatMessage`.
+   */
+  pattern?: string;
   /** Message shown when the value is not in the expected format, such as an email address. */
   formatMessage?: string;
 }
