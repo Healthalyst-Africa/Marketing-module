@@ -31,7 +31,23 @@ const WAITLIST_PRODUCT_ORDER = [
   "OkrenaWallet",
 ] as const satisfies readonly (typeof PRODUCTS)[number]["name"][];
 
-/** The longest accepted value of each text field, enforced on the server. */
+const PHONE_NUMBER_MESSAGE =
+  "Enter a phone number of 7 to 20 digits, such as +234 803 000 0000.";
+
+/**
+ * Formats the browser checks before sending, written as HTML `pattern`
+ * values. They mirror `waitlist-validation.ts`, which stays the authority.
+ */
+const WAITLIST_FIELD_PATTERNS = {
+  /** Letters in any script, spaces, hyphens, apostrophes and full stops. */
+  fullName: "[\\p{L}\\p{M}' .\\-]+",
+  /** Something before and after the @, and a domain ending of two or more letters. */
+  email: "[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}",
+  /** Digits and spaces, with an optional leading +. */
+  phoneNumber: "\\+?[0-9 ]+",
+} as const;
+
+/** The shortest and longest accepted value of each text field, enforced on the server. */
 export const WAITLIST_FIELD_LIMITS = {
   fullName: { minimum: 2, maximum: 120 },
   email: { minimum: 3, maximum: 254 },
@@ -53,7 +69,11 @@ export const WAITLIST_FIELDS: readonly WaitlistField[] = [
     placeholder: "Enter full name",
     required: true,
     requiredMessage: "Enter your full name.",
+    minLength: WAITLIST_FIELD_LIMITS.fullName.minimum,
     maxLength: WAITLIST_FIELD_LIMITS.fullName.maximum,
+    lengthMessage: `Your name must be between ${WAITLIST_FIELD_LIMITS.fullName.minimum} and ${WAITLIST_FIELD_LIMITS.fullName.maximum} characters.`,
+    pattern: WAITLIST_FIELD_PATTERNS.fullName,
+    formatMessage: "Use letters, spaces, hyphens and apostrophes only.",
   },
   {
     name: "email",
@@ -66,6 +86,7 @@ export const WAITLIST_FIELDS: readonly WaitlistField[] = [
     requiredMessage: "Enter your email address.",
     formatMessage: "Enter an email address like name@example.com.",
     maxLength: WAITLIST_FIELD_LIMITS.email.maximum,
+    pattern: WAITLIST_FIELD_PATTERNS.email,
   },
   {
     name: "organizationName",
@@ -75,7 +96,9 @@ export const WAITLIST_FIELDS: readonly WaitlistField[] = [
     placeholder: "Enter organisation name",
     required: true,
     requiredMessage: "Enter your organisation's name.",
+    minLength: WAITLIST_FIELD_LIMITS.organizationName.minimum,
     maxLength: WAITLIST_FIELD_LIMITS.organizationName.maximum,
+    lengthMessage: `Your organisation's name must be between ${WAITLIST_FIELD_LIMITS.organizationName.minimum} and ${WAITLIST_FIELD_LIMITS.organizationName.maximum} characters.`,
   },
   {
     name: "organizationType",
@@ -94,7 +117,11 @@ export const WAITLIST_FIELDS: readonly WaitlistField[] = [
     label: "Phone number",
     autoComplete: "tel",
     placeholder: "Enter phone number",
+    minLength: WAITLIST_FIELD_LIMITS.phoneNumber.minimum,
     maxLength: WAITLIST_FIELD_LIMITS.phoneNumber.maximum,
+    lengthMessage: PHONE_NUMBER_MESSAGE,
+    pattern: WAITLIST_FIELD_PATTERNS.phoneNumber,
+    formatMessage: PHONE_NUMBER_MESSAGE,
   },
   {
     name: "productsOfInterest",
