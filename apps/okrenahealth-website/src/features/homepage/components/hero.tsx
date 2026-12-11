@@ -38,7 +38,7 @@ export default function Hero() {
         <>
           <ActionLink
             variant="accent"
-            size="extraLarge"
+            size="large"
             className="w-full sm:w-auto"
           >
             <SamePageSectionLink href={WAITLIST_ACTION.destination}>
@@ -47,7 +47,7 @@ export default function Hero() {
           </ActionLink>
           <ActionLink
             variant="inverseText"
-            size="extraLarge"
+            size="large"
             className="w-full sm:w-auto"
           >
             <SamePageSectionLink

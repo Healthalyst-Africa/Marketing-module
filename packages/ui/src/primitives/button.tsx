@@ -61,8 +61,8 @@ const buttonVariants = createClassVariants(
       },
       size: {
         unstyled: "",
-        /** 44 px tall: the smallest comfortable touch target. */
-        default: "h-11 px-5 text-label",
+        /** 48 px tall with 24 px sides, as every button in the Figma design. */
+        default: "h-12 px-6 text-label",
         /** For dense controls inside other components, never a page's main action. */
         small: "h-9 px-4 text-sm",
         large: "h-12 px-6 text-label",

@@ -197,7 +197,7 @@ surfaces only; a white version for dark surfaces is still to come.
 
 ## Components
 
-- **Buttons.** Pills, at least 44 px tall (`size="default"`; `large` 48 px,
+- **Buttons.** Pills, 48 px tall as in Figma (`size="default"` and `large`;
   `extraLarge` 56 px), Roboto Medium at the label step, sentence case. Primary: forest
   fill (`variant="default"`). On a brand-coloured field the main action is
   gold with forest text (`variant="accent"`), the second a translucent white
@@ -261,7 +261,7 @@ surfaces only; a white version for dark surfaces is still to come.
   stay still under reduced motion. The field ends in a sweep, low on the left and rising to the right,
   not a straight line. The Roboto Bold heading "A better way to deliver
   healthcare.", the lede, the gold Join Waitlist pill (to `/#waitlist`) and
-  Explore Products as white text (to `/#products`), both 56 px tall and full
+  Explore Products as white text (to `/#products`), both 48 px tall and full
   width on phones. Below them HealthSchedule's screens float as separate cards
   (`MarketingFloatingScreens`): rounded, with a light, soft shadow, in
   three columns (24 %, 50 % and 24 % wide) with the same 12 px gap between
