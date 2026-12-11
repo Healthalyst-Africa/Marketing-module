@@ -58,9 +58,7 @@ function MarketingProductCard({
       <div className="relative isolate flex flex-col overflow-hidden bg-secondary p-6 sm:p-8 lg:p-10">
         {/* The closing band's faint crosses, in the brand green, behind the text. */}
         <CrossPatternIllustration className="-z-10 text-primary" />
-        <h3 className="font-sans text-card-title font-semibold tracking-[-0.01em] text-ink">
-          {product.name}
-        </h3>
+        <h3 className="text-card-title font-bold text-ink">{product.name}</h3>
         <p className="mt-3 max-w-[60ch] text-body text-muted-foreground">
           {product.summary}
         </p>

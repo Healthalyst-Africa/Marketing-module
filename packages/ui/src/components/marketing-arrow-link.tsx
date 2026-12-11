@@ -28,7 +28,7 @@ export function MarketingArrowLink({
       "group/action inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
       size === "small"
         ? "gap-1.5 text-sm font-medium"
-        : "gap-2 text-[15px] font-semibold",
+        : "gap-2 text-label font-semibold",
       tone === "inverse"
         ? "text-primary-foreground focus-visible:ring-primary-foreground"
         : "text-foreground",

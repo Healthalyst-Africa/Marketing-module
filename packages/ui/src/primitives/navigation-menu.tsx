@@ -68,7 +68,7 @@ const NavigationMenuItem = NavigationMenuPrimitive.Item;
  * on a brand-coloured field.
  */
 const navigationMenuTriggerStyle = createClassVariants(
-  "group inline-flex h-10 w-max items-center justify-center rounded-full bg-transparent px-4 text-[15px] font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
+  "group inline-flex h-10 w-max items-center justify-center rounded-full bg-transparent px-4 text-label font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
   {
     variants: {
       tone: {

@@ -79,7 +79,7 @@ export function MarketingContentSection({
       <h2
         id={headingIdentifier}
         className={cn(
-          "text-balance text-[28px] font-serif font-normal leading-[1.15] tracking-[-0.01em] md:text-[40px]",
+          "text-balance text-section font-bold",
           isBrand ? "text-primary-foreground" : "text-foreground"
         )}
       >
@@ -88,7 +88,7 @@ export function MarketingContentSection({
       {introduction && (
         <div
           className={cn(
-            "flex max-w-[68ch] flex-col gap-4 text-base leading-relaxed [&_p]:font-normal md:text-[17px]",
+            "flex max-w-[68ch] flex-col gap-4 text-body [&_p]:font-normal",
             isBrand ? "text-primary-foreground/85" : "text-muted-foreground",
             isCentered && "mx-auto",
             hasMedia && "mx-auto lg:mx-0"

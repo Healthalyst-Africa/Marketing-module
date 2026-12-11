@@ -103,7 +103,7 @@ function RotatingHeroCard({
       <MarketingContainer className="relative py-20 text-center md:py-24">
         <h1
           id={headingIdentifier}
-          className="mx-auto max-w-[30ch] text-balance text-[clamp(2rem,1.25rem+3.2vw,4rem)] font-serif font-normal leading-[1.08] tracking-[-0.01em]"
+          className="mx-auto max-w-[30ch] text-balance text-display font-bold"
         >
           {headingLead}
           <span className="sr-only"> {spokenEnding}</span>

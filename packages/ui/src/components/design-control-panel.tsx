@@ -66,7 +66,7 @@ export function DesignPreviewSection({
       className="grid gap-6 border-t border-border pt-10"
     >
       <div className="max-w-2xl">
-        <h2 id={headingIdentifier} className="font-serif text-2xl font-normal">
+        <h2 id={headingIdentifier} className="text-2xl font-bold">
           {title}
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">{description}</p>
@@ -119,7 +119,7 @@ export function DesignControlPanel({
       <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
           <p className="mb-3 text-sm text-muted-foreground">Design system</p>
-          <h1 className="font-serif text-section font-normal">{title}</h1>
+          <h1 className="text-section font-bold">{title}</h1>
           <p className="mt-4 text-lede text-muted-foreground">{description}</p>
         </div>
         <ActionLink variant="outline">{websiteLink}</ActionLink>

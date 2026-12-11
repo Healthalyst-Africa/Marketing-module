@@ -329,7 +329,7 @@ export function MarketingFormReplay({
         style={{ fontSize: `${1600 / referenceWidth}cqw` }}
       >
         {isTitleProminent ? (
-          <p className="font-serif text-[1.55em] leading-[1.15]">{title}</p>
+          <p className="font-bold text-[1.55em]">{title}</p>
         ) : (
           <p className="font-semibold">{title}</p>
         )}

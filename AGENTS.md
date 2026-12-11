@@ -190,9 +190,9 @@ helpers of one composition live in a folder named after it), `illustrations`
 ## Okrena Health landing page requirements
 
 - Preserve the approved Okrena Health identity recorded in `DESIGN.md`: the
-  Figma logo, the forest, hero green, gold, mint and cream palette, Young
-  Serif for headings and Inter for all other text, and the existing ringed
-  icons and GitLab-style illustrations. Use app theme tokens rather than
+  Figma logo, the forest, hero green, gold, mint and cream palette, Roboto
+  for all text as in Figma, and the existing ringed icons and GitLab-style
+  illustrations. Use app theme tokens rather than
   scattering new brand values across components.
 - Keep product names, audiences, capabilities, and conversion messages consistent
   with approved content. Do not invent customer logos, testimonials, adoption

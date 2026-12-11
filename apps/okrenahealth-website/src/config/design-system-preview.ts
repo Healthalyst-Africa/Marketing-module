@@ -8,19 +8,19 @@ export const DESIGN_TYPE_STEPS: readonly DesignControlPanelTypeStep[] = [
   {
     name: "Display",
     specification: "Young Serif · 64 / 40 px · 1.05",
-    className: "font-serif text-display font-normal text-ink",
+    className: "text-display font-bold text-ink",
     sample: "A better way to deliver healthcare.",
   },
   {
     name: "Section",
     specification: "Young Serif · 48 / 32 px · 1.1",
-    className: "font-serif text-section font-normal text-ink",
+    className: "text-section font-bold text-ink",
     sample: "Better tools for every part of healthcare",
   },
   {
     name: "Card title",
     specification: "Young Serif · 24 / 20 px · 1.25",
-    className: "font-serif text-card-title font-normal text-ink",
+    className: "text-card-title font-bold text-ink",
     sample: "Seven solutions, one system",
   },
   {

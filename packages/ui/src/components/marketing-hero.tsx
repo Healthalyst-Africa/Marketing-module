@@ -98,7 +98,7 @@ export function MarketingHero({
           <div className="mx-auto max-w-[58rem]">
             <h1
               id={headingIdentifier}
-              className="text-balance font-serif text-display font-normal"
+              className="text-balance text-display font-bold"
             >
               {heading}
             </h1>
