@@ -243,7 +243,10 @@ function FieldError({
     <div
       role="alert"
       data-slot="field-error"
-      className={cn("text-destructive text-sm font-normal", className)}
+      className={cn(
+        "text-destructive text-[11px] font-normal italic leading-snug",
+        className
+      )}
       {...properties}
     >
       {content}

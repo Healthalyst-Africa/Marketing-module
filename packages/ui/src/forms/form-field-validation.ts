@@ -23,7 +23,15 @@ function describeFieldError(
   }
 
   if (
-    control.validity.typeMismatch &&
+    control.validity.tooShort &&
+    "lengthMessage" in field &&
+    field.lengthMessage
+  ) {
+    return field.lengthMessage;
+  }
+
+  if (
+    (control.validity.typeMismatch || control.validity.patternMismatch) &&
     "formatMessage" in field &&
     field.formatMessage
   ) {
@@ -35,7 +43,7 @@ function describeFieldError(
 
 /**
  * Checks each defined field against its control's constraints, such as
- * `required`, `type` and `maxLength`, and returns a message for every field
+ * `required`, `type`, `minLength`, `maxLength` and `pattern`, and returns a message for every field
  * that fails, in the order the fields are defined. Forms that use it set
  * `noValidate`, so these messages appear beside each field instead of the
  * browser's own pop-ups. A select is checked through the hidden native select
