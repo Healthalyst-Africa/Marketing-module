@@ -143,7 +143,7 @@ export function MarketingTestimonials({
           <div className="relative">
             <blockquote
               ref={quoteReference}
-              className="text-balance font-serif font-normal leading-[1.15] tracking-[-0.01em] text-foreground"
+              className="text-balance font-bold text-foreground"
             >
               <span aria-hidden="true" className="text-accent">
                 “

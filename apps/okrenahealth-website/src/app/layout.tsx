@@ -1,34 +1,16 @@
 import type { Metadata } from "next";
 import type React from "react";
-import { Inter, JetBrains_Mono, Young_Serif } from "next/font/google";
+import { Roboto } from "next/font/google";
 import { WEBSITE_THEME_STYLES } from "~/config/design-palettes";
 import "@okrenahealth/ui/styles.css";
 import "./globals.css";
 
-// Inter sets body text, controls and labels. Its optical-size axis gives
-// larger text the tighter display cut automatically.
-const interFont = Inter({
+// Roboto sets every text, as in the Figma design: regular for body text,
+// medium for labels and figures, bold for headings.
+const robotoFont = Roboto({
   subsets: ["latin"],
-  axes: ["opsz"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-// JetBrains Mono sets phone numbers: a monospaced, terminal-style face whose
-// figures are clear and even, so a number reads digit by digit.
-const numericFont = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: "500",
-  variable: "--font-numeric",
-  display: "swap",
-});
-
-// Young Serif sets page and section headings. It has one weight, already
-// heavy, so headings use `font-normal` to avoid synthesised bold.
-const headingFont = Young_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-heading",
   display: "swap",
 });
 
@@ -97,12 +79,12 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${interFont.variable} ${headingFont.variable} ${numericFont.variable}`}
+      className={robotoFont.variable}
     >
       <head>
         <style id="website-palette-tokens">{WEBSITE_THEME_STYLES}</style>
       </head>
-      <body className={interFont.className}>{children}</body>
+      <body className={robotoFont.className}>{children}</body>
     </html>
   );
 }

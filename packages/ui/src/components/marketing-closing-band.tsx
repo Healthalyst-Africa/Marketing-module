@@ -40,10 +40,10 @@ export function MarketingClosingBand({
           <div className="relative isolate overflow-hidden rounded-2xl bg-mint-band px-6 py-14 text-center text-primary sm:px-10 md:py-20">
             <MintBandLight />
             {decoration}
-            <h2 className="mx-auto max-w-[22ch] text-balance font-serif text-[28px] font-normal leading-[1.15] tracking-[-0.01em] md:text-[44px]">
+            <h2 className="mx-auto max-w-[22ch] text-balance text-section font-bold">
               {heading}
             </h2>
-            <p className="mx-auto mt-4 max-w-[52ch] text-pretty text-base leading-relaxed text-primary/80 md:text-[17px]">
+            <p className="mx-auto mt-4 max-w-[52ch] text-pretty text-body text-primary/80">
               {description}
             </p>
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
@@ -83,10 +83,10 @@ export function MarketingClosingBand({
             </div>
           )}
           <div className="relative flex flex-col justify-center p-6 sm:p-8 md:p-12 lg:col-span-7 lg:py-16">
-            <h2 className="max-w-[22ch] text-balance text-[28px] font-serif font-normal leading-[1.15] tracking-[-0.01em] md:text-[40px]">
+            <h2 className="max-w-[22ch] text-balance text-section font-bold">
               {heading}
             </h2>
-            <p className="mt-3 max-w-[56ch] text-base font-normal leading-relaxed text-primary-foreground/85 md:text-[17px]">
+            <p className="mt-3 max-w-[56ch] text-body font-normal text-primary-foreground/85">
               {description}
             </p>
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">

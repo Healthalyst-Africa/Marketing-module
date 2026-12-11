@@ -57,7 +57,7 @@ export function MarketingSectionHeading({
       <HeadingElement
         id={headingIdentifier}
         data-slot="heading"
-        className="text-balance font-serif text-section font-normal"
+        className="text-balance text-section font-bold"
       >
         {heading}
       </HeadingElement>

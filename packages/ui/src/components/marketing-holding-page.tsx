@@ -39,7 +39,7 @@ export function MarketingHoldingPage({
             {status}
           </p>
         )}
-        <h1 className="max-w-[18ch] text-balance font-serif text-[40px] font-normal leading-[1.1] tracking-[-0.01em] text-primary md:text-[64px]">
+        <h1 className="max-w-[18ch] text-balance text-display font-bold text-primary">
           {heading}
         </h1>
         <p className="mt-5 max-w-[56ch] text-base font-normal leading-relaxed text-muted-foreground md:text-lg">

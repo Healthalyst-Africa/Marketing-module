@@ -106,7 +106,7 @@ export default function SiteHeader() {
       phoneLink={
         <a
           href={COMPANY_PHONE_DESTINATION}
-          className="font-numeric text-[15px] font-medium tracking-normal text-primary"
+          className="text-label tabular-nums text-primary"
         >
           {COMPANY_PHONE_LOCAL_NUMBER}
         </a>

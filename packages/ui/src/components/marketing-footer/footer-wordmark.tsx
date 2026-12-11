@@ -41,7 +41,7 @@ export function FooterWordmark({ wordmark }: { wordmark: string }) {
     <div
       ref={container}
       aria-hidden="true"
-      className="pointer-events-none mt-6 h-[0.62em] select-none overflow-hidden whitespace-nowrap text-center font-serif text-[clamp(3rem,13.5vw,13.5rem)] leading-none tracking-[-0.03em] text-primary/[0.14]"
+      className="font-bold pointer-events-none mt-6 h-[0.62em] select-none overflow-hidden whitespace-nowrap text-center text-[clamp(3rem,13.5vw,13.5rem)] leading-none tracking-[-0.03em] text-primary/[0.14]"
     >
       {Array.from(wordmark).map((letter, letterIndex) => (
         <span

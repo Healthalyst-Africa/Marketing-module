@@ -75,7 +75,7 @@ export function MarketingPageHeader({
               isCentered && "flex flex-col items-center text-center"
             )}
           >
-            <h1 className="max-w-[18ch] text-balance text-[clamp(2rem,1.25rem+3.2vw,4rem)] font-serif font-normal leading-[1.04] tracking-[-0.01em]">
+            <h1 className="max-w-[18ch] text-balance text-display font-bold">
               {heading}
             </h1>
             <div

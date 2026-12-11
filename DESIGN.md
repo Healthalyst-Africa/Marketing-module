@@ -28,7 +28,7 @@ and limited time.
   Figma wins on content and BambooHR on finish.
 - **The icon and illustration style stays.** The owner's decision
   (8 December 2026) overrides the Figma file: see Icons and illustrations.
-- **Young Serif for headings, Inter for everything else**, set large.
+- **Roboto for everything, as in Figma**, bold headings set large.
 - **One main action: Join Waitlist.** The hub's sign-up
   (account.okrenahealth.com) stays reachable but is not the main action.
 - **Proof over decoration.** Nothing invented: no customer logos without
@@ -76,31 +76,30 @@ meets 4.5:1 on white.
 
 ## Typography
 
-Young Serif for headings (one weight, always `font-normal`, so the browser
-never fakes a bold), Inter for everything else. Body text is regular (400).
-Each step shrinks smoothly from its desktop size to its phone size, so one
+Roboto for every text, as in the Figma design (the owner's decision,
+11 December 2026, replacing Young Serif and Inter). Headings are bold (700),
+labels and figures medium (500), body text regular (400). Each step shrinks
+smoothly from its desktop size (Figma's, at 1440 px) to its phone size, so one
 class serves every width.
 
-| Step       | Class             | Desktop / phone | Line height | Font, weight | Use                               |
-| ---------- | ----------------- | --------------- | ----------- | ------------ | --------------------------------- |
-| Display    | `text-display`    | 64 / 40 px      | 1.05        | Young Serif  | The hero heading                  |
-| Section    | `text-section`    | 48 / 32 px      | 1.1         | Young Serif  | Section headings                  |
-| Card title | `text-card-title` | 24 / 20 px      | 1.25        | Young Serif  | Product card and panel titles     |
-| Item title | `text-item-title` | 20 / 18 px      | 1.3         | Inter 600    | Feature and audience titles       |
-| Lede       | `text-lede`       | 20 / 18 px      | 1.6         | Inter 400    | The paragraph under a heading     |
-| Body       | `text-body`       | 17 / 16 px      | 1.65        | Inter 400    | Paragraphs and descriptions       |
-| Label      | `text-label`      | 15 px           | 1.4         | Inter 500    | Buttons, navigation, field labels |
-| Small      | `text-small`      | 14 px           | 1.5         | Inter 400    | Helper text, legal, the footer    |
+| Step       | Class             | Desktop / phone | Line height | Weight | Use                               |
+| ---------- | ----------------- | --------------- | ----------- | ------ | --------------------------------- |
+| Display    | `text-display`    | 72 / 36 px      | 1.2         | 700    | The hero and page headings        |
+| Section    | `text-section`    | 48 / 30 px      | 1.2         | 700    | Section headings                  |
+| Card title | `text-card-title` | 24 / 20 px      | 1.4         | 700    | Product card and panel titles     |
+| Item title | `text-item-title` | 20 / 18 px      | 1.4         | 700    | Feature and audience titles       |
+| Lede       | `text-lede`       | 20 / 18 px      | 1.5         | 400    | The paragraph under a heading     |
+| Body       | `text-body`       | 18 / 16 px      | 1.5         | 400    | Paragraphs and descriptions       |
+| Label      | `text-label`      | 16 / 15 px      | 1.5         | 500    | Buttons, navigation, field labels |
+| Small      | `text-small`      | 14 / 13 px      | 1.5         | 400    | Helper text, legal, the footer    |
 
-Phone numbers are set in JetBrains Mono Medium (`font-numeric`), a
-monospaced, terminal-style face, at 15 px in the brand colour, so a number
-reads clearly digit by digit (chosen over Figma's Roboto). Numbers are
-written as dialled in Nigeria, grouped with hyphens: 0813-618-7042.
-The headline figures under the hero (120+, 85+…) use the same face, at
-40 / 56 px with tight tracking, so their even-width digits hold still while
-they count up.
+Phone numbers are Roboto Medium at the label step in the brand colour, with
+even-width (tabular) figures. Numbers are written as dialled in Nigeria,
+grouped with hyphens: 0813-618-7042. The headline figures under the hero
+(120+, 85+…) are Roboto Medium at the display step with tabular figures, so
+their digits hold still while they count up.
 
-Headings use −0.01em tracking, sentence case and at most 20 words. Colour
+Headings use normal tracking, sentence case and at most 20 words. Colour
 names never repeat a type step's name, because both use the `text-` prefix
 (the body colour is `copy` for that reason).
 
@@ -199,7 +198,7 @@ surfaces only; a white version for dark surfaces is still to come.
 ## Components
 
 - **Buttons.** Pills, at least 44 px tall (`size="default"`; `large` 48 px,
-  `extraLarge` 56 px), Inter 500 at 15 px, sentence case. Primary: forest
+  `extraLarge` 56 px), Roboto Medium at the label step, sentence case. Primary: forest
   fill (`variant="default"`). On a brand-coloured field the main action is
   gold with forest text (`variant="accent"`), the second a translucent white
   outline (`variant="inverseOutline"`), or text alone where Figma shows it
@@ -220,7 +219,7 @@ surfaces only; a white version for dark surfaces is still to come.
   box. A group sits in a fieldset with the field label as its legend; a
   required group fails when nothing is ticked. A consent box stands alone
   with its label beside it.
-- **Section heading.** Young Serif at the section step in ink, with an
+- **Section heading.** Roboto Bold at the section step in ink, with an
   optional lede in the muted colour. Centred over the section, or split with
   the lede on the right from laptops up. Inverse tone on the dark panel.
 - **Cards.** 20 px corners (24 px for large ones). Raised: white with the
@@ -238,8 +237,8 @@ surfaces only; a white version for dark surfaces is still to come.
   rises, its icon lifts and the line icon tilts.
 - **Product stack.** As in Figma. Each card: Figma's photograph of the
   product in use filling the left half (cropped to fit; 4:3 above the text on
-  phones), then the panel fill with the name in Inter 600 at the card-title
-  step (the one heading not in Young Serif, as in Figma), the product's
+  phones), then the panel fill with the name in Roboto Bold at the card-title
+  step, the product's
   card summary and four key features (Figma's wording, under "Key Features:"
   with green ticks), and an outline "Explore" pill with an arrow that opens
   the enquiry form with the product chosen. On the homepage, six cards in
@@ -260,7 +259,7 @@ surfaces only; a white version for dark surfaces is still to come.
   green at the top, three crisp concentric rings and a teal glow behind the
   screens. The rings slowly breathe outwards and back over 14 seconds, and
   stay still under reduced motion. The field ends in a sweep, low on the left and rising to the right,
-  not a straight line. The Young Serif heading "A better way to deliver
+  not a straight line. The Roboto Bold heading "A better way to deliver
   healthcare.", the lede, the gold Join Waitlist pill (to `/#waitlist`) and
   Explore Products as white text (to `/#products`), both 56 px tall and full
   width on phones. Below them HealthSchedule's screens float as separate cards
