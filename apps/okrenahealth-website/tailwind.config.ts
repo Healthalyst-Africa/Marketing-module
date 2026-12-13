@@ -119,10 +119,20 @@ const tailwindConfiguration = {
           "clamp(2.25rem, 1.5rem + 3.3333vw, 4.5rem)",
           { lineHeight: "1.2" },
         ],
+        /** 34 px to 60 px: a product page's heading (Figma: Roboto Bold 60/120%). */
+        headline: [
+          "clamp(2.125rem, 1.5528rem + 2.4413vw, 3.75rem)",
+          { lineHeight: "1.2" },
+        ],
         /** 30 px to 48 px: section headings (Figma: Roboto Bold 48/120%). */
         section: [
           "clamp(1.875rem, 1.5rem + 1.6667vw, 3rem)",
           { lineHeight: "1.2" },
+        ],
+        /** 26 px to 32 px: headings inside a page's feature rows (Figma: Bold 32/130%). */
+        subsection: [
+          "clamp(1.625rem, 1.4929rem + 0.5634vw, 2rem)",
+          { lineHeight: "1.3" },
         ],
         /** 20 px to 24 px: card and panel titles (Figma: Roboto Bold 24/140%). */
         "card-title": [

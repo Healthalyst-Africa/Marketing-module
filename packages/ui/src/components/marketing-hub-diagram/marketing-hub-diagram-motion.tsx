@@ -55,6 +55,7 @@ export function MarketingHubDiagramMotion({
   connectorPaths,
   hubBoxClasses,
   hubShapeClasses,
+  signalPathIndexes,
   className,
   children,
 }: {
@@ -69,6 +70,8 @@ export function MarketingHubDiagramMotion({
   hubBoxClasses: string;
   /** The hub's corner rounding, so its pulse matches its shape. */
   hubShapeClasses: string;
+  /** Send the signal along only these connectors; all when omitted. */
+  signalPathIndexes?: readonly number[];
   className?: string;
   children: ReactNode;
 }) {
@@ -222,19 +225,22 @@ export function MarketingHubDiagramMotion({
             viewBox={viewBox}
             className="absolute inset-0 hidden size-full lg:block"
           >
-            {connectorPaths.map((path, pathIndex) => (
-              <path
-                key={`signal-${signalCount}-${pathIndex}`}
-                d={path}
-                pathLength={100}
-                fill="none"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeDasharray="12 100"
-                strokeDashoffset="12"
-                className="animate-[marketing-hub-signal_0.9s_ease-in-out_forwards] stroke-accent"
-              />
-            ))}
+            {connectorPaths.map((path, pathIndex) =>
+              signalPathIndexes &&
+              !signalPathIndexes.includes(pathIndex) ? null : (
+                <path
+                  key={`signal-${signalCount}-${pathIndex}`}
+                  d={path}
+                  pathLength={100}
+                  fill="none"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeDasharray="12 100"
+                  strokeDashoffset="12"
+                  className="animate-[marketing-hub-signal_0.9s_ease-in-out_forwards] stroke-accent"
+                />
+              )
+            )}
           </svg>
           <span
             key={`pulse-${signalCount}`}

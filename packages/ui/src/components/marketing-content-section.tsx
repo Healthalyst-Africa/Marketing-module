@@ -20,8 +20,12 @@ import { cn } from "@okrenahealth/ui/lib/utilities";
  *   the design: text 505, gap 125 and media 610 of 1240 units.
  * - `alignment="center"` centres a stacked section's heading, introduction
  *   and actions above its content.
+ * - `mediaPosition="start"` puts the media before the text from laptops up,
+ *   so feature rows can alternate sides. `headingSize="subsection"` sets the
+ *   heading in the smaller step Figma uses inside those rows.
  * - `tone` sets the surface: `default` (white), `page` (the page's own
- *   off-white, so white cards stand out on it), `brand` (the brand-colour
+ *   off-white, so white cards stand out on it), `panel` (the soft green-grey
+ *   of product panels), `brand` (the brand-colour
  *   band, light text) or `subtle` (the subtle accent band). A page uses at
  *   most one of each band.
  * - `decoration` places a decorative layer, such as
@@ -36,6 +40,8 @@ export function MarketingContentSection({
   actions,
   media,
   mediaWidth = "narrow",
+  mediaPosition = "end",
+  headingSize = "section",
   layout = "stacked",
   alignment = "start",
   tone = "default",
@@ -51,10 +57,14 @@ export function MarketingContentSection({
   media?: ReactNode;
   /** `narrow` (default): five of twelve columns. `wide`: the wider column. */
   mediaWidth?: "narrow" | "wide";
+  /** `end` (default): media after the text. `start`: before it, from laptops up. */
+  mediaPosition?: "start" | "end";
+  /** `section` (default): the section step. `subsection`: the smaller step for feature rows. */
+  headingSize?: "section" | "subsection";
   layout?: "stacked" | "split";
   /** Applies to stacked sections without media. */
   alignment?: "start" | "center";
-  tone?: "default" | "page" | "brand" | "subtle";
+  tone?: "default" | "page" | "panel" | "brand" | "subtle";
   /** A decorative layer behind the content, hidden from assistive technology. */
   decoration?: ReactNode;
   children?: ReactNode;
@@ -79,7 +89,8 @@ export function MarketingContentSection({
       <h2
         id={headingIdentifier}
         className={cn(
-          "text-balance text-section font-bold",
+          "text-balance font-bold",
+          headingSize === "subsection" ? "text-subsection" : "text-section",
           isBrand ? "text-primary-foreground" : "text-foreground"
         )}
       >
@@ -118,6 +129,7 @@ export function MarketingContentSection({
         "py-12 md:py-20",
         tone === "default" && "bg-card",
         tone === "page" && "bg-background",
+        tone === "panel" && "bg-panel",
         isBrand && "bg-primary text-primary-foreground",
         tone === "subtle" && "bg-accent-subtle",
         decoration !== undefined && "relative isolate overflow-hidden"
@@ -130,7 +142,10 @@ export function MarketingContentSection({
           decoration !== undefined && "relative",
           (isSplit || (hasMedia && !hasWideMedia)) &&
             "lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16",
-          hasWideMedia && "lg:grid-cols-[505fr_610fr] lg:gap-x-[10%]",
+          hasWideMedia &&
+            (mediaPosition === "start"
+              ? "lg:grid-cols-[610fr_505fr] lg:gap-x-[10%]"
+              : "lg:grid-cols-[505fr_610fr] lg:gap-x-[10%]"),
           isSplit && "lg:items-start",
           hasMedia && "lg:items-center"
         )}
@@ -146,7 +161,14 @@ export function MarketingContentSection({
               {opening}
               {children}
             </div>
-            <div className={cn(!hasWideMedia && "lg:col-span-5")}>{media}</div>
+            <div
+              className={cn(
+                !hasWideMedia && "lg:col-span-5",
+                mediaPosition === "start" && "lg:order-first"
+              )}
+            >
+              {media}
+            </div>
           </>
         ) : (
           <>

@@ -35,6 +35,9 @@ const audienceCardVariants = createClassVariants(
   }
 );
 
+/** The grey card of an audience the product does not focus on. */
+const DIMMED_CARD_CLASSES = "bg-muted text-muted-foreground";
+
 export type MarketingAudienceTint = NonNullable<
   VariantProperties<typeof audienceCardVariants>["tint"]
 >;
@@ -48,6 +51,13 @@ export interface MarketingAudience {
    */
   illustration: ReactNode;
   tint: MarketingAudienceTint;
+  /**
+   * Shown dimmed on a grey card, for an audience another product serves.
+   * Pair it with `hint` so the difference is not left to colour alone.
+   */
+  dimmed?: boolean;
+  /** Read aloud after the name, such as "Served by PharmaDesk". */
+  hint?: string;
   /** Optional link, such as a Next.js `Link`; the whole card opens it. */
   link?: ReactElement<{
     className?: string;
@@ -62,11 +72,15 @@ function AudienceCardContent({ audience }: { audience: MarketingAudience }) {
       <span
         aria-hidden="true"
         data-audience-icon=""
-        className="size-[4.75rem] [&>svg]:size-full"
+        className={cn(
+          "size-[4.75rem] [&>svg]:size-full",
+          audience.dimmed && "opacity-40 grayscale"
+        )}
       >
         {audience.illustration}
       </span>
       <span className="text-balance text-item-title">{audience.label}</span>
+      {audience.hint && <span className="sr-only">{audience.hint}</span>}
     </>
   );
 }
@@ -99,6 +113,7 @@ export function MarketingAudienceGrid({
               "data-audience-card": "",
               className: cn(
                 audienceCardVariants({ tint: audience.tint }),
+                audience.dimmed && DIMMED_CARD_CLASSES,
                 "transition-[box-shadow,transform] duration-200 motion-reduce:transition-none",
                 LINKED_SURFACE_CLASSES,
                 audience.link.props.className
@@ -108,7 +123,10 @@ export function MarketingAudienceGrid({
           ) : (
             <div
               data-audience-card=""
-              className={audienceCardVariants({ tint: audience.tint })}
+              className={cn(
+                audienceCardVariants({ tint: audience.tint }),
+                audience.dimmed && DIMMED_CARD_CLASSES
+              )}
             >
               <AudienceCardContent audience={audience} />
             </div>
