@@ -15,8 +15,8 @@ export function MarketingCheckList({
   items: readonly string[];
   /** Names the list for assistive technology when no heading does. */
   label?: string;
-  /** `default`: body text. `small`: the small step, for dense cards. */
-  size?: "default" | "small";
+  /** `default`: body text. `medium`: the 16 px label step. `small`: the small step, for dense cards. */
+  size?: "default" | "medium" | "small";
   className?: string;
 }) {
   return (
@@ -26,7 +26,9 @@ export function MarketingCheckList({
           key={item}
           className={cn(
             "flex items-start gap-3 text-copy",
-            size === "small" ? "gap-2.5 text-small" : "text-body"
+            size === "small" && "gap-2.5 text-small",
+            size === "medium" && "text-label font-normal",
+            size === "default" && "text-body"
           )}
         >
           <span

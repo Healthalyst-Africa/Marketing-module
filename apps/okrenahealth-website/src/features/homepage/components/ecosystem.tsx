@@ -16,7 +16,12 @@ import { ProductCardLink } from "~/shared/products/components/product-card-link"
  * travelling signal, on the dark brand
  * panel with its glow, contour lines and a very faint map of Africa.
  */
-export default function Ecosystem() {
+export default function Ecosystem({
+  highlightedProductName,
+}: {
+  /** On a product's own page: the product to single out in the diagram. */
+  highlightedProductName?: string;
+}) {
   return (
     <MarketingContentSection
       identifier={HOMEPAGE_ECOSYSTEM_CONTENT.identifier}
@@ -35,6 +40,7 @@ export default function Ecosystem() {
       <MarketingHubDiagram
         tone="brand"
         nodeStyle="disc"
+        highlightedTitle={highlightedProductName}
         hub={<OkrenaHealthMark colour="white" />}
         listLabel={HOMEPAGE_ECOSYSTEM_CONTENT.listLabel}
         nodes={HOMEPAGE_ECOSYSTEM_CONTENT.productOrder.map((productName) => {

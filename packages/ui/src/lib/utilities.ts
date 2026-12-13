@@ -8,7 +8,9 @@ import { extendTailwindMerge } from "tailwind-merge";
  */
 const TYPE_SCALE_STEPS = [
   "display",
+  "headline",
   "section",
+  "subsection",
   "card-title",
   "item-title",
   "lede",

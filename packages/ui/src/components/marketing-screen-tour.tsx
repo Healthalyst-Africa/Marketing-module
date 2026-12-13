@@ -22,12 +22,28 @@ export interface MarketingScreenTourStop {
   kind: "row" | "target";
 }
 
-/** How long each stop stays highlighted. */
-const STOP_PAUSE_IN_MILLISECONDS = 1900;
-/** How long a press lasts. */
-const PRESS_PAUSE_IN_MILLISECONDS = 200;
-/** How long the screen rests, plain, between rounds. */
-const ROUND_PAUSE_IN_MILLISECONDS = 3000;
+/** How long the tour takes at each pace, in milliseconds. */
+const TOUR_PACES = {
+  default: {
+    stop: 1900,
+    pressableStop: 1100,
+    press: 200,
+    roundRest: 3000,
+    highlightClasses: "duration-700",
+    pointerClasses: "duration-1000",
+  },
+  /** Brisk: for a page of several screens that visitors scan quickly. */
+  quick: {
+    stop: 950,
+    pressableStop: 550,
+    press: 130,
+    roundRest: 1400,
+    highlightClasses: "duration-300",
+    pointerClasses: "duration-500",
+  },
+} as const;
+
+export type MarketingScreenTourPace = keyof typeof TOUR_PACES;
 /** Rounds played before the screen stays still (WCAG 2.2.2). */
 const ROUND_COUNT = 3;
 
@@ -41,8 +57,10 @@ interface TourMoment {
 /** Every moment of one round: each stop in turn, then a rest. */
 function buildTourMoments(
   stops: readonly MarketingScreenTourStop[],
-  hasPointer: boolean
+  hasPointer: boolean,
+  pace: MarketingScreenTourPace
 ) {
+  const timing = TOUR_PACES[pace];
   const moments: TourMoment[] = [];
 
   stops.forEach((stop, stopIndex) => {
@@ -51,19 +69,19 @@ function buildTourMoments(
     moments.push({
       stopIndex,
       isPressed: false,
-      pauseInMilliseconds: isPressable ? 1100 : STOP_PAUSE_IN_MILLISECONDS,
+      pauseInMilliseconds: isPressable ? timing.pressableStop : timing.stop,
     });
 
     if (isPressable) {
       moments.push({
         stopIndex,
         isPressed: true,
-        pauseInMilliseconds: PRESS_PAUSE_IN_MILLISECONDS,
+        pauseInMilliseconds: timing.press,
       });
       moments.push({
         stopIndex,
         isPressed: false,
-        pauseInMilliseconds: STOP_PAUSE_IN_MILLISECONDS - 1100,
+        pauseInMilliseconds: timing.stop - timing.pressableStop,
       });
     }
   });
@@ -71,7 +89,7 @@ function buildTourMoments(
   moments.push({
     stopIndex: -1,
     isPressed: false,
-    pauseInMilliseconds: ROUND_PAUSE_IN_MILLISECONDS,
+    pauseInMilliseconds: timing.roundRest,
   });
 
   return moments;
@@ -111,6 +129,7 @@ export function MarketingScreenTour({
   pictureWidthInCard = 100,
   stops,
   hasPointer = false,
+  pace = "default",
   startDelayInMilliseconds = 0,
   className,
 }: {
@@ -118,13 +137,15 @@ export function MarketingScreenTour({
   pictureWidthInCard?: number;
   stops: readonly MarketingScreenTourStop[];
   hasPointer?: boolean;
+  /** `default` is calm; `quick` moves about twice as fast. */
+  pace?: MarketingScreenTourPace;
   /** Delay before the first round, to stagger several screens. */
   startDelayInMilliseconds?: number;
   className?: string;
 }) {
   const moments = useMemo(
-    () => buildTourMoments(stops, hasPointer),
-    [stops, hasPointer]
+    () => buildTourMoments(stops, hasPointer, pace),
+    [stops, hasPointer, pace]
   );
   const finalMomentIndex = moments.length - 1;
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -220,7 +241,8 @@ export function MarketingScreenTour({
       {shownStop && (
         <div
           className={cn(
-            "absolute transition-[left,top,width,height,opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "absolute transition-[left,top,width,height,opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)]",
+            TOUR_PACES[pace].highlightClasses,
             shownStop.kind === "row"
               ? "bg-primary/[0.06]"
               : "rounded-[0.9cqw] bg-primary/[0.04] ring-[0.25cqw] ring-primary/35",
@@ -243,7 +265,8 @@ export function MarketingScreenTour({
         <svg
           viewBox="0 0 24 24"
           className={cn(
-            "absolute w-[2.6cqw] drop-shadow-[0_0.2cqw_0.4cqw_rgb(6_38_32/0.3)] transition-[left,top,opacity,transform] duration-1000 ease-in-out",
+            "absolute w-[2.6cqw] drop-shadow-[0_0.2cqw_0.4cqw_rgb(6_38_32/0.3)] transition-[left,top,opacity,transform] ease-in-out",
+            TOUR_PACES[pace].pointerClasses,
             activeStop ? "opacity-100" : "opacity-0",
             isPressed ? "scale-90" : "scale-100"
           )}
