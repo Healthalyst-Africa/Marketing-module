@@ -11,7 +11,13 @@ const nextConfiguration = {
     ignoreBuildErrors: false,
   },
   compiler: {
-    removeConsole: process.env.NODE_ENV === "production",
+    // Drop debugging output from production builds, but keep errors and
+    // warnings: the API routes report storage and email failures with them,
+    // and they are the only record of those failures in Vercel's logs.
+    removeConsole:
+      process.env.NODE_ENV === "production"
+        ? { exclude: ["error", "warn"] }
+        : false,
   },
 };
 
