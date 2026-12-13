@@ -4,4 +4,5 @@ export const SITE_ROUTES = {
   about: "/about",
   contact: "/contact",
   careers: "/careers",
+  healthSchedule: "/solutions/healthschedule",
 } as const;

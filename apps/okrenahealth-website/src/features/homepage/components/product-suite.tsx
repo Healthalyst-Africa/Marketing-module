@@ -7,6 +7,7 @@ import {
 } from "@okrenahealth/ui/components/marketing-section";
 import { MarketingSectionHeading } from "@okrenahealth/ui/components/marketing-section-heading";
 import { HOMEPAGE_PRODUCT_SUITE_CONTENT } from "~/features/homepage/config/homepage-content";
+import { SITE_ROUTES } from "~/config/routes";
 import { createContactDestination } from "~/shared/contact/utilities/create-contact-destination";
 import { PRODUCT_ILLUSTRATIONS_BY_NAME } from "~/shared/products/config/product-illustrations";
 import { PRODUCT_PHOTOGRAPHS_BY_NAME } from "~/shared/products/config/product-photographs";
@@ -66,7 +67,13 @@ export default function ProductSuite() {
               </div>
             ),
             exploreLink: (
-              <Link href={createContactDestination(product.name)}>
+              <Link
+                href={
+                  product.name === "HealthSchedule"
+                    ? SITE_ROUTES.healthSchedule
+                    : createContactDestination(product.name)
+                }
+              >
                 Explore {product.name}
               </Link>
             ),

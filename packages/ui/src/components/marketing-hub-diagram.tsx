@@ -35,6 +35,16 @@ export interface MarketingHubNode {
 /** The pale mint disc behind each round destination's illustration. */
 const DISC_COLOUR = "color-mix(in srgb, rgb(var(--brand-mint)) 38%, white)";
 
+/** The disc of a destination that is not the highlighted one. */
+const DIMMED_DISC_COLOUR = "color-mix(in srgb, white 28%, hsl(var(--primary)))";
+
+/* With a highlighted destination, it keeps a still gold ring. */
+const STILL_DISC_CLASSES = "shadow-[0_0_0_5px_hsl(var(--accent))]";
+
+/* The others are greyed out: no colour, faded, with a faint ring. */
+const GREYED_DISC_CLASSES =
+  "opacity-45 grayscale shadow-[0_0_0_5px_rgb(255_255_255/0.15)] group-hover:opacity-80 group-focus-visible:opacity-100";
+
 /* A round destination's disc takes a gold ring while the signal is lit. */
 const ACTIVE_DISC_CLASSES =
   "group-data-[signal=on]/hub:shadow-[0_0_0_6px_hsl(var(--accent)/0.85)] group-data-[signal=on]/hub:delay-700";
@@ -93,6 +103,7 @@ export function MarketingHubDiagram({
   playLabel = "Play animation",
   tone = "light",
   nodeStyle = "pill",
+  highlightedTitle,
   className,
 }: {
   /** The hub's content, such as a logo. */
@@ -114,11 +125,21 @@ export function MarketingHubDiagram({
    * `illustration`.
    */
   nodeStyle?: HubNodeStyle;
+  /**
+   * The title of the destination to single out, for a page about one
+   * product: its disc stays light, its connector turns gold and carries the
+   * signal alone, and the others are dimmed. Only for `nodeStyle="disc"`.
+   */
+  highlightedTitle?: string;
   className?: string;
 }) {
   const layout = hubLayoutFor(nodes.length, nodeStyle);
   const connectorTone = CONNECTOR_TONES[tone];
   const isDisc = nodeStyle === "disc";
+  const highlightedIndex = isDisc
+    ? nodes.findIndex((node) => node.title === highlightedTitle)
+    : -1;
+  const hasHighlight = highlightedIndex >= 0;
 
   return (
     <MarketingHubDiagramMotion
@@ -130,6 +151,7 @@ export function MarketingHubDiagram({
       connectorPaths={layout.connectorPaths}
       hubBoxClasses={layout.hubBoxClasses}
       hubShapeClasses={isDisc ? "rounded-full" : "rounded-[32px]"}
+      signalPathIndexes={hasHighlight ? [highlightedIndex] : undefined}
       className={className}
     >
       {tone === "light" && (
@@ -152,7 +174,11 @@ export function MarketingHubDiagram({
                 d={path}
                 pathLength={100}
                 fill="none"
-                className={connectorTone.line}
+                className={
+                  hasHighlight && pathIndex === highlightedIndex
+                    ? "stroke-accent"
+                    : connectorTone.line
+                }
                 strokeWidth="2"
                 strokeLinecap="round"
               />
@@ -162,9 +188,11 @@ export function MarketingHubDiagram({
                 cy={layout.connectorEnds[pathIndex]?.[1]}
                 r="4"
                 className={cn(
-                  connectorTone.end,
+                  hasHighlight && pathIndex === highlightedIndex
+                    ? "fill-accent"
+                    : connectorTone.end,
                   "transition-colors duration-500 motion-reduce:transition-none",
-                  ACTIVE_CONNECTOR_END_CLASSES
+                  !hasHighlight && ACTIVE_CONNECTOR_END_CLASSES
                 )}
               />
             </g>
@@ -215,18 +243,32 @@ export function MarketingHubDiagram({
                         aria-hidden="true"
                         style={
                           {
-                            "--illustration-base": DISC_COLOUR,
+                            "--illustration-base":
+                              hasHighlight && nodeIndex !== highlightedIndex
+                                ? DIMMED_DISC_COLOUR
+                                : DISC_COLOUR,
                           } as CSSProperties
                         }
                         className={cn(
                           "block aspect-square w-14 overflow-hidden rounded-full shadow-[0_0_0_6px_rgb(255_255_255/0.08)] transition-[box-shadow,transform] duration-500 ease-out motion-reduce:transition-none lg:w-full [&>svg]:size-full",
                           "group-hover:scale-[1.04] group-hover:shadow-[0_0_0_6px_hsl(var(--accent)/0.55)] group-focus-visible:shadow-[0_0_0_6px_hsl(var(--accent))] motion-reduce:group-hover:scale-100",
-                          ACTIVE_DISC_CLASSES
+                          hasHighlight
+                            ? nodeIndex === highlightedIndex
+                              ? STILL_DISC_CLASSES
+                              : GREYED_DISC_CLASSES
+                            : ACTIVE_DISC_CLASSES
                         )}
                       >
                         {node.illustration}
                       </span>
-                      <span className="text-sm font-semibold tracking-[0.01em] text-primary-foreground lg:absolute lg:left-1/2 lg:top-full lg:mt-2.5 lg:-translate-x-1/2 lg:whitespace-nowrap md:text-base">
+                      <span
+                        className={cn(
+                          "text-sm font-semibold tracking-[0.01em] text-primary-foreground lg:absolute lg:left-1/2 lg:top-full lg:mt-2.5 lg:-translate-x-1/2 lg:whitespace-nowrap md:text-base",
+                          hasHighlight &&
+                            nodeIndex !== highlightedIndex &&
+                            "text-primary-foreground/50"
+                        )}
+                      >
                         {node.title}
                         {node.accessibleSuffix && (
                           <span className="sr-only">
