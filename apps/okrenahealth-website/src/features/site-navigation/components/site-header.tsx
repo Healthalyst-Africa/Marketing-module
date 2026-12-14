@@ -9,6 +9,7 @@ import { PRODUCT_ILLUSTRATIONS_BY_NAME } from "~/shared/products/config/product-
 import {
   BRAND_HEADER_ROUTES,
   NAVIGATION_LINKS,
+  PATIENT_MENU_ENTRIES,
   SOLUTIONS_MENU_CONTENT,
   WAITLIST_ACTION,
 } from "~/features/site-navigation/config/site-navigation";
@@ -18,7 +19,7 @@ import {
 } from "~/config/company-phone";
 import { SITE_ROUTES } from "~/config/routes";
 import { scrollToSamePageSection } from "~/shared/navigation/utilities/scroll-to-same-page-section";
-import { PRODUCTS } from "~/shared/products/config/products";
+import { INSTITUTIONS } from "~/shared/products/config/institutions";
 import { SOLUTION_GROUPS } from "~/shared/products/config/solution-groups";
 import { createProductDestination } from "~/shared/products/utilities/create-product-destination";
 
@@ -35,21 +36,27 @@ export default function SiteHeader() {
         groups: SOLUTION_GROUPS.map((group) => ({
           label: group.label,
           items: group.productNames.flatMap((productName) => {
-            const product = PRODUCTS.find(
-              (candidate) => candidate.name === productName
+            const institution = INSTITUTIONS.find(
+              (candidate) => candidate.product === productName
             );
+            const entry = institution
+              ? {
+                  title: institution.name,
+                  description: `${institution.product} for ${institution.description}`,
+                }
+              : PATIENT_MENU_ENTRIES[productName];
 
-            if (!product) {
+            if (!entry) {
               return [];
             }
 
-            const destination = createProductDestination(product.name);
+            const destination = createProductDestination(productName);
 
             return [
               {
-                title: product.name,
-                description: product.tagline,
-                illustration: PRODUCT_ILLUSTRATIONS_BY_NAME[product.name],
+                title: entry.title,
+                description: entry.description,
+                illustration: PRODUCT_ILLUSTRATIONS_BY_NAME[productName],
                 link: (
                   <Link
                     href={destination}

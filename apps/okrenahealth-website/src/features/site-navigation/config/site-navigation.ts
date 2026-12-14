@@ -32,6 +32,24 @@ export const SOLUTIONS_MENU_CONTENT = {
   featurePhotograph: "/images/clinician-tablet.webp",
 } as const;
 
+/**
+ * Menu entries for the products that serve patients, which have no
+ * institution to name. Drafted; awaiting approval.
+ */
+export const PATIENT_MENU_ENTRIES: Record<
+  string,
+  { title: string; description: string }
+> = {
+  OkrenaWallet: {
+    title: "Patient payments",
+    description: "OkrenaWallet for paying for healthcare services",
+  },
+  "My Okrena": {
+    title: "Patients",
+    description: "My Okrena for finding care and booking appointments",
+  },
+};
+
 /** The footer's wording, as in Figma. */
 export const FOOTER_CONTENT = {
   description:
