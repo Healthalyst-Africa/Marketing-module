@@ -21,9 +21,8 @@ import {
   HOMEPAGE_AUDIENCES,
   HOMEPAGE_AUDIENCES_CONTENT,
 } from "~/features/homepage/config/homepage-content";
-import { createProductAnchor } from "~/shared/products/utilities/create-product-anchor";
+import { createProductDestination } from "~/shared/products/utilities/create-product-destination";
 import { scrollToSamePageSection } from "~/shared/navigation/utilities/scroll-to-same-page-section";
-import { SITE_ROUTES } from "~/config/routes";
 
 /** Figma's icon on each audience's card, keyed by its label. */
 const AUDIENCE_ICONS: Record<
@@ -61,12 +60,12 @@ export default function BuiltFor() {
           illustration: AUDIENCE_ICONS[audience.label],
           link: (
             <Link
-              href={`${SITE_ROUTES.home}#${createProductAnchor(audience.product)}`}
+              href={createProductDestination(audience.product)}
               aria-label={`${audience.label}: see ${audience.product}`}
               onClick={(clickEvent) =>
                 scrollToSamePageSection(
                   clickEvent,
-                  `${SITE_ROUTES.home}#${createProductAnchor(audience.product)}`,
+                  createProductDestination(audience.product),
                   currentPath
                 )
               }

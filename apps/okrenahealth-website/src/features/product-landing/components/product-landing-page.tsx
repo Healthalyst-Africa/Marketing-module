@@ -52,7 +52,7 @@ import type {
 } from "~/features/product-landing/types/product-landing-content";
 import WaitlistSection from "~/features/waitlist/components/waitlist-section";
 import { SamePageSectionLink } from "~/shared/navigation/components/same-page-section-link";
-import { createProductAnchor } from "~/shared/products/utilities/create-product-anchor";
+import { createProductDestination } from "~/shared/products/utilities/create-product-destination";
 
 const WAITLIST_DESTINATION = (pagePath: string) => `${pagePath}#waitlist`;
 
@@ -333,7 +333,7 @@ export default function ProductLandingPage({
               hint: isServed ? undefined : `Served by ${audience.product}`,
               link: (
                 <Link
-                  href={`${SITE_ROUTES.home}#${createProductAnchor(audience.product)}`}
+                  href={createProductDestination(audience.product)}
                   aria-label={
                     isServed
                       ? `${audience.label}: see ${audience.product}`
