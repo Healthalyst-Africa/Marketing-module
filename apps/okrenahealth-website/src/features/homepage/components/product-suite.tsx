@@ -15,6 +15,12 @@ import { PRODUCTS } from "~/shared/products/config/products";
 import { createProductAnchor } from "~/shared/products/utilities/create-product-anchor";
 import type { Product } from "~/shared/products/types/product";
 
+/** Products that have their own page; the others lead to the contact page. */
+const PRODUCT_PAGES_BY_NAME: Partial<Record<Product["name"], string>> = {
+  HealthSchedule: SITE_ROUTES.healthSchedule,
+  DentaFlow: SITE_ROUTES.dentaFlow,
+};
+
 const HEADING_IDENTIFIER = `${HOMEPAGE_PRODUCT_SUITE_CONTENT.identifier}-heading`;
 
 const ORDERED_PRODUCTS = HOMEPAGE_PRODUCT_SUITE_CONTENT.productOrder.flatMap(
@@ -69,9 +75,8 @@ export default function ProductSuite() {
             exploreLink: (
               <Link
                 href={
-                  product.name === "HealthSchedule"
-                    ? SITE_ROUTES.healthSchedule
-                    : createContactDestination(product.name)
+                  PRODUCT_PAGES_BY_NAME[product.name] ??
+                  createContactDestination(product.name)
                 }
               >
                 Explore {product.name}

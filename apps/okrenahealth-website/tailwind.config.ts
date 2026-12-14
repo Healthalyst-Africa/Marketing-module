@@ -78,6 +78,13 @@ const tailwindConfiguration = {
         page: "rgb(var(--brand-page) / <alpha-value>)",
         panel: "rgb(var(--brand-panel) / <alpha-value>)",
         mist: "rgb(var(--brand-mist) / <alpha-value>)",
+        /** Soft card tints on a product page's feature grid. */
+        tint: {
+          peach: "rgb(var(--brand-tint-peach) / <alpha-value>)",
+          sand: "rgb(var(--brand-tint-sand) / <alpha-value>)",
+          mint: "rgb(var(--brand-tint-mint) / <alpha-value>)",
+          sage: "rgb(var(--brand-tint-sage) / <alpha-value>)",
+        },
         /** Body text. Not `text`, which would read `text-text`. */
         copy: "rgb(var(--brand-copy) / <alpha-value>)",
         edge: {
