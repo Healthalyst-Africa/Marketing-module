@@ -42,6 +42,8 @@ export function MarketingSectionHeading({
   headingLevel = 2,
   alignment,
   tone,
+  introductionSize = "lede",
+  introductionWidth = "default",
   className,
 }: {
   heading: ReactNode;
@@ -49,6 +51,10 @@ export function MarketingSectionHeading({
   /** For `aria-labelledby` on the section. */
   headingIdentifier?: string;
   headingLevel?: 2 | 3;
+  /** `lede` (20 px, default) or `body` (18 px, as product pages set it). */
+  introductionSize?: "lede" | "body";
+  /** `narrow` holds the introduction to 472 px, as some Figma sections do. */
+  introductionWidth?: "default" | "narrow";
   className?: string;
 } & VariantProperties<typeof sectionHeadingVariants>) {
   const HeadingElement = headingLevel === 3 ? "h3" : "h2";
@@ -65,7 +71,9 @@ export function MarketingSectionHeading({
         <p
           data-slot="introduction"
           className={cn(
-            "max-w-[60ch] text-pretty text-lede",
+            "text-pretty",
+            introductionWidth === "narrow" ? "max-w-[472px]" : "max-w-[60ch]",
+            introductionSize === "body" ? "text-body" : "text-lede",
             alignment === "split" && "lg:justify-self-end"
           )}
         >

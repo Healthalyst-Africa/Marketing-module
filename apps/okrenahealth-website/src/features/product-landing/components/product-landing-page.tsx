@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
 import { MarketingAudienceGrid } from "@okrenahealth/ui/components/marketing-audience-grid";
+import { MarketingBentoGrid } from "@okrenahealth/ui/components/marketing-bento-grid";
 import { MarketingBreadcrumb } from "@okrenahealth/ui/components/marketing-breadcrumb";
-import { MarketingCheckList } from "@okrenahealth/ui/components/marketing-check-list";
 import { MarketingClosingBand } from "@okrenahealth/ui/components/marketing-closing-band";
 import { MarketingContentSection } from "@okrenahealth/ui/components/marketing-content-section";
 import { MarketingFeatureGrid } from "@okrenahealth/ui/components/marketing-feature-grid";
@@ -17,7 +17,11 @@ import {
 } from "@okrenahealth/ui/components/marketing-section";
 import { MarketingSectionHeading } from "@okrenahealth/ui/components/marketing-section-heading";
 import {
+  AppointmentCalendarBenefitIcon,
   BranchesBenefitIcon,
+  ClinicalPlanBenefitIcon,
+  DentalBenefitIcon,
+  PatientCardBenefitIcon,
   PatientRecordsBenefitIcon,
   QueueBenefitIcon,
   SchedulingBenefitIcon,
@@ -42,6 +46,7 @@ import {
 import Ecosystem from "~/features/homepage/components/ecosystem";
 import type {
   ProductLandingBenefitIcon,
+  ProductLandingFeatures,
   ProductLandingContent,
   ProductLandingPicture,
 } from "~/features/product-landing/types/product-landing-content";
@@ -56,6 +61,10 @@ const BENEFIT_ICONS: Record<ProductLandingBenefitIcon, ReactNode> = {
   scheduling: <SchedulingBenefitIcon />,
   queue: <QueueBenefitIcon />,
   branches: <BranchesBenefitIcon />,
+  patientCard: <PatientCardBenefitIcon />,
+  appointmentCalendar: <AppointmentCalendarBenefitIcon />,
+  clinicalPlan: <ClinicalPlanBenefitIcon />,
+  dental: <DentalBenefitIcon />,
 };
 
 /** Figma's icon on each audience's card, keyed by its label. */
@@ -86,10 +95,12 @@ function ProductPicture({
   picture,
   priority = false,
   startDelayInMilliseconds = 300,
+  sizes = "(min-width: 1280px) 610px, (min-width: 1024px) 50vw, 100vw",
 }: {
   picture: ProductLandingPicture;
   priority?: boolean;
   startDelayInMilliseconds?: number;
+  sizes?: string;
 }) {
   const image = (
     <Image
@@ -99,7 +110,7 @@ function ProductPicture({
       height={picture.height}
       priority={priority}
       quality={90}
-      sizes="(min-width: 1280px) 610px, (min-width: 1024px) 50vw, 100vw"
+      sizes={sizes}
       className="h-auto w-full"
     />
   );
@@ -124,6 +135,67 @@ function ProductPicture({
         )}
       </div>
     </MarketingReveal>
+  );
+}
+
+/** The parts of the product as a bento grid of cards under one heading. */
+function FeatureBento({ features }: { features: ProductLandingFeatures }) {
+  const headingIdentifier = `${features.identifier}-heading`;
+
+  return (
+    <MarketingSection
+      id={features.identifier}
+      aria-labelledby={headingIdentifier}
+      className="bg-background"
+    >
+      <MarketingContainer className="max-w-[1320px]">
+        <MarketingSectionHeading
+          alignment="split"
+          introductionSize="body"
+          headingIdentifier={headingIdentifier}
+          heading={features.heading}
+          introduction={features.introduction}
+          introductionWidth={
+            features.hasNarrowIntroduction ? "narrow" : "default"
+          }
+          className="mb-section-heading"
+        />
+        <MarketingBentoGrid
+          label={features.heading}
+          descriptionSize={features.descriptionSize}
+          rows={features.rows.map((row) => ({
+            proportions: row.proportions,
+            height: row.height,
+            cards: row.cards.map((card, cardIndex) => ({
+              identifier: card.identifier,
+              title: card.title,
+              description: card.description,
+              tone: card.tone,
+              arrangement: card.arrangement,
+              mediaPlacement: card.placement,
+              textWidth: card.textWidth,
+              backdrop: card.backdropSource ? (
+                <Image
+                  src={card.backdropSource}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 715px, 100vw"
+                  quality={85}
+                  className="object-cover"
+                />
+              ) : undefined,
+              media: card.picture ? (
+                <ProductPicture
+                  picture={card.picture}
+                  startDelayInMilliseconds={300 + cardIndex * 700}
+                  sizes="(min-width: 1280px) 460px, (min-width: 1024px) 40vw, 100vw"
+                />
+              ) : undefined,
+            })),
+          }))}
+        />
+      </MarketingContainer>
+    </MarketingSection>
   );
 }
 
@@ -203,9 +275,13 @@ export default function ProductLandingPage({
         note={
           <p>
             <strong className="font-bold">{hero.note.lead}</strong>
-            <span aria-hidden="true"> · </span>
-            <span className="sr-only">. </span>
-            {hero.note.detail}
+            {hero.note.detail !== undefined && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <span className="sr-only">. </span>
+                {hero.note.detail}
+              </>
+            )}
           </p>
         }
         media={<ProductPicture picture={hero.screens} priority />}
@@ -216,9 +292,10 @@ export default function ProductLandingPage({
         aria-labelledby={benefitsHeadingIdentifier}
         className="bg-accent-subtle"
       >
-        <MarketingContainer>
+        <MarketingContainer className="max-w-[1320px]">
           <MarketingSectionHeading
             alignment="split"
+            introductionSize="body"
             headingIdentifier={benefitsHeadingIdentifier}
             heading={benefits.heading}
             introduction={benefits.introduction}
@@ -236,28 +313,7 @@ export default function ProductLandingPage({
         </MarketingContainer>
       </MarketingSection>
 
-      <div id={features.identifier} className="scroll-mt-20">
-        {features.items.map((feature, index) => (
-          <MarketingContentSection
-            key={feature.identifier}
-            identifier={feature.identifier}
-            heading={feature.heading}
-            headingSize="subsection"
-            introduction={<p>{feature.description}</p>}
-            tone={index % 2 === 0 ? "page" : "panel"}
-            mediaWidth="wide"
-            mediaPosition={index % 2 === 0 ? "end" : "start"}
-            media={<ProductPicture picture={feature.picture} />}
-          >
-            <MarketingCheckList
-              label={`${feature.heading} Key points`}
-              items={feature.points}
-              size="medium"
-              className="mx-auto w-fit text-start lg:mx-0"
-            />
-          </MarketingContentSection>
-        ))}
-      </div>
+      <FeatureBento features={features} />
 
       <MarketingContentSection
         identifier={audiences.identifier}
