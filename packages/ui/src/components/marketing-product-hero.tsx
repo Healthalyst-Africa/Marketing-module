@@ -45,7 +45,7 @@ export function MarketingProductHero({
         <div className="absolute inset-0 bg-primary/50" />
         <div className="absolute inset-0 bg-gradient-to-r from-primary/60 via-primary/20 to-transparent" />
       </div>
-      <MarketingContainer className="grid gap-10 py-12 md:py-16 lg:gap-12 lg:py-[100px]">
+      <MarketingContainer className="grid max-w-[1320px] gap-10 py-12 md:py-16 lg:gap-12 lg:py-[100px]">
         {breadcrumb}
         <div className="grid items-center gap-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-x-10">
           <div className="grid content-center gap-6">

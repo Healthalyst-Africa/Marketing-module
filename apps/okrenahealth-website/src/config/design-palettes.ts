@@ -37,6 +37,11 @@ export const OKRENA_HEALTH_COLOURS = {
   page: "#FBFBFB",
   /** Product card text panels, the footer, quiet fills. */
   panel: "#F4F6F5",
+  /** Soft card tints on a product page's feature grid (Figma). */
+  tintPeach: "#FDF7EC",
+  tintSand: "#FDF5E3",
+  tintMint: "#EBF9EE",
+  tintSage: "#F3F9EE",
   /** Circles in the hub diagram, illustration discs. */
   mist: "#D7E1DA",
   /** Headings on light surfaces. */
@@ -269,6 +274,10 @@ const BRAND_COLOURS: Record<string, OkrenaHealthColourName> = {
   page: "page",
   panel: "panel",
   mist: "mist",
+  "tint-peach": "tintPeach",
+  "tint-sand": "tintSand",
+  "tint-mint": "tintMint",
+  "tint-sage": "tintSage",
   copy: "copy",
   edge: "edge",
   "edge-strong": "edgeStrong",

@@ -23,9 +23,16 @@ export interface ProductLandingPicture {
   tour?: ProductLandingTour;
 }
 
-/** The four icons the benefits row can use. */
+/** The icons the benefits row can use. */
 export type ProductLandingBenefitIcon =
-  "patientRecords" | "scheduling" | "queue" | "branches";
+  | "patientRecords"
+  | "scheduling"
+  | "queue"
+  | "branches"
+  | "patientCard"
+  | "appointmentCalendar"
+  | "clinicalPlan"
+  | "dental";
 
 export interface ProductLandingBenefit {
   icon: ProductLandingBenefitIcon;
@@ -33,13 +40,36 @@ export interface ProductLandingBenefit {
   description: string;
 }
 
-/** One row of the page: a heading, a paragraph, four points and a picture. */
-export interface ProductLandingFeature {
+/** One card of a bento grid: words, and usually a picture of the product. */
+export interface ProductLandingBentoCard {
+  identifier: string;
+  title: string;
+  description: string;
+  tone: "forest" | "cream" | "panel" | "peach" | "sand" | "mint" | "sage";
+  arrangement: "text" | "below" | "beside";
+  placement?: "inset" | "bleed";
+  textWidth?: "narrow" | "medium" | "wide";
+  picture?: ProductLandingPicture;
+  /** A patterned photograph behind the card. */
+  backdropSource?: string;
+}
+
+export interface ProductLandingBentoRow {
+  proportions: "wide-and-narrow" | "wide-and-two-narrow" | "wider-and-narrow";
+  height: "tall" | "short";
+  cards: readonly ProductLandingBentoCard[];
+}
+
+/** The parts of a product as a bento grid of cards under a heading. */
+export interface ProductLandingFeatures {
   identifier: string;
   heading: string;
-  description: string;
-  points: readonly string[];
-  picture: ProductLandingPicture;
+  introduction: string;
+  /** The size of the cards' descriptions: 16 px (`label`) or 18 px (`body`). */
+  descriptionSize: "body" | "label";
+  /** Holds the introduction to 472 px, where the design does. */
+  hasNarrowIntroduction?: boolean;
+  rows: readonly ProductLandingBentoRow[];
 }
 
 /** Everything a product's own page says, in the order the page shows it. */
@@ -54,7 +84,7 @@ export interface ProductLandingContent {
     headingLines: readonly string[];
     lede: string;
     exploreLabel: string;
-    note: { lead: string; detail: string };
+    note: { lead: string; detail?: string };
     backgroundPhotograph: string;
     screens: ProductLandingPicture;
   };
@@ -64,10 +94,7 @@ export interface ProductLandingContent {
     introduction: string;
     items: readonly ProductLandingBenefit[];
   };
-  features: {
-    identifier: string;
-    items: readonly ProductLandingFeature[];
-  };
+  features: ProductLandingFeatures;
   audiences: {
     identifier: string;
     heading: string;
