@@ -12,15 +12,15 @@ import {
   SOLUTIONS_MENU_CONTENT,
   WAITLIST_ACTION,
 } from "~/features/site-navigation/config/site-navigation";
-import { INSTITUTIONS } from "~/shared/products/config/institutions";
 import {
   COMPANY_PHONE_DESTINATION,
   COMPANY_PHONE_LOCAL_NUMBER,
 } from "~/config/company-phone";
 import { SITE_ROUTES } from "~/config/routes";
 import { scrollToSamePageSection } from "~/shared/navigation/utilities/scroll-to-same-page-section";
+import { PRODUCTS } from "~/shared/products/config/products";
 import { SOLUTION_GROUPS } from "~/shared/products/config/solution-groups";
-import { createProductAnchor } from "~/shared/products/utilities/create-product-anchor";
+import { createProductDestination } from "~/shared/products/utilities/create-product-destination";
 
 export default function SiteHeader() {
   const currentPath = usePathname();
@@ -35,27 +35,28 @@ export default function SiteHeader() {
         groups: SOLUTION_GROUPS.map((group) => ({
           label: group.label,
           items: group.productNames.flatMap((productName) => {
-            const institution = INSTITUTIONS.find(
-              (candidate) => candidate.product === productName
+            const product = PRODUCTS.find(
+              (candidate) => candidate.name === productName
             );
 
-            if (!institution) {
+            if (!product) {
               return [];
             }
 
+            const destination = createProductDestination(product.name);
+
             return [
               {
-                title: institution.name,
-                description: `${institution.product} for ${institution.description}`,
-                illustration:
-                  PRODUCT_ILLUSTRATIONS_BY_NAME[institution.product],
+                title: product.name,
+                description: product.tagline,
+                illustration: PRODUCT_ILLUSTRATIONS_BY_NAME[product.name],
                 link: (
                   <Link
-                    href={`${SITE_ROUTES.home}#${createProductAnchor(institution.product)}`}
+                    href={destination}
                     onClick={(clickEvent) =>
                       scrollToSamePageSection(
                         clickEvent,
-                        `${SITE_ROUTES.home}#${createProductAnchor(institution.product)}`,
+                        destination,
                         currentPath
                       )
                     }
