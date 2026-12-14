@@ -52,6 +52,19 @@ export interface MarketingMenuItem {
 }
 
 /**
+ * The menu's columns for three or four groups: one for each group and, with a
+ * feature, a fixed one for its photograph. Written out so Tailwind finds them.
+ */
+const GROUP_COLUMNS: Record<number, string> = {
+  3: "grid-cols-3",
+  4: "grid-cols-4",
+};
+const FEATURE_COLUMNS: Record<number, string> = {
+  3: "grid-cols-[repeat(3,minmax(0,1fr))_240px]",
+  4: "grid-cols-[repeat(4,minmax(0,1fr))_200px]",
+};
+
+/**
  * The picture beside a menu item: its illustration, or else its ringed icon.
  * Items highlight with the illustration disc's colour, so the disc turns to
  * the card colour while its item is hovered or focused.
@@ -189,7 +202,7 @@ export function MarketingNavigation({
                 {menu.label}
               </NavigationMenuTrigger>
               <NavigationMenuContent switchMotion="none" className="md:w-full">
-                <MarketingContainer className="py-8">
+                <MarketingContainer className="max-w-none py-8 md:px-8 xl:px-12">
                   {menu.heading && (
                     <p className="text-lg font-semibold tracking-[-0.01em] text-foreground">
                       {menu.heading}
@@ -197,11 +210,11 @@ export function MarketingNavigation({
                   )}
                   <div
                     className={cn(
-                      "grid gap-x-8",
+                      "grid gap-x-6",
                       menu.heading && "mt-10",
                       menu.feature
-                        ? "grid-cols-[repeat(3,minmax(0,1fr))_220px]"
-                        : "grid-cols-3"
+                        ? FEATURE_COLUMNS[menu.groups.length]
+                        : GROUP_COLUMNS[menu.groups.length]
                     )}
                   >
                     {menu.groups.map((group) => (

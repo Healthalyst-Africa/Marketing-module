@@ -10,9 +10,8 @@ import {
   FOOTER_CONTENT,
   FOOTER_LEGAL_LINKS,
 } from "~/features/site-navigation/config/site-navigation";
-import { SITE_ROUTES } from "~/config/routes";
 import { PRODUCTS } from "~/shared/products/config/products";
-import { createProductAnchor } from "~/shared/products/utilities/create-product-anchor";
+import { createProductDestination } from "~/shared/products/utilities/create-product-destination";
 import { scrollToSamePageSection } from "~/shared/navigation/utilities/scroll-to-same-page-section";
 import type { SiteLink } from "~/features/site-navigation/types/site-navigation";
 
@@ -65,11 +64,11 @@ export default function SiteFooter() {
           links: PRODUCTS.map((product) => (
             <Link
               key={product.name}
-              href={`${SITE_ROUTES.home}#${createProductAnchor(product.name)}`}
+              href={createProductDestination(product.name)}
               onClick={(clickEvent) =>
                 scrollToSamePageSection(
                   clickEvent,
-                  `${SITE_ROUTES.home}#${createProductAnchor(product.name)}`,
+                  createProductDestination(product.name),
                   currentPath
                 )
               }

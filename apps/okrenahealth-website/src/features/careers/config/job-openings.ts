@@ -16,7 +16,7 @@ export const JOB_OPENINGS: readonly JobOpening[] = [
     summary:
       "Design clear, dependable software for the hospitals, laboratories and pharmacies that use our products.",
     introduction:
-      "You will design across our six products, working with product, engineering and the people who use them every day: clinicians, laboratory scientists, pharmacists and administrators. The work is used in busy facilities, on shared devices and slow connections, so clarity matters more than decoration.",
+      "You will design across our eight products, working with product, engineering and the people who use them every day: clinicians, laboratory scientists, pharmacists and administrators. The work is used in busy facilities, on shared devices and slow connections, so clarity matters more than decoration.",
     responsibilities: [
       "Design complete flows, from research and early sketches to high-fidelity designs and prototypes.",
       "Turn real clinical and administrative workflows into simple, consistent interfaces with product and engineering.",
@@ -46,7 +46,7 @@ export const JOB_OPENINGS: readonly JobOpening[] = [
     summary:
       "Shape how hospitals, laboratories and other institutions across Africa discover and choose Okrena Health.",
     introduction:
-      "You will own how we take six products to the institutions they serve, from positioning and messaging to the campaigns that bring in enquiries. You will work closely with product and with the team that talks to institutions every day.",
+      "You will own how we take eight products to the institutions they serve, from positioning and messaging to the campaigns that bring in enquiries. You will work closely with product and with the team that talks to institutions every day.",
     responsibilities: [
       "Build and run the marketing plan for our products and the institutions they serve.",
       "Define positioning and messaging for each audience, with product and the commercial team.",
