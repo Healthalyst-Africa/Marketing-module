@@ -36,8 +36,11 @@ export interface HubLayout {
   destinationPositions: readonly string[];
 }
 
-/** How the destinations are drawn: pill cards or round discs. */
-export type HubNodeStyle = "pill" | "disc";
+/**
+ * How the destinations are drawn: pill cards, round discs with the title
+ * below, or round discs with the title beside (the About page's diagram).
+ */
+export type HubNodeStyle = "pill" | "disc" | "beside";
 
 const CANVAS_WIDTH = 1200;
 /** Where connectors leave the hub's left edge. */
@@ -49,6 +52,16 @@ const HUB_LEFT_EDGE = 490;
  * edge is at 120.
  */
 const DESTINATION_LEFT_EDGES = { pill: 300, disc: 120 } as const;
+
+/*
+ * The "beside" canvas is 1020 units wide: discs 76 across at the left edge and
+ * at 815, each with its title to its right. Left connectors start just after
+ * the title (230); right connectors end at the disc (815).
+ */
+const BESIDE_CANVAS_WIDTH = 1020;
+const BESIDE_HUB_LEFT_EDGE = 420;
+const BESIDE_LEFT_END = 230;
+const BESIDE_RIGHT_END = 815;
 /** Radius of each connector's rounded corners. */
 const CORNER_RADIUS = 15;
 
@@ -65,11 +78,18 @@ function mirror(distance: number) {
 function connectorPath(
   side: HubSide,
   row: HubRow,
-  destinationLeftEdge: number
+  destinationLeftEdge: number,
+  canvas: { width: number; hubLeftEdge: number } = {
+    width: CANVAS_WIDTH,
+    hubLeftEdge: HUB_LEFT_EDGE,
+  }
 ) {
-  const place = side === "left" ? (distance: number) => distance : mirror;
+  const place =
+    side === "left"
+      ? (distance: number) => distance
+      : (distance: number) => canvas.width - distance;
   const outward = side === "left" ? -1 : 1;
-  const hubEdge = place(HUB_LEFT_EDGE);
+  const hubEdge = place(canvas.hubLeftEdge);
   const destinationEdge = place(destinationLeftEdge);
 
   if (row.exit === row.destination) {
@@ -91,7 +111,7 @@ function connectorPath(
 function buildLayout(
   height: number,
   rows: readonly HubRow[],
-  nodeStyle: HubNodeStyle,
+  nodeStyle: "pill" | "disc",
   classes: Pick<
     HubLayout,
     "aspectClasses" | "hubBoxClasses" | "destinationPositions"
@@ -148,6 +168,55 @@ const FOUR_A_SIDE_CLASSES = {
   hubBoxClasses:
     "lg:absolute lg:left-[40.83%] lg:top-[34.29%] lg:size-auto lg:h-[31.43%] lg:w-[18.33%]",
 } as const;
+
+/*
+ * Four a side with the titles beside the discs, on a 360 unit tall canvas.
+ * Each connector runs from its destination to a point on the hub's edge, the
+ * outer rows turning further out than the inner ones.
+ */
+const BESIDE_ROWS: readonly HubRow[] = [
+  { exit: 139, destination: 38, turn: 357 },
+  { exit: 166, destination: 130, turn: 327 },
+  { exit: 191, destination: 222, turn: 327 },
+  { exit: 223, destination: 314, turn: 357 },
+];
+const BESIDE_LAYOUT: HubLayout = {
+  viewBox: `0 0 ${BESIDE_CANVAS_WIDTH} 360`,
+  aspectClasses: "lg:aspect-[1020/360]",
+  connectorPaths: (["left", "right"] as const).flatMap((side) =>
+    BESIDE_ROWS.map((row) =>
+      connectorPath(
+        side,
+        row,
+        side === "left"
+          ? BESIDE_LEFT_END
+          : BESIDE_CANVAS_WIDTH - BESIDE_RIGHT_END,
+        { width: BESIDE_CANVAS_WIDTH, hubLeftEdge: BESIDE_HUB_LEFT_EDGE }
+      )
+    )
+  ),
+  connectorEnds: (["left", "right"] as const).flatMap((side) =>
+    BESIDE_ROWS.map(
+      (row) =>
+        [
+          side === "left" ? BESIDE_LEFT_END : BESIDE_RIGHT_END,
+          row.destination,
+        ] as const
+    )
+  ),
+  hubBoxClasses:
+    "lg:absolute lg:left-[42.6%] lg:top-[31.7%] lg:size-auto lg:h-[37.5%] lg:w-[13.2%]",
+  destinationPositions: [
+    "lg:left-0 lg:top-[10.56%]",
+    "lg:left-0 lg:top-[36.11%]",
+    "lg:left-0 lg:top-[61.67%]",
+    "lg:left-0 lg:top-[87.22%]",
+    "lg:left-[79.9%] lg:top-[10.56%]",
+    "lg:left-[79.9%] lg:top-[36.11%]",
+    "lg:left-[79.9%] lg:top-[61.67%]",
+    "lg:left-[79.9%] lg:top-[87.22%]",
+  ],
+};
 
 /*
  * Pills are placed by their left edge; discs by their centre (the list item
@@ -216,5 +285,8 @@ export function hubLayoutFor(
   destinationCount: number,
   nodeStyle: HubNodeStyle
 ): HubLayout {
+  if (nodeStyle === "beside") {
+    return BESIDE_LAYOUT;
+  }
   return LAYOUTS[nodeStyle][destinationCount > 6 ? "four" : "three"];
 }

@@ -120,7 +120,6 @@ function ProductPicture({
       <div
         role={picture.tour ? "img" : undefined}
         aria-label={picture.tour ? picture.alternativeText : undefined}
-        className="transition-[opacity,transform] duration-700 ease-out group-data-[revealed=false]/reveal:translate-y-6 group-data-[revealed=false]/reveal:opacity-0 motion-reduce:transition-none motion-reduce:group-data-[revealed=false]/reveal:translate-y-0 motion-reduce:group-data-[revealed=false]/reveal:opacity-100"
       >
         {picture.tour ? (
           <MarketingScreenTour
@@ -149,18 +148,21 @@ function FeatureBento({ features }: { features: ProductLandingFeatures }) {
       className="bg-background"
     >
       <MarketingContainer className="max-w-[1320px]">
-        <MarketingSectionHeading
-          alignment="split"
-          introductionSize="body"
-          headingIdentifier={headingIdentifier}
-          heading={features.heading}
-          introduction={features.introduction}
-          introductionWidth={
-            features.hasNarrowIntroduction ? "narrow" : "default"
-          }
-          className="mb-section-heading"
-        />
+        <MarketingReveal>
+          <MarketingSectionHeading
+            alignment="split"
+            introductionSize="body"
+            headingIdentifier={headingIdentifier}
+            heading={features.heading}
+            introduction={features.introduction}
+            introductionWidth={
+              features.hasNarrowIntroduction ? "narrow" : "default"
+            }
+            className="mb-section-heading"
+          />
+        </MarketingReveal>
         <MarketingBentoGrid
+          stagger
           label={features.heading}
           descriptionSize={features.descriptionSize}
           rows={features.rows.map((row) => ({
@@ -293,17 +295,20 @@ export default function ProductLandingPage({
         className="bg-accent-subtle"
       >
         <MarketingContainer className="max-w-[1320px]">
-          <MarketingSectionHeading
-            alignment="split"
-            introductionSize="body"
-            headingIdentifier={benefitsHeadingIdentifier}
-            heading={benefits.heading}
-            introduction={benefits.introduction}
-            className="mb-section-heading"
-          />
+          <MarketingReveal>
+            <MarketingSectionHeading
+              alignment="split"
+              introductionSize="body"
+              headingIdentifier={benefitsHeadingIdentifier}
+              heading={benefits.heading}
+              introduction={benefits.introduction}
+              className="mb-section-heading"
+            />
+          </MarketingReveal>
           <MarketingFeatureGrid
             columns={4}
             descriptionSize="label"
+            stagger
             features={benefits.items.map((benefit) => ({
               title: benefit.title,
               description: benefit.description,
@@ -316,6 +321,7 @@ export default function ProductLandingPage({
       <FeatureBento features={features} />
 
       <MarketingContentSection
+        revealContent
         identifier={audiences.identifier}
         alignment="center"
         tone="page"
@@ -352,6 +358,7 @@ export default function ProductLandingPage({
       <MarketingClosingBand
         identifier={HOMEPAGE_CLOSING_CONTENT.identifier}
         tone="mint"
+        revealContent
         heading={HOMEPAGE_CLOSING_CONTENT.heading}
         description={HOMEPAGE_CLOSING_CONTENT.description}
         action={

@@ -126,6 +126,11 @@ const tailwindConfiguration = {
           "clamp(2.25rem, 1.5rem + 3.3333vw, 4.5rem)",
           { lineHeight: "1.2" },
         ],
+        /** 36 px to 56 px: the About page's opening heading (Figma: Roboto Bold 56/120%). */
+        "display-compact": [
+          "clamp(2.25rem, 1.8333rem + 1.8519vw, 3.5rem)",
+          { lineHeight: "1.2" },
+        ],
         /** 34 px to 60 px: a product page's heading (Figma: Roboto Bold 60/120%). */
         headline: [
           "clamp(2.125rem, 1.5528rem + 2.4413vw, 3.75rem)",
