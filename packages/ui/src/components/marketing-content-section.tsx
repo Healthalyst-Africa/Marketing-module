@@ -150,13 +150,13 @@ export function MarketingContentSection({
    * property, so the content animates while the section's surface stays still.
    */
   const revealedOpening = revealContent ? (
-    <MarketingReveal appearance="rise">{opening}</MarketingReveal>
+    <MarketingReveal>{opening}</MarketingReveal>
   ) : (
     opening
   );
   const revealedMedia =
     revealContent && hasMedia ? (
-      <MarketingReveal appearance="rise">{media}</MarketingReveal>
+      <MarketingReveal>{media}</MarketingReveal>
     ) : (
       media
     );

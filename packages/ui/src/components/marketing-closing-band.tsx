@@ -42,7 +42,7 @@ export function MarketingClosingBand({
 }) {
   const RevealGroup = ({ children }: { children: ReactNode }) =>
     revealContent ? (
-      <MarketingReveal appearance="rise">{children}</MarketingReveal>
+      <MarketingReveal>{children}</MarketingReveal>
     ) : (
       <>{children}</>
     );

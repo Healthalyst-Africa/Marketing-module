@@ -44,7 +44,7 @@ export default function WhyChooseUs() {
       className="bg-accent-subtle"
     >
       <MarketingContainer>
-        <MarketingReveal appearance="rise">
+        <MarketingReveal>
           <MarketingSectionHeading
             alignment="split"
             headingIdentifier={headingIdentifier}

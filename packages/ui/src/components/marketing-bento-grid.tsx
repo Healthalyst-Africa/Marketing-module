@@ -1,9 +1,5 @@
 import type { ReactNode } from "react";
 import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
-import {
-  REVEAL_CHILD_CLASSNAME,
-  revealStaggerDelay,
-} from "@okrenahealth/ui/components/marketing-reveal-appearance";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
@@ -88,12 +84,10 @@ function BentoCard({
   card,
   descriptionSize,
   stagger = false,
-  staggerIndex = 0,
 }: {
   card: MarketingBentoCard;
   descriptionSize: "body" | "label";
   stagger?: boolean;
-  staggerIndex?: number;
 }) {
   const isForest = card.tone === "forest";
   const isBleeding = card.mediaPlacement === "bleed";
@@ -101,15 +95,14 @@ function BentoCard({
 
   return (
     <li
-      style={stagger ? revealStaggerDelay(staggerIndex) : undefined}
+      data-reveal-item={stagger ? "" : undefined}
       className={cn(
         "relative isolate flex overflow-hidden rounded-card-large p-6",
         CARD_TONES[card.tone],
         card.arrangement === "text" && "flex-col justify-center",
         card.arrangement === "below" && "flex-col gap-6",
         card.arrangement === "beside" &&
-          "flex-col gap-6 lg:flex-row lg:items-center lg:gap-4",
-        stagger && REVEAL_CHILD_CLASSNAME
+          "flex-col gap-6 lg:flex-row lg:items-center lg:gap-4"
       )}
     >
       {card.backdrop !== undefined && (
@@ -179,7 +172,6 @@ export function MarketingBentoGrid({
   stagger?: boolean;
   className?: string;
 }) {
-  let cardIndex = 0;
   const grid = (
     <div
       className={cn("flex flex-col gap-5", className)}
@@ -201,7 +193,6 @@ export function MarketingBentoGrid({
               card={card}
               descriptionSize={descriptionSize}
               stagger={stagger}
-              staggerIndex={cardIndex++}
             />
           ))}
         </ul>
@@ -213,5 +204,5 @@ export function MarketingBentoGrid({
     return grid;
   }
 
-  return <MarketingReveal>{grid}</MarketingReveal>;
+  return <MarketingReveal stagger>{grid}</MarketingReveal>;
 }

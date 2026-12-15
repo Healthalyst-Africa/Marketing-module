@@ -1,10 +1,6 @@
 import type { ReactNode } from "react";
 import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
 import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
-import {
-  REVEAL_CHILD_CLASSNAME,
-  revealStaggerDelay,
-} from "@okrenahealth/ui/components/marketing-reveal-appearance";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
@@ -77,14 +73,13 @@ export function MarketingFeatureGrid({
         className
       )}
     >
-      {features.map((feature, featureIndex) => (
+      {features.map((feature) => (
         <li
           key={feature.title}
-          style={stagger ? revealStaggerDelay(featureIndex) : undefined}
+          data-reveal-item={stagger ? "" : undefined}
           className={cn(
             "grid content-start gap-4",
-            alignment === "center" && "justify-items-center text-center",
-            stagger && REVEAL_CHILD_CLASSNAME
+            alignment === "center" && "justify-items-center text-center"
           )}
         >
           {feature.illustration ? (
@@ -125,5 +120,5 @@ export function MarketingFeatureGrid({
     return grid;
   }
 
-  return <MarketingReveal>{grid}</MarketingReveal>;
+  return <MarketingReveal stagger>{grid}</MarketingReveal>;
 }

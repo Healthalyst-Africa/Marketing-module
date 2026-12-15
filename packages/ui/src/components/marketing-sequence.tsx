@@ -1,8 +1,4 @@
 import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
-import {
-  REVEAL_CHILD_CLASSNAME,
-  revealStaggerDelay,
-} from "@okrenahealth/ui/components/marketing-reveal-appearance";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** One stage in an ordered sequence. */
@@ -38,13 +34,12 @@ export function MarketingSequence({
       {steps.map((step, stepIndex) => (
         <li
           key={step.title}
-          style={stagger ? revealStaggerDelay(stepIndex) : undefined}
+          data-reveal-item={stagger ? "" : undefined}
           className={cn(
             "relative grid gap-4",
             isTiles
               ? "grid-cols-[2.5rem_1fr]"
-              : "grid-cols-[2rem_1fr] pb-7 last:pb-0",
-            stagger && REVEAL_CHILD_CLASSNAME
+              : "grid-cols-[2rem_1fr] pb-7 last:pb-0"
           )}
         >
           {stepIndex < steps.length - 1 && (
@@ -95,5 +90,5 @@ export function MarketingSequence({
     return sequence;
   }
 
-  return <MarketingReveal>{sequence}</MarketingReveal>;
+  return <MarketingReveal stagger>{sequence}</MarketingReveal>;
 }

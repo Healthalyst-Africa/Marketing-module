@@ -120,7 +120,6 @@ function ProductPicture({
       <div
         role={picture.tour ? "img" : undefined}
         aria-label={picture.tour ? picture.alternativeText : undefined}
-        className="transition-[opacity,transform] duration-700 ease-out group-data-[revealed=false]/reveal:translate-y-6 group-data-[revealed=false]/reveal:opacity-0 motion-reduce:transition-none motion-reduce:group-data-[revealed=false]/reveal:translate-y-0 motion-reduce:group-data-[revealed=false]/reveal:opacity-100"
       >
         {picture.tour ? (
           <MarketingScreenTour
@@ -149,7 +148,7 @@ function FeatureBento({ features }: { features: ProductLandingFeatures }) {
       className="bg-background"
     >
       <MarketingContainer className="max-w-[1320px]">
-        <MarketingReveal appearance="rise">
+        <MarketingReveal>
           <MarketingSectionHeading
             alignment="split"
             introductionSize="body"
@@ -296,7 +295,7 @@ export default function ProductLandingPage({
         className="bg-accent-subtle"
       >
         <MarketingContainer className="max-w-[1320px]">
-          <MarketingReveal appearance="rise">
+          <MarketingReveal>
             <MarketingSectionHeading
               alignment="split"
               introductionSize="body"

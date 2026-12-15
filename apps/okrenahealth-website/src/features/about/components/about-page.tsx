@@ -169,7 +169,7 @@ export default function AboutPage() {
         className="bg-accent-subtle py-12 md:py-20"
       >
         <MarketingContainer className="max-w-[1320px]">
-          <MarketingReveal appearance="rise">
+          <MarketingReveal>
             <MarketingSectionHeading
               alignment="split"
               headingIdentifier={`${whatWeBuild.identifier}-heading`}

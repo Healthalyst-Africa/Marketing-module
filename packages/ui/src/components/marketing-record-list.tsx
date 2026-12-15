@@ -2,10 +2,6 @@ import type { ReactElement, ReactNode } from "react";
 import { MarketingArrowLink } from "@okrenahealth/ui/components/marketing-arrow-link";
 import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
 import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
-import {
-  REVEAL_CHILD_CLASSNAME,
-  revealStaggerDelay,
-} from "@okrenahealth/ui/components/marketing-reveal-appearance";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** One labelled row in a record list. */
@@ -49,15 +45,11 @@ export function MarketingRecordList({
 }) {
   const list = (
     <dl className={cn("flex flex-col gap-7", className)}>
-      {records.map((record, recordIndex) => (
+      {records.map((record) => (
         <div
           key={record.term}
-          style={stagger ? revealStaggerDelay(recordIndex) : undefined}
-          className={cn(
-            "relative flex flex-col",
-            record.icon && "pl-11",
-            stagger && REVEAL_CHILD_CLASSNAME
-          )}
+          data-reveal-item={stagger ? "" : undefined}
+          className={cn("relative flex flex-col", record.icon && "pl-11")}
         >
           <dt
             className={cn(
@@ -109,5 +101,5 @@ export function MarketingRecordList({
     return list;
   }
 
-  return <MarketingReveal>{list}</MarketingReveal>;
+  return <MarketingReveal stagger>{list}</MarketingReveal>;
 }

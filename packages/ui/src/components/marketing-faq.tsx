@@ -7,14 +7,9 @@ import {
 } from "@okrenahealth/ui/primitives/accordion";
 import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
 import {
-  REVEAL_CHILD_CLASSNAME,
-  revealStaggerDelay,
-} from "@okrenahealth/ui/components/marketing-reveal-appearance";
-import {
   MarketingContainer,
   MarketingSection,
 } from "@okrenahealth/ui/components/marketing-section";
-import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
  * Frequently asked questions in two columns: the heading and a line on the
@@ -61,8 +56,7 @@ export function MarketingFAQ({
         <AccordionItem
           key={question.question}
           value={String(index)}
-          style={revealContent ? revealStaggerDelay(index) : undefined}
-          className={cn(revealContent && REVEAL_CHILD_CLASSNAME)}
+          data-reveal-item={revealContent ? "" : undefined}
         >
           <AccordionTrigger className="gap-3 py-4 text-left text-[13px] font-medium leading-snug text-primary md:gap-5 md:py-6 md:text-base md:leading-relaxed">
             {question.question}
@@ -84,14 +78,14 @@ export function MarketingFAQ({
       <MarketingContainer className="grid items-start gap-10 lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16">
         <div className="lg:col-span-5">
           {revealContent ? (
-            <MarketingReveal appearance="rise">{opening}</MarketingReveal>
+            <MarketingReveal>{opening}</MarketingReveal>
           ) : (
             opening
           )}
         </div>
         <div className="lg:col-span-7">
           {revealContent ? (
-            <MarketingReveal>{accordion}</MarketingReveal>
+            <MarketingReveal stagger>{accordion}</MarketingReveal>
           ) : (
             accordion
           )}
