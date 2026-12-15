@@ -1,3 +1,4 @@
+import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
 import BuiltFor from "~/features/homepage/components/built-for";
 import Ecosystem from "~/features/homepage/components/ecosystem";
 import FAQ from "~/features/homepage/components/faq";
@@ -9,21 +10,41 @@ import WhyChooseUs from "~/features/homepage/components/why-choose-us";
 import WaitlistSection from "~/features/waitlist/components/waitlist-section";
 import HomepageClosingCall from "~/features/homepage/components/homepage-closing-call";
 
-/** The homepage, in the Figma design's order. */
+/**
+ * The homepage, in the Figma design's order. Each still section fades and
+ * rises in as it scrolls into view, the same gentle entrance as the other
+ * pages. The hero, the product stack and the ecosystem diagram keep their own
+ * motion instead: the stack holds on sticky positioning, which a transformed
+ * wrapper would break, and the other two already animate themselves.
+ */
 export default function Homepage() {
   return (
     <>
       <Hero />
-      <HeroStatistics />
+      <MarketingReveal appearance="rise">
+        <HeroStatistics />
+      </MarketingReveal>
       {/* Renders nothing until an organisation agrees to appear. */}
-      <TrustedBy />
+      <MarketingReveal appearance="rise">
+        <TrustedBy />
+      </MarketingReveal>
       <ProductSuite />
-      <WhyChooseUs />
-      <BuiltFor />
+      <MarketingReveal appearance="rise">
+        <WhyChooseUs />
+      </MarketingReveal>
+      <MarketingReveal appearance="rise">
+        <BuiltFor />
+      </MarketingReveal>
       <Ecosystem />
-      <WaitlistSection />
-      <FAQ />
-      <HomepageClosingCall />
+      <MarketingReveal appearance="rise">
+        <WaitlistSection />
+      </MarketingReveal>
+      <MarketingReveal appearance="rise">
+        <FAQ />
+      </MarketingReveal>
+      <MarketingReveal appearance="rise">
+        <HomepageClosingCall />
+      </MarketingReveal>
     </>
   );
 }

@@ -287,79 +287,89 @@ export default function ProductLandingPage({
         media={<ProductPicture picture={hero.screens} priority />}
       />
 
-      <MarketingSection
-        id={benefits.identifier}
-        aria-labelledby={benefitsHeadingIdentifier}
-        className="bg-accent-subtle"
-      >
-        <MarketingContainer className="max-w-[1320px]">
-          <MarketingSectionHeading
-            alignment="split"
-            introductionSize="body"
-            headingIdentifier={benefitsHeadingIdentifier}
-            heading={benefits.heading}
-            introduction={benefits.introduction}
-            className="mb-section-heading"
-          />
-          <MarketingFeatureGrid
-            columns={4}
-            descriptionSize="label"
-            features={benefits.items.map((benefit) => ({
-              title: benefit.title,
-              description: benefit.description,
-              illustration: BENEFIT_ICONS[benefit.icon],
-            }))}
-          />
-        </MarketingContainer>
-      </MarketingSection>
+      <MarketingReveal appearance="rise">
+        <MarketingSection
+          id={benefits.identifier}
+          aria-labelledby={benefitsHeadingIdentifier}
+          className="bg-accent-subtle"
+        >
+          <MarketingContainer className="max-w-[1320px]">
+            <MarketingSectionHeading
+              alignment="split"
+              introductionSize="body"
+              headingIdentifier={benefitsHeadingIdentifier}
+              heading={benefits.heading}
+              introduction={benefits.introduction}
+              className="mb-section-heading"
+            />
+            <MarketingFeatureGrid
+              columns={4}
+              descriptionSize="label"
+              features={benefits.items.map((benefit) => ({
+                title: benefit.title,
+                description: benefit.description,
+                illustration: BENEFIT_ICONS[benefit.icon],
+              }))}
+            />
+          </MarketingContainer>
+        </MarketingSection>
+      </MarketingReveal>
 
-      <FeatureBento features={features} />
+      <MarketingReveal appearance="rise">
+        <FeatureBento features={features} />
+      </MarketingReveal>
 
-      <MarketingContentSection
-        identifier={audiences.identifier}
-        alignment="center"
-        tone="page"
-        heading={audiences.heading}
-        introduction={<p>{audiences.introduction}</p>}
-      >
-        <MarketingAudienceGrid
-          audiences={HOMEPAGE_AUDIENCES.map((audience) => {
-            const isServed = audience.product === content.productName;
-            return {
-              label: audience.label,
-              tint: audience.tint,
-              illustration: AUDIENCE_ICONS[audience.label],
-              dimmed: !isServed,
-              hint: isServed ? undefined : `Served by ${audience.product}`,
-              link: (
-                <Link
-                  href={createProductDestination(audience.product)}
-                  aria-label={
-                    isServed
-                      ? `${audience.label}: see ${audience.product}`
-                      : `${audience.label}: served by ${audience.product}`
-                  }
-                />
-              ),
-            };
-          })}
-        />
-      </MarketingContentSection>
+      <MarketingReveal appearance="rise">
+        <MarketingContentSection
+          identifier={audiences.identifier}
+          alignment="center"
+          tone="page"
+          heading={audiences.heading}
+          introduction={<p>{audiences.introduction}</p>}
+        >
+          <MarketingAudienceGrid
+            audiences={HOMEPAGE_AUDIENCES.map((audience) => {
+              const isServed = audience.product === content.productName;
+              return {
+                label: audience.label,
+                tint: audience.tint,
+                illustration: AUDIENCE_ICONS[audience.label],
+                dimmed: !isServed,
+                hint: isServed ? undefined : `Served by ${audience.product}`,
+                link: (
+                  <Link
+                    href={createProductDestination(audience.product)}
+                    aria-label={
+                      isServed
+                        ? `${audience.label}: see ${audience.product}`
+                        : `${audience.label}: served by ${audience.product}`
+                    }
+                  />
+                ),
+              };
+            })}
+          />
+        </MarketingContentSection>
+      </MarketingReveal>
 
       <Ecosystem highlightedProductName={content.productName} />
-      <WaitlistSection />
+      <MarketingReveal appearance="rise">
+        <WaitlistSection />
+      </MarketingReveal>
 
-      <MarketingClosingBand
-        identifier={HOMEPAGE_CLOSING_CONTENT.identifier}
-        tone="mint"
-        heading={HOMEPAGE_CLOSING_CONTENT.heading}
-        description={HOMEPAGE_CLOSING_CONTENT.description}
-        action={
-          <SamePageSectionLink href={waitlistDestination}>
-            Join Waitlist
-          </SamePageSectionLink>
-        }
-      />
+      <MarketingReveal appearance="rise">
+        <MarketingClosingBand
+          identifier={HOMEPAGE_CLOSING_CONTENT.identifier}
+          tone="mint"
+          heading={HOMEPAGE_CLOSING_CONTENT.heading}
+          description={HOMEPAGE_CLOSING_CONTENT.description}
+          action={
+            <SamePageSectionLink href={waitlistDestination}>
+              Join Waitlist
+            </SamePageSectionLink>
+          }
+        />
+      </MarketingReveal>
     </>
   );
 }
