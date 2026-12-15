@@ -28,9 +28,15 @@ export interface MarketingRecord {
  */
 export function MarketingRecordList({
   records,
+  termVisibility = "visible",
+  descriptionSize = "default",
   className,
 }: {
   records: readonly MarketingRecord[];
+  /** `hidden` keeps each term for assistive technology only, as in a plain list of contact lines. */
+  termVisibility?: "visible" | "hidden";
+  /** `large` sets descriptions in the 18 px body step. */
+  descriptionSize?: "default" | "large";
   className?: string;
 }) {
   return (
@@ -40,8 +46,13 @@ export function MarketingRecordList({
           key={record.term}
           className={cn("relative flex flex-col", record.icon && "pl-11")}
         >
-          <dt className="text-base font-semibold leading-snug text-foreground">
-            {record.icon && (
+          <dt
+            className={cn(
+              "text-base font-semibold leading-snug text-foreground",
+              termVisibility === "hidden" && "sr-only"
+            )}
+          >
+            {record.icon && termVisibility === "visible" && (
               <MarketingIconBadge
                 icon={record.icon}
                 size="small"
@@ -55,7 +66,20 @@ export function MarketingRecordList({
             )}
             {record.term}
           </dt>
-          <dd className="mt-1 text-[15px] leading-relaxed text-muted-foreground">
+          <dd
+            className={cn(
+              "leading-relaxed text-muted-foreground",
+              termVisibility === "visible" && "mt-1",
+              descriptionSize === "large" ? "text-body" : "text-[15px]"
+            )}
+          >
+            {record.icon && termVisibility === "hidden" && (
+              <MarketingIconBadge
+                icon={record.icon}
+                size="small"
+                className="absolute left-0 top-0"
+              />
+            )}
             {record.description}
           </dd>
           {record.action && (

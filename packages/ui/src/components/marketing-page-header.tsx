@@ -20,7 +20,9 @@ export function MarketingPageHeader({
   shape = "band",
   overlapBelow = false,
   alignment = "start",
+  openingWidth = "default",
   tagline,
+  children,
   className,
 }: {
   heading: ReactNode;
@@ -37,13 +39,21 @@ export function MarketingPageHeader({
   overlapBelow?: boolean;
   /** `center` applies when there is no media. */
   alignment?: "start" | "center";
+  /**
+   * `wide` sets a smaller heading and a lede that both run the width of the
+   * design's 1060 px opening, as the About page does.
+   */
+  openingWidth?: "default" | "wide";
   /** A short line below the lede, such as a rotating audience. */
   tagline?: ReactNode;
+  /** Content below the opening, across the full width, such as a diagram. */
+  children?: ReactNode;
   className?: string;
 }) {
   const isBrand = tone === "brand";
   const isCard = shape === "card";
   const isCentered = alignment === "center" && !media;
+  const isWide = openingWidth === "wide";
 
   const header = (
     <div
@@ -75,12 +85,22 @@ export function MarketingPageHeader({
               isCentered && "flex flex-col items-center text-center"
             )}
           >
-            <h1 className="max-w-[18ch] text-balance text-display font-bold">
+            <h1
+              className={cn(
+                "text-balance font-bold",
+                isWide
+                  ? "max-w-[1060px] text-display-compact"
+                  : "max-w-[18ch] text-display"
+              )}
+            >
               {heading}
             </h1>
             <div
               className={cn(
-                "mt-5 max-w-[52ch] text-lg leading-[1.6] [&_p]:font-normal md:text-xl",
+                "mt-5 [&_p]:font-normal",
+                isWide
+                  ? "max-w-[1060px] text-body"
+                  : "max-w-[52ch] text-lg leading-[1.6] md:text-xl",
                 isBrand ? "text-primary-foreground/85" : "text-muted-foreground"
               )}
             >
@@ -115,6 +135,7 @@ export function MarketingPageHeader({
             </div>
           )}
         </div>
+        {children && <div className="mt-10 md:mt-14">{children}</div>}
       </MarketingContainer>
     </div>
   );

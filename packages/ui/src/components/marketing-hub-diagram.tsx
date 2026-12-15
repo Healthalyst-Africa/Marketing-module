@@ -83,6 +83,8 @@ const ACTIVE_CONNECTOR_END_CLASSES =
  * with a signal that travels from the hub along every connector at once and
  * lights every destination up together. `tone="brand"` suits a dark brand
  * panel: the connectors turn light and the panel's own background shows.
+ * `nodeStyle="beside"` draws the discs with the title to their right on a
+ * shorter, 1020 unit canvas; give it a `className` that holds it to 1020 px.
  * `nodeStyle="disc"` draws each destination as a pale round disc with its
  * illustration and the title below, and the signal rings each disc in gold;
  * the hub's content (such as a white logo) then stands on the panel itself. On narrower screens the hub sits above the destinations,
@@ -135,7 +137,8 @@ export function MarketingHubDiagram({
 }) {
   const layout = hubLayoutFor(nodes.length, nodeStyle);
   const connectorTone = CONNECTOR_TONES[tone];
-  const isDisc = nodeStyle === "disc";
+  const isDisc = nodeStyle !== "pill";
+  const isBeside = nodeStyle === "beside";
   const highlightedIndex = isDisc
     ? nodes.findIndex((node) => node.title === highlightedTitle)
     : -1;
@@ -227,14 +230,20 @@ export function MarketingHubDiagram({
                 data-hub-destination=""
                 key={node.title}
                 className={cn(
-                  "lg:absolute lg:w-[9.17%] lg:-translate-x-1/2 lg:-translate-y-1/2",
+                  "lg:absolute lg:-translate-y-1/2",
+                  isBeside
+                    ? "lg:w-[19.6%]"
+                    : "lg:w-[9.17%] lg:-translate-x-1/2",
                   layout.destinationPositions[nodeIndex]
                 )}
               >
                 {cloneElement(node.link, {
                   className: cn(
                     "group flex h-full flex-col items-center gap-3 rounded-card border border-primary-foreground/15 bg-primary-foreground/[0.06] px-3 py-5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-                    "lg:relative lg:block lg:rounded-full lg:border-0 lg:bg-transparent lg:p-0",
+                    "lg:relative lg:rounded-full lg:border-0 lg:bg-transparent lg:p-0",
+                    isBeside
+                      ? "lg:flex lg:flex-row lg:items-center lg:gap-3 lg:text-left"
+                      : "lg:block",
                     node.link.props.className
                   ),
                   children: (
@@ -250,20 +259,27 @@ export function MarketingHubDiagram({
                           } as CSSProperties
                         }
                         className={cn(
-                          "block aspect-square w-14 overflow-hidden rounded-full shadow-[0_0_0_6px_rgb(255_255_255/0.08)] transition-[box-shadow,transform] duration-500 ease-out motion-reduce:transition-none lg:w-full [&>svg]:size-full",
+                          "block aspect-square w-14 overflow-hidden rounded-full shadow-[0_0_0_6px_rgb(255_255_255/0.08)] transition-[box-shadow,transform] duration-500 ease-out motion-reduce:transition-none [&>svg]:size-full",
+                          isBeside ? "lg:w-[38%] lg:shrink-0" : "lg:w-full",
                           "group-hover:scale-[1.04] group-hover:shadow-[0_0_0_6px_hsl(var(--accent)/0.55)] group-focus-visible:shadow-[0_0_0_6px_hsl(var(--accent))] motion-reduce:group-hover:scale-100",
                           hasHighlight
                             ? nodeIndex === highlightedIndex
                               ? STILL_DISC_CLASSES
                               : GREYED_DISC_CLASSES
-                            : ACTIVE_DISC_CLASSES
+                            : ACTIVE_DISC_CLASSES,
+                          isBeside &&
+                            !hasHighlight &&
+                            "shadow-[0_0_0_3px_hsl(var(--accent))]"
                         )}
                       >
                         {node.illustration}
                       </span>
                       <span
                         className={cn(
-                          "text-sm font-semibold tracking-[0.01em] text-primary-foreground lg:absolute lg:left-1/2 lg:top-full lg:mt-2.5 lg:-translate-x-1/2 lg:whitespace-nowrap md:text-base",
+                          "text-sm font-semibold tracking-[0.01em] text-primary-foreground lg:whitespace-nowrap md:text-base",
+                          isBeside
+                            ? "lg:font-bold"
+                            : "lg:absolute lg:left-1/2 lg:top-full lg:mt-2.5 lg:-translate-x-1/2",
                           hasHighlight &&
                             nodeIndex !== highlightedIndex &&
                             "text-primary-foreground/50"

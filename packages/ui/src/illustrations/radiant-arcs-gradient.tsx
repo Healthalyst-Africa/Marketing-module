@@ -91,7 +91,7 @@ export function RadiantArcsGradient({
     >
       <div
         ref={field}
-        className="absolute inset-0 will-change-transform"
+        className="absolute -inset-y-[6%] inset-x-0 will-change-transform"
         style={
           {
             backgroundImage: `radial-gradient(circle at 50% calc(100% + ${centreBelowBottom}cqw), ${toColourStops(softenedStops)})`,

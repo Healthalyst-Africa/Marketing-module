@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from "react";
 import { LocationIcon } from "@okrenahealth/icons";
 import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
+import { MarketingMapEmbed } from "@okrenahealth/ui/components/marketing-map-embed";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
@@ -109,16 +110,11 @@ export function MarketingLocationMap({
         </address>
         {action && <div className="mt-6">{action}</div>}
       </div>
-      <div className="relative h-[320px] bg-muted md:h-[440px]">
-        <iframe
-          src={embedSource}
-          title={mapTitle}
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-          className="absolute inset-0 size-full border-0"
-        />
-      </div>
+      <MarketingMapEmbed
+        embedSource={embedSource}
+        mapTitle={mapTitle}
+        className="h-[320px] rounded-none md:h-[440px]"
+      />
     </div>
   );
 }

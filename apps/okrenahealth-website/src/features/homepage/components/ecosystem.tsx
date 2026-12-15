@@ -1,14 +1,9 @@
 import { MarketingContentSection } from "@okrenahealth/ui/components/marketing-content-section";
-import { MarketingHubDiagram } from "@okrenahealth/ui/components/marketing-hub-diagram";
 import { AfricaDotsIllustration } from "@okrenahealth/ui/illustrations/africa-dots-illustration";
 import { BrandGlowIllustration } from "@okrenahealth/ui/illustrations/brand-glow-illustration";
 import { ContourPatternIllustration } from "@okrenahealth/ui/illustrations/contour-pattern-illustration";
-import { OkrenaHealthMark } from "~/components/ui/okrena-health-brand";
 import { HOMEPAGE_ECOSYSTEM_CONTENT } from "~/features/homepage/config/homepage-content";
-import { PRODUCT_ICONS_BY_NAME } from "~/shared/products/config/product-icons";
-import { PRODUCT_ILLUSTRATIONS_BY_NAME } from "~/shared/products/config/product-illustrations";
-import { PRODUCTS } from "~/shared/products/config/products";
-import { ProductCardLink } from "~/shared/products/components/product-card-link";
+import { ProductHubDiagram } from "~/shared/products/components/product-hub-diagram";
 
 /**
  * "Eight Solutions, One System.": every product, as its round illustration
@@ -37,26 +32,7 @@ export default function Ecosystem({
       heading={HOMEPAGE_ECOSYSTEM_CONTENT.heading}
       introduction={<p>{HOMEPAGE_ECOSYSTEM_CONTENT.introduction}</p>}
     >
-      <MarketingHubDiagram
-        tone="brand"
-        nodeStyle="disc"
-        highlightedTitle={highlightedProductName}
-        hub={<OkrenaHealthMark colour="white" />}
-        listLabel={HOMEPAGE_ECOSYSTEM_CONTENT.listLabel}
-        nodes={HOMEPAGE_ECOSYSTEM_CONTENT.productOrder.map((productName) => {
-          const product = PRODUCTS.find(
-            (candidate) => candidate.name === productName
-          );
-          return {
-            title: productName,
-            detail: product?.tagline ?? "",
-            icon: PRODUCT_ICONS_BY_NAME[productName],
-            illustration: PRODUCT_ILLUSTRATIONS_BY_NAME[productName],
-            accessibleSuffix: ": see the product",
-            link: <ProductCardLink productName={productName} />,
-          };
-        })}
-      />
+      <ProductHubDiagram highlightedProductName={highlightedProductName} />
     </MarketingContentSection>
   );
 }
