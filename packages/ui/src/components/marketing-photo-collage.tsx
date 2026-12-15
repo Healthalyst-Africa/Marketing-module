@@ -26,9 +26,15 @@ export function MarketingPhotoCollage({
         className
       )}
     >
-      <div className={frameClassName}>{topImage}</div>
-      <div className={cn(frameClassName, "row-span-2")}>{tallImage}</div>
-      <div className={frameClassName}>{bottomImage}</div>
+      <div data-reveal-item className={frameClassName}>
+        {topImage}
+      </div>
+      <div data-reveal-item className={cn(frameClassName, "row-span-2")}>
+        {tallImage}
+      </div>
+      <div data-reveal-item className={frameClassName}>
+        {bottomImage}
+      </div>
     </div>
   );
 }

@@ -39,11 +39,12 @@ export function MarketingReveal({
           once: true,
         } as const;
 
-        if (stagger) {
-          const items = gsap.utils.toArray<HTMLElement>("[data-reveal-item]");
-          if (items.length === 0) return;
+        const staggerItems = stagger
+          ? gsap.utils.toArray<HTMLElement>("[data-reveal-item]")
+          : [];
 
-          gsap.from(items, {
+        if (staggerItems.length > 0) {
+          gsap.from(staggerItems, {
             autoAlpha: 0,
             y: 16,
             duration: 0.6,
@@ -54,6 +55,7 @@ export function MarketingReveal({
           return;
         }
 
+        // No items to stagger (or not a stagger reveal): lift the block in as one.
         gsap.from(element, {
           autoAlpha: 0,
           y: 16,

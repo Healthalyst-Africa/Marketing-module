@@ -156,7 +156,7 @@ export function MarketingContentSection({
   );
   const revealedMedia =
     revealContent && hasMedia ? (
-      <MarketingReveal>{media}</MarketingReveal>
+      <MarketingReveal stagger>{media}</MarketingReveal>
     ) : (
       media
     );
