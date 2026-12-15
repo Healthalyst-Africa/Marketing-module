@@ -15,6 +15,7 @@ export default function FAQ() {
       heading={HOMEPAGE_FAQ_CONTENT.heading}
       introduction={HOMEPAGE_FAQ_CONTENT.introduction}
       questions={FAQS}
+      revealContent
       assistant={
         <MarketingQuestionAssistant
           endpoint={FAQ_ASSISTANT_CONTENT.endpoint}

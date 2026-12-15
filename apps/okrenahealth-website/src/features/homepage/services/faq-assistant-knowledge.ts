@@ -13,8 +13,17 @@ import { PRODUCTS } from "~/shared/products/config/products";
  */
 export function createFaqAssistantReference(): string {
   const sections = [
-    ["About the company", ...ABOUT_PAGE_CONTENT.whatWeDoParagraphs],
-    ["How we work with institutions", ABOUT_PAGE_CONTENT.approachSummary],
+    [
+      "About the company",
+      ...ABOUT_PAGE_CONTENT.introductionParagraphs,
+      ...ABOUT_PAGE_CONTENT.whyWeExist.paragraphs,
+    ],
+    [
+      "How we work with institutions",
+      ...ABOUT_PAGE_CONTENT.howWeWork.steps.map(
+        (step) => `${step.title} ${step.description}`
+      ),
+    ],
     [
       "Products",
       ...PRODUCTS.map((product) =>

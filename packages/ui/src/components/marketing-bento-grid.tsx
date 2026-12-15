@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
@@ -82,9 +83,11 @@ export interface MarketingBentoRow {
 function BentoCard({
   card,
   descriptionSize,
+  stagger = false,
 }: {
   card: MarketingBentoCard;
   descriptionSize: "body" | "label";
+  stagger?: boolean;
 }) {
   const isForest = card.tone === "forest";
   const isBleeding = card.mediaPlacement === "bleed";
@@ -92,6 +95,7 @@ function BentoCard({
 
   return (
     <li
+      data-reveal-item={stagger ? "" : undefined}
       className={cn(
         "relative isolate flex overflow-hidden rounded-card-large p-6",
         CARD_TONES[card.tone],
@@ -156,6 +160,7 @@ export function MarketingBentoGrid({
   rows,
   label,
   descriptionSize = "label",
+  stagger = false,
   className,
 }: {
   rows: readonly MarketingBentoRow[];
@@ -163,9 +168,11 @@ export function MarketingBentoGrid({
   descriptionSize?: "body" | "label";
   /** Names the list of cards for assistive technology. */
   label: string;
+  /** Cascade each card in, one after another, as the grid scrolls into view. */
+  stagger?: boolean;
   className?: string;
 }) {
-  return (
+  const grid = (
     <div
       className={cn("flex flex-col gap-5", className)}
       role="group"
@@ -185,10 +192,17 @@ export function MarketingBentoGrid({
               key={card.identifier}
               card={card}
               descriptionSize={descriptionSize}
+              stagger={stagger}
             />
           ))}
         </ul>
       ))}
     </div>
   );
+
+  if (!stagger) {
+    return grid;
+  }
+
+  return <MarketingReveal stagger>{grid}</MarketingReveal>;
 }

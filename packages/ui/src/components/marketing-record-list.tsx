@@ -1,6 +1,7 @@
 import type { ReactElement, ReactNode } from "react";
 import { MarketingArrowLink } from "@okrenahealth/ui/components/marketing-arrow-link";
 import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
+import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** One labelled row in a record list. */
@@ -28,20 +29,35 @@ export interface MarketingRecord {
  */
 export function MarketingRecordList({
   records,
+  termVisibility = "visible",
+  descriptionSize = "default",
+  stagger = false,
   className,
 }: {
   records: readonly MarketingRecord[];
+  /** `hidden` keeps each term for assistive technology only, as in a plain list of contact lines. */
+  termVisibility?: "visible" | "hidden";
+  /** `large` sets descriptions in the 18 px body step. */
+  descriptionSize?: "default" | "large";
+  /** Cascade each entry in, one after another, as the list scrolls into view. */
+  stagger?: boolean;
   className?: string;
 }) {
-  return (
+  const list = (
     <dl className={cn("flex flex-col gap-7", className)}>
       {records.map((record) => (
         <div
           key={record.term}
+          data-reveal-item={stagger ? "" : undefined}
           className={cn("relative flex flex-col", record.icon && "pl-11")}
         >
-          <dt className="text-base font-semibold leading-snug text-foreground">
-            {record.icon && (
+          <dt
+            className={cn(
+              "text-base font-semibold leading-snug text-foreground",
+              termVisibility === "hidden" && "sr-only"
+            )}
+          >
+            {record.icon && termVisibility === "visible" && (
               <MarketingIconBadge
                 icon={record.icon}
                 size="small"
@@ -55,7 +71,20 @@ export function MarketingRecordList({
             )}
             {record.term}
           </dt>
-          <dd className="mt-1 text-[15px] leading-relaxed text-muted-foreground">
+          <dd
+            className={cn(
+              "leading-relaxed text-muted-foreground",
+              termVisibility === "visible" && "mt-1",
+              descriptionSize === "large" ? "text-body" : "text-[15px]"
+            )}
+          >
+            {record.icon && termVisibility === "hidden" && (
+              <MarketingIconBadge
+                icon={record.icon}
+                size="small"
+                className="absolute left-0 top-0"
+              />
+            )}
             {record.description}
           </dd>
           {record.action && (
@@ -67,4 +96,10 @@ export function MarketingRecordList({
       ))}
     </dl>
   );
+
+  if (!stagger) {
+    return list;
+  }
+
+  return <MarketingReveal stagger>{list}</MarketingReveal>;
 }

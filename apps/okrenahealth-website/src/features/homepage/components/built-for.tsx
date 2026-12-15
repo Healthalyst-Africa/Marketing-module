@@ -52,6 +52,7 @@ export default function BuiltFor() {
       tone="page"
       heading={HOMEPAGE_AUDIENCES_CONTENT.heading}
       introduction={<p>{HOMEPAGE_AUDIENCES_CONTENT.introduction}</p>}
+      revealContent
     >
       <MarketingAudienceGrid
         audiences={HOMEPAGE_AUDIENCES.map((audience) => ({

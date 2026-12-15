@@ -9,7 +9,12 @@ import WhyChooseUs from "~/features/homepage/components/why-choose-us";
 import WaitlistSection from "~/features/waitlist/components/waitlist-section";
 import HomepageClosingCall from "~/features/homepage/components/homepage-closing-call";
 
-/** The homepage, in the Figma design's order. */
+/**
+ * The homepage, in the Figma design's order. Each section fades its own
+ * content in as it scrolls into view, the same gentle entrance as the other
+ * pages, while the section surfaces stay still. The hero, the product stack
+ * and the ecosystem diagram keep their own motion instead.
+ */
 export default function Homepage() {
   return (
     <>

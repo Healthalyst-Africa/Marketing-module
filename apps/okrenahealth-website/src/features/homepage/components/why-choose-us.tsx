@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { MarketingFeatureGrid } from "@okrenahealth/ui/components/marketing-feature-grid";
+import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
 import {
   MarketingContainer,
   MarketingSection,
@@ -43,14 +44,17 @@ export default function WhyChooseUs() {
       className="bg-accent-subtle"
     >
       <MarketingContainer>
-        <MarketingSectionHeading
-          alignment="split"
-          headingIdentifier={headingIdentifier}
-          heading={HOMEPAGE_WHY_CHOOSE_US_CONTENT.heading}
-          introduction={HOMEPAGE_WHY_CHOOSE_US_CONTENT.introduction}
-          className="mb-section-heading"
-        />
+        <MarketingReveal>
+          <MarketingSectionHeading
+            alignment="split"
+            headingIdentifier={headingIdentifier}
+            heading={HOMEPAGE_WHY_CHOOSE_US_CONTENT.heading}
+            introduction={HOMEPAGE_WHY_CHOOSE_US_CONTENT.introduction}
+            className="mb-section-heading"
+          />
+        </MarketingReveal>
         <MarketingFeatureGrid
+          stagger
           features={HOMEPAGE_WHY_CHOOSE_US_CONTENT.reasons.map((reason) => ({
             title: reason.title,
             description: reason.description,

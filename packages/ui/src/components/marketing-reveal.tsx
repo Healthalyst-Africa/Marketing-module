@@ -1,53 +1,77 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { cn } from "@okrenahealth/ui/lib/utilities";
+import { useRef, type ReactNode } from "react";
+import { FULL_MOTION_QUERY, gsap, useGSAP } from "@okrenahealth/ui/lib/motion";
 
 /**
- * Lets content animate in the first time a quarter of it scrolls into view.
- * Before scripts run there is no `data-revealed` attribute, so content is
- * visible; once mounted it is `false` until it scrolls into view, then
- * `true`. Children hide with `group-data-[revealed=false]/reveal:` classes
- * and should stay still under reduced motion (`motion-reduce:` classes).
+ * The shared entrance animation, with GSAP's ScrollTrigger. As the wrapper
+ * scrolls into view its content fades and lifts in once: a single block by
+ * default, or, with `stagger`, each element marked `data-reveal-item` one
+ * after another. The site's other motion uses the same `lib/motion` setup.
+ * Nothing moves under reduced motion, and the content is rendered on the
+ * server so it is present before scripts run.
  */
 export function MarketingReveal({
   children,
+  stagger = false,
   className,
 }: {
   children: ReactNode;
+  /**
+   * Cascade the descendants marked `data-reveal-item` in one after another,
+   * instead of lifting the whole wrapper in as one block.
+   */
+  stagger?: boolean;
   className?: string;
 }) {
-  const containerReference = useRef<HTMLDivElement>(null);
-  const [isRevealed, setIsRevealed] = useState<boolean | undefined>();
+  const container = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const container = containerReference.current;
+  useGSAP(
+    () => {
+      const element = container.current;
+      if (!element) return;
 
-    if (!container) {
-      return;
-    }
+      const motion = gsap.matchMedia();
+      motion.add(FULL_MOTION_QUERY, () => {
+        const scrollTrigger = {
+          trigger: element,
+          start: "top 85%",
+          once: true,
+        } as const;
 
-    setIsRevealed(false);
-    const intersectionObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setIsRevealed(true);
-          intersectionObserver.disconnect();
+        const staggerItems = stagger
+          ? gsap.utils.toArray<HTMLElement>("[data-reveal-item]")
+          : [];
+
+        if (staggerItems.length > 0) {
+          gsap.from(staggerItems, {
+            autoAlpha: 0,
+            y: 16,
+            duration: 0.6,
+            ease: "power2.out",
+            stagger: 0.08,
+            scrollTrigger,
+          });
+          return;
         }
-      },
-      { threshold: 0.25 }
-    );
-    intersectionObserver.observe(container);
 
-    return () => intersectionObserver.disconnect();
-  }, []);
+        // No items to stagger (or not a stagger reveal): lift the block in as one.
+        gsap.from(element, {
+          autoAlpha: 0,
+          y: 16,
+          duration: 0.6,
+          ease: "power2.out",
+          scrollTrigger,
+        });
+      });
+
+      return () => motion.revert();
+    },
+    { scope: container }
+  );
 
   return (
-    <div
-      ref={containerReference}
-      data-revealed={isRevealed}
-      className={cn("group/reveal", className)}
-    >
+    <div ref={container} className={className}>
       {children}
     </div>
   );
