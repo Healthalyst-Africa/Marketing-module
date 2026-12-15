@@ -1,4 +1,3 @@
-import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
 import BuiltFor from "~/features/homepage/components/built-for";
 import Ecosystem from "~/features/homepage/components/ecosystem";
 import FAQ from "~/features/homepage/components/faq";
@@ -11,40 +10,25 @@ import WaitlistSection from "~/features/waitlist/components/waitlist-section";
 import HomepageClosingCall from "~/features/homepage/components/homepage-closing-call";
 
 /**
- * The homepage, in the Figma design's order. Each still section fades and
- * rises in as it scrolls into view, the same gentle entrance as the other
- * pages. The hero, the product stack and the ecosystem diagram keep their own
- * motion instead: the stack holds on sticky positioning, which a transformed
- * wrapper would break, and the other two already animate themselves.
+ * The homepage, in the Figma design's order. Each section fades its own
+ * content in as it scrolls into view, the same gentle entrance as the other
+ * pages, while the section surfaces stay still. The hero, the product stack
+ * and the ecosystem diagram keep their own motion instead.
  */
 export default function Homepage() {
   return (
     <>
       <Hero />
-      <MarketingReveal appearance="rise">
-        <HeroStatistics />
-      </MarketingReveal>
+      <HeroStatistics />
       {/* Renders nothing until an organisation agrees to appear. */}
-      <MarketingReveal appearance="rise">
-        <TrustedBy />
-      </MarketingReveal>
+      <TrustedBy />
       <ProductSuite />
-      <MarketingReveal appearance="rise">
-        <WhyChooseUs />
-      </MarketingReveal>
-      <MarketingReveal appearance="rise">
-        <BuiltFor />
-      </MarketingReveal>
+      <WhyChooseUs />
+      <BuiltFor />
       <Ecosystem />
-      <MarketingReveal appearance="rise">
-        <WaitlistSection />
-      </MarketingReveal>
-      <MarketingReveal appearance="rise">
-        <FAQ />
-      </MarketingReveal>
-      <MarketingReveal appearance="rise">
-        <HomepageClosingCall />
-      </MarketingReveal>
+      <WaitlistSection />
+      <FAQ />
+      <HomepageClosingCall />
     </>
   );
 }

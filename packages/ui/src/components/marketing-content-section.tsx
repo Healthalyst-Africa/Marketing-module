@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
 import {
   MarketingContainer,
   MarketingSection,
@@ -49,6 +50,7 @@ export function MarketingContentSection({
   alignment = "start",
   tone = "default",
   decoration,
+  revealContent = false,
   children,
 }: {
   /** Anchor for links to this section; also names its heading. */
@@ -74,6 +76,11 @@ export function MarketingContentSection({
   tone?: "default" | "page" | "panel" | "brand" | "ink" | "subtle";
   /** A decorative layer behind the content, hidden from assistive technology. */
   decoration?: ReactNode;
+  /**
+   * Fades and lifts the content in as it scrolls into view, leaving the
+   * section's surface and decoration still. Off under reduced motion.
+   */
+  revealContent?: boolean;
   children?: ReactNode;
 }) {
   const headingIdentifier = `${identifier}-heading`;
@@ -136,6 +143,73 @@ export function MarketingContentSection({
     </div>
   );
 
+  /**
+   * With `revealContent`, the heading block and media each rise in on their
+   * own as the section scrolls into view; group content (a feature grid, a
+   * sequence, a record list) cascades its own items in through its `stagger`
+   * property, so the content animates while the section's surface stays still.
+   */
+  const revealedOpening = revealContent ? (
+    <MarketingReveal appearance="rise">{opening}</MarketingReveal>
+  ) : (
+    opening
+  );
+  const revealedMedia =
+    revealContent && hasMedia ? (
+      <MarketingReveal appearance="rise">{media}</MarketingReveal>
+    ) : (
+      media
+    );
+
+  const content = (
+    <MarketingContainer
+      className={cn(
+        "grid grid-cols-1 gap-10",
+        decoration !== undefined && "relative",
+        (isSplit || (hasMedia && !hasWideMedia && !hasHalfMedia)) &&
+          "lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16",
+        hasHalfMedia && "lg:grid-cols-2 lg:gap-x-14",
+        hasWideMedia &&
+          (mediaPosition === "start"
+            ? "lg:grid-cols-[610fr_505fr] lg:gap-x-[10%]"
+            : "lg:grid-cols-[505fr_610fr] lg:gap-x-[10%]"),
+        isSplit && "lg:items-start",
+        hasMedia && "lg:items-center"
+      )}
+    >
+      {hasMedia ? (
+        <>
+          <div
+            className={cn(
+              "flex flex-col gap-10",
+              !hasWideMedia && !hasHalfMedia && "lg:col-span-7"
+            )}
+          >
+            {revealedOpening}
+            {children}
+          </div>
+          <div
+            className={cn(
+              !hasWideMedia && !hasHalfMedia && "lg:col-span-5",
+              mediaPosition === "start" && "lg:order-first"
+            )}
+          >
+            {revealedMedia}
+          </div>
+        </>
+      ) : (
+        <>
+          <div className={cn(isSplit && "lg:col-span-5")}>
+            {revealedOpening}
+          </div>
+          {children && (
+            <div className={cn(isSplit && "lg:col-span-7")}>{children}</div>
+          )}
+        </>
+      )}
+    </MarketingContainer>
+  );
+
   return (
     <MarketingSection
       id={identifier}
@@ -152,50 +226,7 @@ export function MarketingContentSection({
       )}
     >
       {decoration}
-      <MarketingContainer
-        className={cn(
-          "grid grid-cols-1 gap-10",
-          decoration !== undefined && "relative",
-          (isSplit || (hasMedia && !hasWideMedia && !hasHalfMedia)) &&
-            "lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16",
-          hasHalfMedia && "lg:grid-cols-2 lg:gap-x-14",
-          hasWideMedia &&
-            (mediaPosition === "start"
-              ? "lg:grid-cols-[610fr_505fr] lg:gap-x-[10%]"
-              : "lg:grid-cols-[505fr_610fr] lg:gap-x-[10%]"),
-          isSplit && "lg:items-start",
-          hasMedia && "lg:items-center"
-        )}
-      >
-        {hasMedia ? (
-          <>
-            <div
-              className={cn(
-                "flex flex-col gap-10",
-                !hasWideMedia && !hasHalfMedia && "lg:col-span-7"
-              )}
-            >
-              {opening}
-              {children}
-            </div>
-            <div
-              className={cn(
-                !hasWideMedia && !hasHalfMedia && "lg:col-span-5",
-                mediaPosition === "start" && "lg:order-first"
-              )}
-            >
-              {media}
-            </div>
-          </>
-        ) : (
-          <>
-            <div className={cn(isSplit && "lg:col-span-5")}>{opening}</div>
-            {children && (
-              <div className={cn(isSplit && "lg:col-span-7")}>{children}</div>
-            )}
-          </>
-        )}
-      </MarketingContainer>
+      {content}
     </MarketingSection>
   );
 }

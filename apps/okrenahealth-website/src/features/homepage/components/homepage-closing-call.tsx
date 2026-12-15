@@ -12,6 +12,7 @@ export default function HomepageClosingCall() {
     <MarketingClosingBand
       identifier={HOMEPAGE_CLOSING_CONTENT.identifier}
       tone="mint"
+      revealContent
       heading={HOMEPAGE_CLOSING_CONTENT.heading}
       description={HOMEPAGE_CLOSING_CONTENT.description}
       action={

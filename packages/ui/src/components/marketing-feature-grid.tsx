@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
 import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
+import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
+import {
+  REVEAL_CHILD_CLASSNAME,
+  revealStaggerDelay,
+} from "@okrenahealth/ui/components/marketing-reveal-appearance";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
@@ -39,6 +44,7 @@ export function MarketingFeatureGrid({
   alignment = "start",
   columnGap = "default",
   illustrationSurface = "plain",
+  stagger = false,
   className,
 }: {
   features: readonly MarketingFeature[];
@@ -57,10 +63,12 @@ export function MarketingFeatureGrid({
    * cards. `plain` (default) shows the illustration as drawn.
    */
   illustrationSurface?: "plain" | "soft";
+  /** Cascade each feature in, one after another, as the grid scrolls into view. */
+  stagger?: boolean;
   className?: string;
 }) {
   const HeadingElement = headingLevel === 4 ? "h4" : "h3";
-  return (
+  const grid = (
     <ul
       className={cn(
         "grid gap-y-12 sm:grid-cols-2",
@@ -69,12 +77,14 @@ export function MarketingFeatureGrid({
         className
       )}
     >
-      {features.map((feature) => (
+      {features.map((feature, featureIndex) => (
         <li
           key={feature.title}
+          style={stagger ? revealStaggerDelay(featureIndex) : undefined}
           className={cn(
             "grid content-start gap-4",
-            alignment === "center" && "justify-items-center text-center"
+            alignment === "center" && "justify-items-center text-center",
+            stagger && REVEAL_CHILD_CLASSNAME
           )}
         >
           {feature.illustration ? (
@@ -110,4 +120,10 @@ export function MarketingFeatureGrid({
       ))}
     </ul>
   );
+
+  if (!stagger) {
+    return grid;
+  }
+
+  return <MarketingReveal>{grid}</MarketingReveal>;
 }

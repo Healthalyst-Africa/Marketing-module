@@ -1,5 +1,6 @@
 import type { ReactElement, ReactNode } from "react";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
+import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
 import {
   MarketingContainer,
   MarketingSection,
@@ -22,6 +23,7 @@ export function MarketingClosingBand({
   photograph,
   decoration,
   tone = "brand",
+  revealContent = false,
 }: {
   identifier?: string;
   heading: ReactNode;
@@ -32,7 +34,18 @@ export function MarketingClosingBand({
   photograph?: ReactNode;
   decoration?: ReactNode;
   tone?: "brand" | "mint";
+  /**
+   * Fades and lifts the heading, text and actions in as the band scrolls into
+   * view, leaving the card and its light still. Off under reduced motion.
+   */
+  revealContent?: boolean;
 }) {
+  const RevealGroup = ({ children }: { children: ReactNode }) =>
+    revealContent ? (
+      <MarketingReveal appearance="rise">{children}</MarketingReveal>
+    ) : (
+      <>{children}</>
+    );
   if (tone === "mint") {
     return (
       <MarketingSection id={identifier} className="bg-card py-12 md:py-20">
@@ -40,32 +53,34 @@ export function MarketingClosingBand({
           <div className="relative isolate overflow-hidden rounded-2xl bg-mint-band px-6 py-14 text-center text-primary sm:px-10 md:py-20">
             <MintBandLight />
             {decoration}
-            <h2 className="mx-auto max-w-[22ch] text-balance text-section font-bold">
-              {heading}
-            </h2>
-            <p className="mx-auto mt-4 max-w-[52ch] text-pretty text-body text-primary/80">
-              {description}
-            </p>
-            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-              <ActionLink
-                variant="default"
-                size="extraLarge"
-                shape="pill"
-                className="h-auto min-h-12 whitespace-normal sm:min-w-[12rem]"
-              >
-                {action}
-              </ActionLink>
-              {secondaryAction && (
+            <RevealGroup>
+              <h2 className="mx-auto max-w-[22ch] text-balance text-section font-bold">
+                {heading}
+              </h2>
+              <p className="mx-auto mt-4 max-w-[52ch] text-pretty text-body text-primary/80">
+                {description}
+              </p>
+              <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
                 <ActionLink
-                  variant="outline"
+                  variant="default"
                   size="extraLarge"
                   shape="pill"
-                  className="h-auto min-h-12 whitespace-normal"
+                  className="h-auto min-h-12 whitespace-normal sm:min-w-[12rem]"
                 >
-                  {secondaryAction}
+                  {action}
                 </ActionLink>
-              )}
-            </div>
+                {secondaryAction && (
+                  <ActionLink
+                    variant="outline"
+                    size="extraLarge"
+                    shape="pill"
+                    className="h-auto min-h-12 whitespace-normal"
+                  >
+                    {secondaryAction}
+                  </ActionLink>
+                )}
+              </div>
+            </RevealGroup>
           </div>
         </MarketingContainer>
       </MarketingSection>
@@ -83,32 +98,34 @@ export function MarketingClosingBand({
             </div>
           )}
           <div className="relative flex flex-col justify-center p-6 sm:p-8 md:p-12 lg:col-span-7 lg:py-16">
-            <h2 className="max-w-[22ch] text-balance text-section font-bold">
-              {heading}
-            </h2>
-            <p className="mt-3 max-w-[56ch] text-body font-normal text-primary-foreground/85">
-              {description}
-            </p>
-            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <ActionLink
-                variant="inverse"
-                size="extraLarge"
-                shape="pill"
-                className="h-auto min-h-12 whitespace-normal"
-              >
-                {action}
-              </ActionLink>
-              {secondaryAction && (
+            <RevealGroup>
+              <h2 className="max-w-[22ch] text-balance text-section font-bold">
+                {heading}
+              </h2>
+              <p className="mt-3 max-w-[56ch] text-body font-normal text-primary-foreground/85">
+                {description}
+              </p>
+              <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <ActionLink
-                  variant="inverseOutline"
+                  variant="inverse"
                   size="extraLarge"
                   shape="pill"
                   className="h-auto min-h-12 whitespace-normal"
                 >
-                  {secondaryAction}
+                  {action}
                 </ActionLink>
-              )}
-            </div>
+                {secondaryAction && (
+                  <ActionLink
+                    variant="inverseOutline"
+                    size="extraLarge"
+                    shape="pill"
+                    className="h-auto min-h-12 whitespace-normal"
+                  >
+                    {secondaryAction}
+                  </ActionLink>
+                )}
+              </div>
+            </RevealGroup>
           </div>
         </div>
       </MarketingContainer>

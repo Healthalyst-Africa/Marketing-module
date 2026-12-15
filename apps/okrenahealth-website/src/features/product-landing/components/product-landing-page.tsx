@@ -149,18 +149,21 @@ function FeatureBento({ features }: { features: ProductLandingFeatures }) {
       className="bg-background"
     >
       <MarketingContainer className="max-w-[1320px]">
-        <MarketingSectionHeading
-          alignment="split"
-          introductionSize="body"
-          headingIdentifier={headingIdentifier}
-          heading={features.heading}
-          introduction={features.introduction}
-          introductionWidth={
-            features.hasNarrowIntroduction ? "narrow" : "default"
-          }
-          className="mb-section-heading"
-        />
+        <MarketingReveal appearance="rise">
+          <MarketingSectionHeading
+            alignment="split"
+            introductionSize="body"
+            headingIdentifier={headingIdentifier}
+            heading={features.heading}
+            introduction={features.introduction}
+            introductionWidth={
+              features.hasNarrowIntroduction ? "narrow" : "default"
+            }
+            className="mb-section-heading"
+          />
+        </MarketingReveal>
         <MarketingBentoGrid
+          stagger
           label={features.heading}
           descriptionSize={features.descriptionSize}
           rows={features.rows.map((row) => ({
@@ -287,13 +290,13 @@ export default function ProductLandingPage({
         media={<ProductPicture picture={hero.screens} priority />}
       />
 
-      <MarketingReveal appearance="rise">
-        <MarketingSection
-          id={benefits.identifier}
-          aria-labelledby={benefitsHeadingIdentifier}
-          className="bg-accent-subtle"
-        >
-          <MarketingContainer className="max-w-[1320px]">
+      <MarketingSection
+        id={benefits.identifier}
+        aria-labelledby={benefitsHeadingIdentifier}
+        className="bg-accent-subtle"
+      >
+        <MarketingContainer className="max-w-[1320px]">
+          <MarketingReveal appearance="rise">
             <MarketingSectionHeading
               alignment="split"
               introductionSize="body"
@@ -302,74 +305,69 @@ export default function ProductLandingPage({
               introduction={benefits.introduction}
               className="mb-section-heading"
             />
-            <MarketingFeatureGrid
-              columns={4}
-              descriptionSize="label"
-              features={benefits.items.map((benefit) => ({
-                title: benefit.title,
-                description: benefit.description,
-                illustration: BENEFIT_ICONS[benefit.icon],
-              }))}
-            />
-          </MarketingContainer>
-        </MarketingSection>
-      </MarketingReveal>
-
-      <MarketingReveal appearance="rise">
-        <FeatureBento features={features} />
-      </MarketingReveal>
-
-      <MarketingReveal appearance="rise">
-        <MarketingContentSection
-          identifier={audiences.identifier}
-          alignment="center"
-          tone="page"
-          heading={audiences.heading}
-          introduction={<p>{audiences.introduction}</p>}
-        >
-          <MarketingAudienceGrid
-            audiences={HOMEPAGE_AUDIENCES.map((audience) => {
-              const isServed = audience.product === content.productName;
-              return {
-                label: audience.label,
-                tint: audience.tint,
-                illustration: AUDIENCE_ICONS[audience.label],
-                dimmed: !isServed,
-                hint: isServed ? undefined : `Served by ${audience.product}`,
-                link: (
-                  <Link
-                    href={createProductDestination(audience.product)}
-                    aria-label={
-                      isServed
-                        ? `${audience.label}: see ${audience.product}`
-                        : `${audience.label}: served by ${audience.product}`
-                    }
-                  />
-                ),
-              };
-            })}
+          </MarketingReveal>
+          <MarketingFeatureGrid
+            columns={4}
+            descriptionSize="label"
+            stagger
+            features={benefits.items.map((benefit) => ({
+              title: benefit.title,
+              description: benefit.description,
+              illustration: BENEFIT_ICONS[benefit.icon],
+            }))}
           />
-        </MarketingContentSection>
-      </MarketingReveal>
+        </MarketingContainer>
+      </MarketingSection>
+
+      <FeatureBento features={features} />
+
+      <MarketingContentSection
+        revealContent
+        identifier={audiences.identifier}
+        alignment="center"
+        tone="page"
+        heading={audiences.heading}
+        introduction={<p>{audiences.introduction}</p>}
+      >
+        <MarketingAudienceGrid
+          audiences={HOMEPAGE_AUDIENCES.map((audience) => {
+            const isServed = audience.product === content.productName;
+            return {
+              label: audience.label,
+              tint: audience.tint,
+              illustration: AUDIENCE_ICONS[audience.label],
+              dimmed: !isServed,
+              hint: isServed ? undefined : `Served by ${audience.product}`,
+              link: (
+                <Link
+                  href={createProductDestination(audience.product)}
+                  aria-label={
+                    isServed
+                      ? `${audience.label}: see ${audience.product}`
+                      : `${audience.label}: served by ${audience.product}`
+                  }
+                />
+              ),
+            };
+          })}
+        />
+      </MarketingContentSection>
 
       <Ecosystem highlightedProductName={content.productName} />
-      <MarketingReveal appearance="rise">
-        <WaitlistSection />
-      </MarketingReveal>
+      <WaitlistSection />
 
-      <MarketingReveal appearance="rise">
-        <MarketingClosingBand
-          identifier={HOMEPAGE_CLOSING_CONTENT.identifier}
-          tone="mint"
-          heading={HOMEPAGE_CLOSING_CONTENT.heading}
-          description={HOMEPAGE_CLOSING_CONTENT.description}
-          action={
-            <SamePageSectionLink href={waitlistDestination}>
-              Join Waitlist
-            </SamePageSectionLink>
-          }
-        />
-      </MarketingReveal>
+      <MarketingClosingBand
+        identifier={HOMEPAGE_CLOSING_CONTENT.identifier}
+        tone="mint"
+        revealContent
+        heading={HOMEPAGE_CLOSING_CONTENT.heading}
+        description={HOMEPAGE_CLOSING_CONTENT.description}
+        action={
+          <SamePageSectionLink href={waitlistDestination}>
+            Join Waitlist
+          </SamePageSectionLink>
+        }
+      />
     </>
   );
 }

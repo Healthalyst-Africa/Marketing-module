@@ -107,73 +107,69 @@ export default function AboutPage() {
           className="lg:mx-auto lg:max-w-[1020px]"
         />
       </MarketingPageHeader>
-      <MarketingReveal appearance="rise">
-        <MarketingStatistics
-          label={HOMEPAGE_STATISTICS_CONTENT.label}
-          statistics={HOMEPAGE_STATISTICS_CONTENT.statistics}
-        />
-      </MarketingReveal>
-      <MarketingReveal appearance="rise">
-        <MarketingContentSection
-          identifier={whyWeExist.identifier}
-          heading={whyWeExist.heading}
-          introduction={whyWeExist.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          mediaWidth="half"
-          mediaPosition="start"
-          media={
-            <MarketingPhotoCollage
-              topImage={
-                <Image
-                  src={whyWeExist.photographs.reception.source}
-                  alt={whyWeExist.photographs.reception.alternative}
-                  fill
-                  sizes="(min-width: 1280px) 290px, (min-width: 1024px) 24vw, 45vw"
-                  className="object-cover"
-                />
-              }
-              bottomImage={
-                <Image
-                  src={whyWeExist.photographs.laboratory.source}
-                  alt={whyWeExist.photographs.laboratory.alternative}
-                  fill
-                  sizes="(min-width: 1280px) 290px, (min-width: 1024px) 24vw, 45vw"
-                  className="object-cover"
-                />
-              }
-              tallImage={
-                <Image
-                  src={whyWeExist.photographs.consultation.source}
-                  alt={whyWeExist.photographs.consultation.alternative}
-                  fill
-                  sizes="(min-width: 1280px) 290px, (min-width: 1024px) 24vw, 45vw"
-                  className="object-cover"
-                />
-              }
-            />
-          }
-        />
-      </MarketingReveal>
-      <MarketingReveal appearance="rise">
-        <MarketingContentSection
-          identifier={mission.identifier}
-          tone="brand"
-          alignment="center"
-          decoration={<EmeraldArcs />}
-          introductionSize="large"
-          introductionWidth="medium"
-          heading={mission.heading}
-          introduction={<p>{mission.statement}</p>}
-        />
-      </MarketingReveal>
-      <MarketingReveal appearance="rise">
-        <MarketingSection
-          id={whatWeBuild.identifier}
-          aria-labelledby={`${whatWeBuild.identifier}-heading`}
-          className="bg-accent-subtle py-12 md:py-20"
-        >
-          <MarketingContainer className="max-w-[1320px]">
+      <MarketingStatistics
+        label={HOMEPAGE_STATISTICS_CONTENT.label}
+        statistics={HOMEPAGE_STATISTICS_CONTENT.statistics}
+      />
+      <MarketingContentSection
+        revealContent
+        identifier={whyWeExist.identifier}
+        heading={whyWeExist.heading}
+        introduction={whyWeExist.paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+        mediaWidth="half"
+        mediaPosition="start"
+        media={
+          <MarketingPhotoCollage
+            topImage={
+              <Image
+                src={whyWeExist.photographs.reception.source}
+                alt={whyWeExist.photographs.reception.alternative}
+                fill
+                sizes="(min-width: 1280px) 290px, (min-width: 1024px) 24vw, 45vw"
+                className="object-cover"
+              />
+            }
+            bottomImage={
+              <Image
+                src={whyWeExist.photographs.laboratory.source}
+                alt={whyWeExist.photographs.laboratory.alternative}
+                fill
+                sizes="(min-width: 1280px) 290px, (min-width: 1024px) 24vw, 45vw"
+                className="object-cover"
+              />
+            }
+            tallImage={
+              <Image
+                src={whyWeExist.photographs.consultation.source}
+                alt={whyWeExist.photographs.consultation.alternative}
+                fill
+                sizes="(min-width: 1280px) 290px, (min-width: 1024px) 24vw, 45vw"
+                className="object-cover"
+              />
+            }
+          />
+        }
+      />
+      <MarketingContentSection
+        revealContent
+        identifier={mission.identifier}
+        tone="brand"
+        alignment="center"
+        decoration={<EmeraldArcs />}
+        introductionSize="large"
+        introductionWidth="medium"
+        heading={mission.heading}
+        introduction={<p>{mission.statement}</p>}
+      />
+      <MarketingSection
+        id={whatWeBuild.identifier}
+        aria-labelledby={`${whatWeBuild.identifier}-heading`}
+        className="bg-accent-subtle py-12 md:py-20"
+      >
+        <MarketingContainer className="max-w-[1320px]">
+          <MarketingReveal appearance="rise">
             <MarketingSectionHeading
               alignment="split"
               headingIdentifier={`${whatWeBuild.identifier}-heading`}
@@ -182,145 +178,142 @@ export default function AboutPage() {
               introductionSize="body"
               className="mb-12 lg:grid-cols-[minmax(0,1fr)_600px]"
             />
-            <MarketingFeatureGrid
-              columns={4}
-              columnGap="compact"
-              headingLevel={3}
-              descriptionSize="label"
-              illustrationSurface="soft"
-              features={ABOUT_PRODUCT_SUMMARIES.map((summary) => ({
-                title: summary.title,
-                description: summary.description,
-                illustration:
-                  PRODUCT_ILLUSTRATIONS_BY_NAME[summary.productName],
-              }))}
-            />
-          </MarketingContainer>
-        </MarketingSection>
-      </MarketingReveal>
-      <MarketingReveal appearance="rise">
-        <MarketingContentSection
-          identifier={howWeWork.identifier}
-          heading={howWeWork.heading}
-          mediaWidth="half"
-          mediaPosition="start"
-          media={
-            <MarketingFigure
-              aspect="landscape"
-              image={
-                <Image
-                  src={howWeWork.photograph.source}
-                  alt={howWeWork.photograph.alternative}
-                  fill
-                  sizes="(min-width: 1280px) 600px, (min-width: 1024px) 45vw, calc(100vw - 40px)"
-                  className="object-cover"
-                />
-              }
-            />
-          }
-        >
-          <MarketingSequence steps={howWeWork.steps} appearance="tiles" />
-        </MarketingContentSection>
-      </MarketingReveal>
-      <MarketingReveal appearance="rise">
-        <MarketingContentSection
-          identifier={ABOUT_PAGE_CONTENT.whatWeStandFor.identifier}
-          alignment="center"
-          heading={ABOUT_PAGE_CONTENT.whatWeStandFor.heading}
-        >
+          </MarketingReveal>
           <MarketingFeatureGrid
-            alignment="center"
+            columns={4}
+            columnGap="compact"
+            headingLevel={3}
             descriptionSize="label"
-            features={ABOUT_PRINCIPLES.map((principle) => ({
-              title: principle.title,
-              description: principle.description,
-              icon: PRINCIPLE_ICONS[principle.icon],
+            illustrationSurface="soft"
+            stagger
+            features={ABOUT_PRODUCT_SUMMARIES.map((summary) => ({
+              title: summary.title,
+              description: summary.description,
+              illustration: PRODUCT_ILLUSTRATIONS_BY_NAME[summary.productName],
             }))}
           />
-        </MarketingContentSection>
-      </MarketingReveal>
-      <MarketingReveal appearance="rise">
-        <MarketingContentSection
-          identifier={ABOUT_PAGE_CONTENT.whoWeAreNot.identifier}
-          tone="ink"
-          alignment="center"
-          introductionSize="large"
-          introductionWidth="full"
-          heading={ABOUT_PAGE_CONTENT.whoWeAreNot.heading}
-          introduction={<p>{ABOUT_PAGE_CONTENT.whoWeAreNot.statement}</p>}
-        />
-      </MarketingReveal>
-      <MarketingReveal appearance="rise">
-        <MarketingContentSection
-          identifier={companyDetails.identifier}
-          heading={companyDetails.heading}
-          media={
-            <MarketingMapEmbed
-              embedSource={companyDetails.map.embedSource}
-              mapTitle={companyDetails.map.title}
-              className="aspect-[5/4] w-full"
-            />
-          }
-        >
-          <MarketingRecordList
-            termVisibility="hidden"
-            descriptionSize="large"
-            records={[
-              {
-                term: "Company",
-                description: companyDetails.registration,
-                icon: <FacilityIcon />,
-              },
-              {
-                term: "Office",
-                description: companyDetails.office,
-                icon: <LocationIcon />,
-              },
-              {
-                term: "Phone and WhatsApp",
-                description: (
-                  <a
-                    href={COMPANY_PHONE_DESTINATION}
-                    className="underline-offset-4 hover:underline"
-                  >
-                    {COMPANY_PHONE_NUMBER}
-                  </a>
-                ),
-                icon: <PhoneIcon />,
-              },
-              ...(CONTACT_DETAILS.email
-                ? [
-                    {
-                      term: "Email",
-                      description: (
-                        <a
-                          href={`mailto:${CONTACT_DETAILS.email}`}
-                          className="underline-offset-4 hover:underline"
-                        >
-                          {CONTACT_DETAILS.email}
-                        </a>
-                      ),
-                      icon: <EmailIcon />,
-                    },
-                  ]
-                : []),
-            ]}
+        </MarketingContainer>
+      </MarketingSection>
+      <MarketingContentSection
+        revealContent
+        identifier={howWeWork.identifier}
+        heading={howWeWork.heading}
+        mediaWidth="half"
+        mediaPosition="start"
+        media={
+          <MarketingFigure
+            aspect="landscape"
+            image={
+              <Image
+                src={howWeWork.photograph.source}
+                alt={howWeWork.photograph.alternative}
+                fill
+                sizes="(min-width: 1280px) 600px, (min-width: 1024px) 45vw, calc(100vw - 40px)"
+                className="object-cover"
+              />
+            }
           />
-        </MarketingContentSection>
-      </MarketingReveal>
-      <MarketingReveal appearance="rise">
-        <MarketingClosingBand
-          tone="mint"
-          identifier={ABOUT_PAGE_CONTENT.closing.identifier}
-          heading={ABOUT_PAGE_CONTENT.closing.heading}
-          description={ABOUT_PAGE_CONTENT.closing.description}
-          action={
-            <Link href={WAITLIST_ACTION.destination}>
-              {WAITLIST_ACTION.label}
-            </Link>
-          }
+        }
+      >
+        <MarketingSequence steps={howWeWork.steps} appearance="tiles" stagger />
+      </MarketingContentSection>
+      <MarketingContentSection
+        revealContent
+        identifier={ABOUT_PAGE_CONTENT.whatWeStandFor.identifier}
+        alignment="center"
+        heading={ABOUT_PAGE_CONTENT.whatWeStandFor.heading}
+      >
+        <MarketingFeatureGrid
+          alignment="center"
+          descriptionSize="label"
+          stagger
+          features={ABOUT_PRINCIPLES.map((principle) => ({
+            title: principle.title,
+            description: principle.description,
+            icon: PRINCIPLE_ICONS[principle.icon],
+          }))}
         />
-      </MarketingReveal>
+      </MarketingContentSection>
+      <MarketingContentSection
+        revealContent
+        identifier={ABOUT_PAGE_CONTENT.whoWeAreNot.identifier}
+        tone="ink"
+        alignment="center"
+        introductionSize="large"
+        introductionWidth="full"
+        heading={ABOUT_PAGE_CONTENT.whoWeAreNot.heading}
+        introduction={<p>{ABOUT_PAGE_CONTENT.whoWeAreNot.statement}</p>}
+      />
+      <MarketingContentSection
+        revealContent
+        identifier={companyDetails.identifier}
+        heading={companyDetails.heading}
+        media={
+          <MarketingMapEmbed
+            embedSource={companyDetails.map.embedSource}
+            mapTitle={companyDetails.map.title}
+            className="aspect-[5/4] w-full"
+          />
+        }
+      >
+        <MarketingRecordList
+          termVisibility="hidden"
+          descriptionSize="large"
+          stagger
+          records={[
+            {
+              term: "Company",
+              description: companyDetails.registration,
+              icon: <FacilityIcon />,
+            },
+            {
+              term: "Office",
+              description: companyDetails.office,
+              icon: <LocationIcon />,
+            },
+            {
+              term: "Phone and WhatsApp",
+              description: (
+                <a
+                  href={COMPANY_PHONE_DESTINATION}
+                  className="underline-offset-4 hover:underline"
+                >
+                  {COMPANY_PHONE_NUMBER}
+                </a>
+              ),
+              icon: <PhoneIcon />,
+            },
+            ...(CONTACT_DETAILS.email
+              ? [
+                  {
+                    term: "Email",
+                    description: (
+                      <a
+                        href={`mailto:${CONTACT_DETAILS.email}`}
+                        className="underline-offset-4 hover:underline"
+                      >
+                        {CONTACT_DETAILS.email}
+                      </a>
+                    ),
+                    icon: <EmailIcon />,
+                  },
+                ]
+              : []),
+          ]}
+        />
+      </MarketingContentSection>
+      <MarketingClosingBand
+        tone="mint"
+        revealContent
+        identifier={ABOUT_PAGE_CONTENT.closing.identifier}
+        heading={ABOUT_PAGE_CONTENT.closing.heading}
+        description={ABOUT_PAGE_CONTENT.closing.description}
+        action={
+          <Link href={WAITLIST_ACTION.destination}>
+            {WAITLIST_ACTION.label}
+          </Link>
+        }
+      />
     </>
   );
 }

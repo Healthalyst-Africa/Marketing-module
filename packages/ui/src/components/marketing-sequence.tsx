@@ -1,3 +1,8 @@
+import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
+import {
+  REVEAL_CHILD_CLASSNAME,
+  revealStaggerDelay,
+} from "@okrenahealth/ui/components/marketing-reveal-appearance";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** One stage in an ordered sequence. */
@@ -14,6 +19,7 @@ export interface MarketingSequenceStep {
 export function MarketingSequence({
   steps,
   appearance = "connected",
+  stagger = false,
   className,
 }: {
   steps: readonly MarketingSequenceStep[];
@@ -22,19 +28,23 @@ export function MarketingSequence({
    * `tiles`: numerals on soft square tiles, with larger text and no line.
    */
   appearance?: "connected" | "tiles";
+  /** Cascade each step in, one after another, as the list scrolls into view. */
+  stagger?: boolean;
   className?: string;
 }) {
   const isTiles = appearance === "tiles";
-  return (
+  const sequence = (
     <ol className={cn("flex flex-col", isTiles && "gap-5", className)}>
       {steps.map((step, stepIndex) => (
         <li
           key={step.title}
+          style={stagger ? revealStaggerDelay(stepIndex) : undefined}
           className={cn(
             "relative grid gap-4",
             isTiles
               ? "grid-cols-[2.5rem_1fr]"
-              : "grid-cols-[2rem_1fr] pb-7 last:pb-0"
+              : "grid-cols-[2rem_1fr] pb-7 last:pb-0",
+            stagger && REVEAL_CHILD_CLASSNAME
           )}
         >
           {stepIndex < steps.length - 1 && (
@@ -80,4 +90,10 @@ export function MarketingSequence({
       ))}
     </ol>
   );
+
+  if (!stagger) {
+    return sequence;
+  }
+
+  return <MarketingReveal>{sequence}</MarketingReveal>;
 }

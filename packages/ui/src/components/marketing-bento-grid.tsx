@@ -1,4 +1,9 @@
 import type { ReactNode } from "react";
+import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
+import {
+  REVEAL_CHILD_CLASSNAME,
+  revealStaggerDelay,
+} from "@okrenahealth/ui/components/marketing-reveal-appearance";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
@@ -82,9 +87,13 @@ export interface MarketingBentoRow {
 function BentoCard({
   card,
   descriptionSize,
+  stagger = false,
+  staggerIndex = 0,
 }: {
   card: MarketingBentoCard;
   descriptionSize: "body" | "label";
+  stagger?: boolean;
+  staggerIndex?: number;
 }) {
   const isForest = card.tone === "forest";
   const isBleeding = card.mediaPlacement === "bleed";
@@ -92,13 +101,15 @@ function BentoCard({
 
   return (
     <li
+      style={stagger ? revealStaggerDelay(staggerIndex) : undefined}
       className={cn(
         "relative isolate flex overflow-hidden rounded-card-large p-6",
         CARD_TONES[card.tone],
         card.arrangement === "text" && "flex-col justify-center",
         card.arrangement === "below" && "flex-col gap-6",
         card.arrangement === "beside" &&
-          "flex-col gap-6 lg:flex-row lg:items-center lg:gap-4"
+          "flex-col gap-6 lg:flex-row lg:items-center lg:gap-4",
+        stagger && REVEAL_CHILD_CLASSNAME
       )}
     >
       {card.backdrop !== undefined && (
@@ -156,6 +167,7 @@ export function MarketingBentoGrid({
   rows,
   label,
   descriptionSize = "label",
+  stagger = false,
   className,
 }: {
   rows: readonly MarketingBentoRow[];
@@ -163,9 +175,12 @@ export function MarketingBentoGrid({
   descriptionSize?: "body" | "label";
   /** Names the list of cards for assistive technology. */
   label: string;
+  /** Cascade each card in, one after another, as the grid scrolls into view. */
+  stagger?: boolean;
   className?: string;
 }) {
-  return (
+  let cardIndex = 0;
+  const grid = (
     <div
       className={cn("flex flex-col gap-5", className)}
       role="group"
@@ -185,10 +200,18 @@ export function MarketingBentoGrid({
               key={card.identifier}
               card={card}
               descriptionSize={descriptionSize}
+              stagger={stagger}
+              staggerIndex={cardIndex++}
             />
           ))}
         </ul>
       ))}
     </div>
   );
+
+  if (!stagger) {
+    return grid;
+  }
+
+  return <MarketingReveal>{grid}</MarketingReveal>;
 }

@@ -1,16 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { RISE_APPEARANCE_CLASSNAME } from "@okrenahealth/ui/components/marketing-reveal-appearance";
 import { cn } from "@okrenahealth/ui/lib/utilities";
-
-/**
- * The shared entrance animation: a gentle fade and short upward rise. Applied
- * to the reveal wrapper itself through `appearance="rise"`, so a whole section
- * animates in once by being wrapped. It stays still under reduced motion and
- * is visible before scripts run.
- */
-const RISE_APPEARANCE_CLASSNAME =
-  "transition-[opacity,transform] duration-700 ease-out data-[revealed=false]:translate-y-4 data-[revealed=false]:opacity-0 motion-reduce:transition-none motion-reduce:data-[revealed=false]:translate-y-0 motion-reduce:data-[revealed=false]:opacity-100";
 
 /**
  * Lets content animate in the first time a quarter of it scrolls into view.
