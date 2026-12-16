@@ -19,10 +19,12 @@ export {
   CircleCheck as SuccessIcon,
   FileCheck2 as HonestyIcon,
   FileLock2 as PrivacyIcon,
+  Facebook as FacebookIcon,
   FlaskConical as LaboratoryIcon,
   GraduationCap as TrainingIcon,
   Handshake as PartnershipIcon,
   Info as InformationIcon,
+  Instagram as InstagramIcon,
   Languages as MultilingualIcon,
   Linkedin as LinkedInIcon,
   LoaderCircle as LoaderIcon,
@@ -51,5 +53,6 @@ export {
   Workflow as IntegrationIcon,
   X as CloseIcon,
 } from "lucide-react";
+export { XSocialIcon } from "./x-social-icon";
 export { WhatsAppIcon } from "./whatsapp-icon";
 export { NigeriaFlagIcon } from "./nigeria-flag-icon";

@@ -1,6 +1,9 @@
-import { useId, type ReactElement, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { ActionButton } from "@okrenahealth/ui/components/action-button";
-import { ActionLink } from "@okrenahealth/ui/components/action-link";
+import {
+  ActionLink,
+  type ActionLinkElement,
+} from "@okrenahealth/ui/components/action-link";
 import { ColorSwatch } from "@okrenahealth/ui/components/color-swatch";
 import {
   Field,
@@ -101,7 +104,7 @@ export function DesignControlPanel({
 }: {
   title: string;
   description: string;
-  websiteLink: ReactElement;
+  websiteLink: ActionLinkElement;
   colourGroups: readonly DesignControlPanelColourGroup[];
   typeSteps: readonly DesignControlPanelTypeStep[];
   corners: readonly DesignControlPanelSurfaceToken[];

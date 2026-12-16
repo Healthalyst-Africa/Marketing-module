@@ -1,5 +1,8 @@
-import type { ReactElement, ReactNode } from "react";
-import { ActionLink } from "@okrenahealth/ui/components/action-link";
+import type { ReactNode } from "react";
+import {
+  ActionLink,
+  type ActionLinkElement,
+} from "@okrenahealth/ui/components/action-link";
 import { MarketingReveal } from "@okrenahealth/ui/components/marketing-reveal";
 import {
   MarketingContainer,
@@ -28,8 +31,8 @@ export function MarketingClosingBand({
   identifier?: string;
   heading: ReactNode;
   description: string;
-  action: ReactElement;
-  secondaryAction?: ReactElement;
+  action: ActionLinkElement;
+  secondaryAction?: ActionLinkElement;
   /** A photograph that fills its frame; brand tone only. */
   photograph?: ReactNode;
   decoration?: ReactNode;
