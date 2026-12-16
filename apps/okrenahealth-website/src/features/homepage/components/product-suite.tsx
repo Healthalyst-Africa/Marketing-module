@@ -55,6 +55,7 @@ export default function ProductSuite() {
                 src={PRODUCT_PHOTOGRAPHS_BY_NAME[product.name]}
                 alt=""
                 fill
+                quality={90}
                 sizes="(min-width: 1024px) 480px, 100vw"
               />
             ) : (

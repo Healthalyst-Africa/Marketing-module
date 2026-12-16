@@ -1,5 +1,8 @@
-import type { ReactElement, ReactNode } from "react";
-import { ActionLink } from "@okrenahealth/ui/components/action-link";
+import type { ReactNode } from "react";
+import {
+  ActionLink,
+  type ActionLinkElement,
+} from "@okrenahealth/ui/components/action-link";
 
 /**
  * A full-screen holding page shown in place of the whole site while it is
@@ -21,9 +24,9 @@ export function MarketingHoldingPage({
   heading: string;
   description: string;
   /** The main way to reach the team: a link that receives button styling. */
-  action?: ReactElement;
+  action?: ActionLinkElement;
   /** A second way to reach the team, shown beside the first. */
-  secondaryAction?: ReactElement;
+  secondaryAction?: ActionLinkElement;
 }) {
   return (
     <main

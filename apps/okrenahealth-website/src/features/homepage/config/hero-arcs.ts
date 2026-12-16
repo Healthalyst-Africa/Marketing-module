@@ -25,3 +25,6 @@ export const HERO_ARCS_STOPS: readonly RadiantArcsStop[] = [
 
 /** How far below the hero's bottom edge the glow's centre sits. */
 export const HERO_ARCS_CENTRE_BELOW_BOTTOM = 9.5;
+
+/** Lower arc placement shared by the contact and legal page headers. */
+export const CONTACT_AND_LEGAL_HERO_ARCS_CENTRE_BELOW_BOTTOM = 30;

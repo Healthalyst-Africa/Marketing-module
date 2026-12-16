@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactElement, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { CapabilityIcon } from "@okrenahealth/icons";
 import {
   Carousel,
@@ -10,7 +10,10 @@ import {
   CarouselPrevious,
   type CarouselController,
 } from "@okrenahealth/ui/primitives/carousel";
-import { ActionLink } from "@okrenahealth/ui/components/action-link";
+import {
+  ActionLink,
+  type ActionLinkElement,
+} from "@okrenahealth/ui/components/action-link";
 import { MarketingArrowLink } from "@okrenahealth/ui/components/marketing-arrow-link";
 import { MarketingIconBadge } from "@okrenahealth/ui/components/marketing-icon-badge";
 import {
@@ -33,9 +36,9 @@ export interface MarketingSuiteProduct {
    */
   illustration?: ReactNode;
   /** A link element whose text names where it goes. */
-  action: ReactElement<{ className?: string; children?: ReactNode }>;
+  action: ActionLinkElement;
   /** Optional main call to action, a button in the card's top-right corner. */
-  primaryAction?: ReactElement;
+  primaryAction?: ActionLinkElement;
 }
 
 /** A tab of the suite: a need and the products that meet it. */

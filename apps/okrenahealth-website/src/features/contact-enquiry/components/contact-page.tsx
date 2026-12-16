@@ -2,9 +2,9 @@ import Link from "next/link";
 import { EmailIcon, PhoneIcon } from "@okrenahealth/icons";
 import type { ReactNode } from "react";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
-import { CareNetworkIllustration } from "@okrenahealth/ui/illustrations/care-network-illustration";
 import { InvestmentIllustration } from "@okrenahealth/ui/illustrations/investment-illustration";
 import { PartnershipIllustration } from "@okrenahealth/ui/illustrations/partnership-illustration";
+import { RadiantArcsGradient } from "@okrenahealth/ui/illustrations/radiant-arcs-gradient";
 import { MarketingEnquiryForm } from "@okrenahealth/ui/components/marketing-contact";
 import { MarketingContentSection } from "@okrenahealth/ui/components/marketing-content-section";
 import { MarketingLocationMap } from "@okrenahealth/ui/components/marketing-location-map";
@@ -28,6 +28,10 @@ import {
   CONTACT_PAGE_CONTENT,
 } from "~/features/contact-enquiry/config/contact-page-content";
 import { ENQUIRY_FORM_IDENTIFIER } from "~/shared/contact/config/contact-destinations";
+import {
+  CONTACT_AND_LEGAL_HERO_ARCS_CENTRE_BELOW_BOTTOM,
+  HERO_ARCS_STOPS,
+} from "~/features/homepage/config/hero-arcs";
 import type { ContactEnquiryPreset } from "~/features/contact-enquiry/utilities/contact-enquiry-preset";
 
 /** Enquiry endpoint that validates and stores a contact submission. */
@@ -121,7 +125,12 @@ export default function ContactPage({
         tone="brand"
         shape="card"
         overlapBelow
-        decoration={<CareNetworkIllustration showNetwork={false} />}
+        decoration={
+          <RadiantArcsGradient
+            stops={HERO_ARCS_STOPS}
+            centreBelowBottom={CONTACT_AND_LEGAL_HERO_ARCS_CENTRE_BELOW_BOTTOM}
+          />
+        }
         heading={CONTACT_PAGE_CONTENT.heading}
         lede={<p>{CONTACT_PAGE_CONTENT.lede}</p>}
       />

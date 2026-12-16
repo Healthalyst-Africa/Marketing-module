@@ -151,6 +151,7 @@ export function MarketingNewsletterForm({
               type="email"
               inputMode="email"
               autoComplete="email"
+              controlSize="large"
               placeholder={placeholder}
               maxLength={254}
               required

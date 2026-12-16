@@ -13,7 +13,6 @@ export const ABOUT_PAGE_CONTENT = {
   heading: "Building the digital infrastructure of African healthcare",
   introductionParagraphs: [
     "Okrena Health is a Lagos-based health technology company building dependable digital tools for healthcare facilities across Africa.",
-    "Founded as Healthalyst Africa, we became Okrena Health in November 2026. The name changed. The purpose did not.",
   ],
   whyWeExist: {
     identifier: "why-we-exist",
@@ -96,7 +95,7 @@ export const ABOUT_PAGE_CONTENT = {
     identifier: "company-details",
     heading: "Company details",
     registration:
-      "Healthalyst Africa Limited, trading as Okrena Health. Registered in Nigeria with the Corporate Affairs Commission (RC 1851553).",
+      "Okrena Health is registered in Nigeria with the Corporate Affairs Commission (RC 1851553).",
     office:
       "11 Adenubi Close, off Majekodunmi Street, off Allen Avenue, Ikeja, Lagos, Nigeria",
     map: {

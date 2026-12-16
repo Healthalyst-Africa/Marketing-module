@@ -55,12 +55,12 @@ const DESTINATION_LEFT_EDGES = { pill: 300, disc: 120 } as const;
 
 /*
  * The "beside" canvas is 1020 units wide: discs 76 across at the left edge and
- * at 815, each with its title to its right. Left connectors start just after
- * the title (230); right connectors end at the disc (815).
+ * at 815. Titles sit outside the icon columns, so connectors meet the
+ * inner edge of each column (200 on the left, 815 on the right).
  */
 const BESIDE_CANVAS_WIDTH = 1020;
 const BESIDE_HUB_LEFT_EDGE = 420;
-const BESIDE_LEFT_END = 230;
+const BESIDE_LEFT_END = 200;
 const BESIDE_RIGHT_END = 815;
 /** Radius of each connector's rounded corners. */
 const CORNER_RADIUS = 15;
