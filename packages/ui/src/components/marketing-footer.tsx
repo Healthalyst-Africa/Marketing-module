@@ -11,6 +11,7 @@ export function MarketingFooter({
   brand,
   description,
   signup,
+  socialLinks,
   groups,
   copyright,
   wordmark,
@@ -19,6 +20,8 @@ export function MarketingFooter({
   description: string;
   /** A short form under the description, such as a newsletter sign-up. */
   signup?: ReactNode;
+  /** Accessible social profile links under the brand description. */
+  socialLinks?: ReactNode;
   groups: readonly { heading: string; links: ReactNode }[];
   copyright: string;
   /** Decorative: hidden from assistive technology, which has the brand. */
@@ -34,6 +37,7 @@ export function MarketingFooter({
               {description}
             </p>
             {signup && <div className="mt-8">{signup}</div>}
+            {socialLinks}
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
             {groups.map((group) => (

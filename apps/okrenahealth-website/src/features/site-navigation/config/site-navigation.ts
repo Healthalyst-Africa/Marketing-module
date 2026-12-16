@@ -1,4 +1,10 @@
 import { SITE_ROUTES } from "~/config/routes";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  XSocialIcon,
+} from "@okrenahealth/icons";
 import type {
   NavigationLink,
   SiteLink,
@@ -74,16 +80,25 @@ export const FOOTER_CONTENT = {
 /**
  * Footer destinations. A link without a destination has no published page yet
  * and is shown disabled. Figma's Pricing and Help Center are left out until
- * those pages exist; Careers stays because its page does.
+ * those pages exist.
  */
 export const FOOTER_COMPANY_LINKS: readonly SiteLink[] = [
   { label: "About", destination: SITE_ROUTES.about },
   { label: "Contact", destination: SITE_ROUTES.contact },
-  { label: "Careers", destination: SITE_ROUTES.careers },
 ];
 
 export const FOOTER_LEGAL_LINKS: readonly SiteLink[] = [
-  { label: "Terms & Conditions" },
-  { label: "Privacy policy" },
-  { label: "Compliance" },
+  {
+    label: "Terms & Conditions",
+    destination: SITE_ROUTES.termsAndConditions,
+  },
+  { label: "Privacy policy", destination: SITE_ROUTES.privacyPolicy },
+];
+
+/** Footer social platforms; set a destination when each official profile is ready. */
+export const FOOTER_SOCIAL_LINKS = [
+  { label: "LinkedIn", iconComponent: LinkedInIcon },
+  { label: "Instagram", iconComponent: InstagramIcon },
+  { label: "Facebook", iconComponent: FacebookIcon },
+  { label: "X", iconComponent: XSocialIcon },
 ];

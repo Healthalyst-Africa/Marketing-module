@@ -6,7 +6,7 @@
  */
 export const PRODUCT_PHOTOGRAPHS_BY_NAME: Readonly<Record<string, string>> = {
   HealthSchedule: "/images/products/healthschedule.webp",
-  LabConnect: "/images/products/labconnect.webp",
+  LabConnect: "/images/products/labconnect.png",
   PharmaDesk: "/images/products/pharmadesk.webp",
   DentaFlow: "/images/products/dentalflow.webp",
   ImagingHub: "/images/products/imaginghub.webp",

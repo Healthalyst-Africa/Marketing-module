@@ -10,6 +10,12 @@ const BREATH_SCALE = 1.045;
 /** Seconds for one breath out (and again for one breath in). */
 const BREATH_DURATION = 7;
 
+/**
+ * Keeps the gradient and transform origin at the same visual position after
+ * extending the animated field's vertical bleed from 6% to 10%.
+ */
+const FIELD_CENTRE_POSITION_PERCENTAGE = 96.6667;
+
 /** One colour in the gradient, at a distance from its centre. */
 export interface RadiantArcsStop {
   colour: string;
@@ -62,6 +68,7 @@ export function RadiantArcsGradient({
 
   const container = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLDivElement>(null);
+  const fieldCentrePosition = `calc(${FIELD_CENTRE_POSITION_PERCENTAGE}% + ${centreBelowBottom}cqw)`;
 
   useGSAP(
     () => {
@@ -91,12 +98,12 @@ export function RadiantArcsGradient({
     >
       <div
         ref={field}
-        className="absolute -inset-y-[6%] inset-x-0 will-change-transform"
+        className="absolute -inset-y-[10%] inset-x-0 will-change-transform"
         style={
           {
-            backgroundImage: `radial-gradient(circle at 50% calc(100% + ${centreBelowBottom}cqw), ${toColourStops(softenedStops)})`,
+            backgroundImage: `radial-gradient(circle at 50% ${fieldCentrePosition}, ${toColourStops(softenedStops)})`,
             // Breathe out from the glow's centre, so the rings grow evenly.
-            transformOrigin: `50% calc(100% + ${centreBelowBottom}cqw)`,
+            transformOrigin: `50% ${fieldCentrePosition}`,
           } as CSSProperties
         }
       />

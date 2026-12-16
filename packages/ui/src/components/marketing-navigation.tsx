@@ -14,7 +14,10 @@ import {
   PhoneIcon,
 } from "@okrenahealth/icons";
 import { ActionButton } from "@okrenahealth/ui/components/action-button";
-import { ActionLink } from "@okrenahealth/ui/components/action-link";
+import {
+  ActionLink,
+  type ActionLinkElement,
+} from "@okrenahealth/ui/components/action-link";
 import { MarketingContainer } from "@okrenahealth/ui/components/marketing-section";
 import {
   NavigationMenu,
@@ -149,9 +152,9 @@ export function MarketingNavigation({
   /** Plain links after the dropdown; mark the current page with `aria-current="page"`. */
   navigationLinks: readonly { label: string; link: ReactElement }[];
   /** The main call to action, such as a link to register. */
-  primaryAction: ReactElement;
+  primaryAction: ActionLinkElement;
   /** An optional quieter action beside it, such as a link to sign in. */
-  secondaryAction?: ReactElement;
+  secondaryAction?: ActionLinkElement;
   /**
    * An optional `tel:` link whose text is the number. It sits before the
    * actions with the Nigerian flag and a phone icon from tablets up. On

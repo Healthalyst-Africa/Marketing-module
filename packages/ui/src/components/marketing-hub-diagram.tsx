@@ -83,8 +83,9 @@ const ACTIVE_CONNECTOR_END_CLASSES =
  * with a signal that travels from the hub along every connector at once and
  * lights every destination up together. `tone="brand"` suits a dark brand
  * panel: the connectors turn light and the panel's own background shows.
- * `nodeStyle="beside"` draws the discs with the title to their right on a
- * shorter, 1020 unit canvas; give it a `className` that holds it to 1020 px.
+ * `nodeStyle="beside"` draws the discs with the title on the outside of each
+ * column on a shorter, 1020 unit canvas; give it a `className` that holds it
+ * to 1020 px.
  * `nodeStyle="disc"` draws each destination as a pale round disc with its
  * illustration and the title below, and the signal rings each disc in gold;
  * the hub's content (such as a white logo) then stands on the panel itself. On narrower screens the hub sits above the destinations,
@@ -224,8 +225,10 @@ export function MarketingHubDiagram({
           aria-label={listLabel}
           className="mt-10 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:block"
         >
-          {nodes.map((node, nodeIndex) =>
-            isDisc ? (
+          {nodes.map((node, nodeIndex) => {
+            const isLeftBeside = isBeside && nodeIndex < nodes.length / 2;
+
+            return isDisc ? (
               <li
                 data-hub-destination=""
                 key={node.title}
@@ -242,7 +245,12 @@ export function MarketingHubDiagram({
                     "group flex h-full flex-col items-center gap-3 rounded-card border border-primary-foreground/15 bg-primary-foreground/[0.06] px-3 py-5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                     "lg:relative lg:rounded-full lg:border-0 lg:bg-transparent lg:p-0",
                     isBeside
-                      ? "lg:flex lg:flex-row lg:items-center lg:gap-3 lg:text-left"
+                      ? cn(
+                          "lg:flex lg:items-center lg:gap-3",
+                          isLeftBeside
+                            ? "lg:flex-row-reverse lg:text-right"
+                            : "lg:flex-row lg:text-left"
+                        )
                       : "lg:block",
                     node.link.props.className
                   ),
@@ -280,6 +288,7 @@ export function MarketingHubDiagram({
                           isBeside
                             ? "lg:font-bold"
                             : "lg:absolute lg:left-1/2 lg:top-full lg:mt-2.5 lg:-translate-x-1/2",
+                          isLeftBeside && "lg:text-right",
                           hasHighlight &&
                             nodeIndex !== highlightedIndex &&
                             "text-primary-foreground/50"
@@ -346,8 +355,8 @@ export function MarketingHubDiagram({
                   ),
                 })}
               </li>
-            )
-          )}
+            );
+          })}
         </ul>
       </div>
     </MarketingHubDiagramMotion>

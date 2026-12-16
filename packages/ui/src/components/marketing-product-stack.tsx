@@ -1,11 +1,9 @@
-import {
-  cloneElement,
-  type CSSProperties,
-  type ReactElement,
-  type ReactNode,
-} from "react";
+import { cloneElement, type CSSProperties, type ReactNode } from "react";
 import { ArrowRightIcon } from "@okrenahealth/icons";
-import { ActionLink } from "@okrenahealth/ui/components/action-link";
+import {
+  ActionLink,
+  type ActionLinkElement,
+} from "@okrenahealth/ui/components/action-link";
 import { MarketingCheckList } from "@okrenahealth/ui/components/marketing-check-list";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 import { StackHeightTracker } from "@okrenahealth/ui/components/marketing-product-stack/stack-height-tracker";
@@ -30,7 +28,7 @@ export interface MarketingProduct {
    * Where "Explore" goes, such as a Next.js `Link` whose text names the
    * product ("Explore DentalFlow"). An arrow is added after the text.
    */
-  exploreLink: ReactElement<{ children?: ReactNode }>;
+  exploreLink: ActionLinkElement;
 }
 
 /** How far each card sits below the one before while the stack holds. */
