@@ -202,7 +202,7 @@ surfaces only; a white version for dark surfaces is still to come.
   fill (`variant="default"`). On a brand-coloured field the main action is
   gold with forest text (`variant="accent"`), the second a translucent white
   outline (`variant="inverseOutline"`), or text alone where Figma shows it
-  so, as in the hero (`variant="inverseText"`). A second action on light is
+  so, as in the hero (`variant="inverseText"`), which shows a white outline on hover. A second action on light is
   `variant="outline"`; a text action is `variant="link"`. Hover changes the
   fill in 150 ms; focus shows a 2 px ring offset from the edge. Actions use
   `ActionButton`, links that look like buttons `ActionLink`.

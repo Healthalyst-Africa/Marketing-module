@@ -247,7 +247,7 @@ spacing.
   control on a brand-coloured field, such as pausing decoration) and
   `inverseOutline`
   (secondary action on a brand-coloured field) and `inverseText` (the same,
-  as text alone). `size`: `small`, `default`,
+  as text alone, outlined on hover). `size`: `small`, `default`,
   `large` (44 px), `extraLarge` (48 px), `icon` and `largeIcon` (44 px).
   `shape`: `default` or `pill`. Hover tints use `secondary`, never `accent`.
   The `unstyled` variant and size remain only for branded wrappers in an

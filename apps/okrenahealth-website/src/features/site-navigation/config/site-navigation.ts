@@ -1,3 +1,4 @@
+import type { ComponentType, SVGProps } from "react";
 import { SITE_ROUTES } from "~/config/routes";
 import {
   FacebookIcon,
@@ -95,10 +96,40 @@ export const FOOTER_LEGAL_LINKS: readonly SiteLink[] = [
   { label: "Privacy policy", destination: SITE_ROUTES.privacyPolicy },
 ];
 
-/** Footer social platforms; set a destination when each official profile is ready. */
-export const FOOTER_SOCIAL_LINKS = [
-  { label: "LinkedIn", iconComponent: LinkedInIcon },
-  { label: "Instagram", iconComponent: InstagramIcon },
-  { label: "Facebook", iconComponent: FacebookIcon },
-  { label: "X", iconComponent: XSocialIcon },
+/**
+ * Footer social platforms; set a destination when each official profile is
+ * ready. Each platform's own brand colour shows on hover and focus.
+ */
+export const FOOTER_SOCIAL_LINKS: readonly {
+  label: string;
+  iconComponent: ComponentType<SVGProps<SVGSVGElement>>;
+  destination?: string;
+  brandHoverClassName: string;
+}[] = [
+  {
+    label: "LinkedIn",
+    iconComponent: LinkedInIcon,
+    brandHoverClassName:
+      "hover:border-[#0A66C2] hover:text-[#0A66C2] focus-visible:text-[#0A66C2]",
+  },
+  {
+    label: "Instagram",
+    iconComponent: InstagramIcon,
+    destination: "https://www.instagram.com/okrenahealth/",
+    brandHoverClassName:
+      "hover:border-[#E4405F] hover:text-[#E4405F] focus-visible:text-[#E4405F]",
+  },
+  {
+    label: "Facebook",
+    iconComponent: FacebookIcon,
+    destination: "https://www.facebook.com/share/14zZCFfFH3v/",
+    brandHoverClassName:
+      "hover:border-[#1877F2] hover:text-[#1877F2] focus-visible:text-[#1877F2]",
+  },
+  {
+    label: "X",
+    iconComponent: XSocialIcon,
+    brandHoverClassName:
+      "hover:border-[#000000] hover:text-[#000000] focus-visible:text-[#000000]",
+  },
 ];

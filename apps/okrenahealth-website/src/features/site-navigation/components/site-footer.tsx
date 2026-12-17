@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MarketingFooter } from "@okrenahealth/ui/components/marketing-footer";
 import { MarketingNewsletterForm } from "@okrenahealth/ui/components/marketing-newsletter-form";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 import { OkrenaHealthLogo } from "~/components/ui/okrena-health-brand";
 import {
   FOOTER_COMPANY_LINKS,
@@ -66,21 +67,44 @@ export default function SiteFooter() {
             Follow us
           </h2>
           <ul className="flex flex-wrap gap-3">
-            {FOOTER_SOCIAL_LINKS.map((socialLink) => (
-              <li
-                key={socialLink.label}
-                title={`${socialLink.label} link coming soon`}
-                className="flex size-10 cursor-not-allowed items-center justify-center rounded-full border border-border text-muted-foreground/60"
-              >
-                <socialLink.iconComponent
-                  aria-hidden="true"
-                  className="size-5"
-                />
-                <span className="sr-only">
-                  {socialLink.label} link coming soon
-                </span>
-              </li>
-            ))}
+            {FOOTER_SOCIAL_LINKS.map((socialLink) =>
+              socialLink.destination ? (
+                <li key={socialLink.label}>
+                  <a
+                    href={socialLink.destination}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`Okrena Health on ${socialLink.label}`}
+                    className={cn(
+                      "flex size-10 items-center justify-center rounded-full border border-border text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                      socialLink.brandHoverClassName
+                    )}
+                  >
+                    <socialLink.iconComponent
+                      aria-hidden="true"
+                      className="size-5"
+                    />
+                    <span className="sr-only">
+                      Okrena Health on {socialLink.label} (opens in a new tab)
+                    </span>
+                  </a>
+                </li>
+              ) : (
+                <li
+                  key={socialLink.label}
+                  title={`${socialLink.label} link coming soon`}
+                  className="flex size-10 cursor-not-allowed items-center justify-center rounded-full border border-border text-muted-foreground/60"
+                >
+                  <socialLink.iconComponent
+                    aria-hidden="true"
+                    className="size-5"
+                  />
+                  <span className="sr-only">
+                    {socialLink.label} link coming soon
+                  </span>
+                </li>
+              )
+            )}
           </ul>
         </section>
       }
