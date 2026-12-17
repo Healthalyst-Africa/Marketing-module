@@ -46,10 +46,12 @@ export const buttonVariants = createClassVariants(
           "border border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 focus-visible:ring-primary-foreground focus-visible:ring-offset-primary",
         /**
          * The secondary action on a brand-coloured field shown as text alone,
-         * such as the hero's Explore Products; a soft fill on hover.
+         * such as the hero's Explore Products; an outline appears on hover.
+         * The border is always present, transparent at rest, so the button
+         * keeps its size when the outline shows.
          */
         inverseText:
-          "bg-transparent text-primary-foreground hover:bg-primary-foreground/10 focus-visible:ring-primary-foreground focus-visible:ring-offset-primary",
+          "border border-transparent bg-transparent text-primary-foreground hover:border-primary-foreground focus-visible:ring-primary-foreground focus-visible:ring-offset-primary",
       },
       size: {
         unstyled: "",
