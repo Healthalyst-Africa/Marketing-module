@@ -47,6 +47,26 @@ export const INTEREST_FIGURE_GROUPS: readonly InterestFigureGroup[] = [
   },
 ];
 
+/**
+ * PLACEHOLDER figures from Figma, shown at the owner's request (18 Dec 2026)
+ * only while no live figure can be shown: before the database is set up or
+ * reaches 10 of a type, or when it cannot be read. They are unconfirmed
+ * claims; once any live figure reaches 10 the live row replaces them all.
+ * Delete this list when the live figures are established.
+ */
+export const PLACEHOLDER_FIGURES = [
+  { value: "120+", description: "Hospitals & clinics on the waitlist" },
+  { value: "85+", description: "Pharmacies registered" },
+  {
+    value: "60+",
+    description: "Laboratories and diagnostic centres interested",
+  },
+  { value: "45+", description: "Dental practices on the waitlist" },
+] as const;
+
+/** Accessible name of the row while it shows the placeholders. */
+export const PLACEHOLDER_FIGURES_LABEL = "Okrena Health's waitlist so far";
+
 /** A figure below this is left out: a handful reads worse than nothing. */
 export const MINIMUM_SHOWN_FIGURE = 10;
 
