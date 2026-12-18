@@ -27,7 +27,6 @@ import {
 } from "@okrenahealth/ui/components/marketing-section";
 import { MarketingSectionHeading } from "@okrenahealth/ui/components/marketing-section-heading";
 import { MarketingSequence } from "@okrenahealth/ui/components/marketing-sequence";
-import { MarketingStatistics } from "@okrenahealth/ui/components/marketing-statistics";
 import { AfricaDotsIllustration } from "@okrenahealth/ui/illustrations/africa-dots-illustration";
 import { BrandGlowIllustration } from "@okrenahealth/ui/illustrations/brand-glow-illustration";
 import { ContourPatternIllustration } from "@okrenahealth/ui/illustrations/contour-pattern-illustration";
@@ -46,10 +45,10 @@ import {
   HERO_ARCS_CENTRE_BELOW_BOTTOM,
   HERO_ARCS_STOPS,
 } from "~/features/homepage/config/hero-arcs";
-import { HOMEPAGE_STATISTICS_CONTENT } from "~/features/homepage/config/homepage-content";
 import { WAITLIST_ACTION } from "~/features/site-navigation/config/site-navigation";
 import { ProductHubDiagram } from "~/shared/products/components/product-hub-diagram";
 import { PRODUCT_ILLUSTRATIONS_BY_NAME } from "~/shared/products/config/product-illustrations";
+import { InterestFigures } from "~/shared/interest-figures/components/interest-figures";
 
 const PRINCIPLE_ICONS: Record<
   (typeof ABOUT_PRINCIPLES)[number]["icon"],
@@ -107,10 +106,7 @@ export default function AboutPage() {
           className="lg:mx-auto lg:max-w-[1020px]"
         />
       </MarketingPageHeader>
-      <MarketingStatistics
-        label={HOMEPAGE_STATISTICS_CONTENT.label}
-        statistics={HOMEPAGE_STATISTICS_CONTENT.statistics}
-      />
+      <InterestFigures />
       <MarketingContentSection
         revealContent
         identifier={whyWeExist.identifier}
