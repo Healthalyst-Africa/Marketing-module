@@ -21,7 +21,7 @@ export const WAITLIST_ORGANIZATION_TYPES = [
  * The products to tick, in Figma's order, read across three columns. My
  * Okrena, the patient app, is left out at the owner's request.
  */
-const WAITLIST_PRODUCT_ORDER = [
+export const WAITLIST_PRODUCT_ORDER = [
   "HealthSchedule",
   "DentaFlow",
   "PharmaDesk",
@@ -30,6 +30,9 @@ const WAITLIST_PRODUCT_ORDER = [
   "MedSupply",
   "OkrenaWallet",
 ] as const satisfies readonly (typeof PRODUCTS)[number]["name"][];
+
+/** A product that can be ticked on the waitlist form. */
+export type WaitlistProductName = (typeof WAITLIST_PRODUCT_ORDER)[number];
 
 const PHONE_NUMBER_MESSAGE =
   "Enter a phone number of 7 to 20 digits, such as +234 803 000 0000.";
