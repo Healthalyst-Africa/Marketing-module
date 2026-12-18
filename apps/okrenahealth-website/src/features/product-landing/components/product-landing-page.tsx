@@ -353,7 +353,7 @@ export default function ProductLandingPage({
       </MarketingContentSection>
 
       <Ecosystem highlightedProductName={content.productName} />
-      <WaitlistSection />
+      <WaitlistSection selectedProductName={content.productName} />
 
       <MarketingClosingBand
         identifier={HOMEPAGE_CLOSING_CONTENT.identifier}
