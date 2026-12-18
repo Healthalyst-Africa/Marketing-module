@@ -2,14 +2,22 @@ import { MarketingCheckList } from "@okrenahealth/ui/components/marketing-check-
 import { MarketingContentSection } from "@okrenahealth/ui/components/marketing-content-section";
 import { MarketingEnquiryForm } from "@okrenahealth/ui/components/marketing-contact";
 import { WAITLIST_CONTENT } from "~/features/waitlist/config/waitlist-content";
-import { WAITLIST_FIELD_GROUPS } from "~/features/waitlist/config/waitlist-fields";
+import {
+  WAITLIST_FIELD_GROUPS,
+  type WaitlistProductName,
+} from "~/features/waitlist/config/waitlist-fields";
 
 /**
  * "Get a head start on better healthcare.": why to join beside the waitlist
  * form. The section's `#waitlist` anchor is where every "Join Waitlist"
- * button leads.
+ * button leads. On a product's own page the form starts with that product
+ * ticked, so its "Join Waitlist" buttons lead to a form already about it.
  */
-export default function WaitlistSection() {
+export default function WaitlistSection({
+  selectedProductName,
+}: {
+  selectedProductName?: WaitlistProductName;
+} = {}) {
   const { form } = WAITLIST_CONTENT;
 
   return (
@@ -25,6 +33,11 @@ export default function WaitlistSection() {
           headingLevel={3}
           description={form.description}
           fieldGroups={WAITLIST_FIELD_GROUPS}
+          defaultValues={
+            selectedProductName
+              ? { productsOfInterest: selectedProductName }
+              : undefined
+          }
           endpoint={form.endpoint}
           submitLabel={form.submitLabel}
           submittingLabel={form.submittingLabel}

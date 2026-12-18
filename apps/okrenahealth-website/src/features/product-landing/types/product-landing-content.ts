@@ -1,3 +1,5 @@
+import type { WaitlistProductName } from "~/features/waitlist/config/waitlist-fields";
+
 /** One place the quiet tour of a screen visits, in percent of the picture. */
 export interface ProductLandingTourStop {
   kind: "row" | "target";
@@ -74,8 +76,11 @@ export interface ProductLandingFeatures {
 
 /** Everything a product's own page says, in the order the page shows it. */
 export interface ProductLandingContent {
-  productName: string;
-  /** Matches the product's name in the product catalogue. */
+  /**
+   * Matches the product's name in the product catalogue and on the waitlist
+   * form, where it starts ticked.
+   */
+  productName: WaitlistProductName;
   metadataTitle: string;
   metadataDescription: string;
   hero: {
