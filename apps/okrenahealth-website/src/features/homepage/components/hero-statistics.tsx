@@ -1,12 +1,9 @@
-import { MarketingStatistics } from "@okrenahealth/ui/components/marketing-statistics";
-import { HOMEPAGE_STATISTICS_CONTENT } from "~/features/homepage/config/homepage-content";
+import { InterestFigures } from "~/shared/interest-figures/components/interest-figures";
 
-/** The waitlist figures under the hero, as in Figma. */
+/**
+ * The figures under the hero: organisations interested so far, counted
+ * from the waitlist and contact enquiries.
+ */
 export default function HeroStatistics() {
-  return (
-    <MarketingStatistics
-      label={HOMEPAGE_STATISTICS_CONTENT.label}
-      statistics={HOMEPAGE_STATISTICS_CONTENT.statistics}
-    />
-  );
+  return <InterestFigures />;
 }

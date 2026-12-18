@@ -96,8 +96,14 @@ class serves every width.
 Phone numbers are Roboto Medium at the label step in the brand colour, with
 even-width (tabular) figures. Numbers are written as dialled in Nigeria,
 grouped with hyphens: 0813-618-7042. The headline figures under the hero
-(120+, 85+…) are Roboto Medium at the display step with tabular figures, so
-their digits hold still while they count up.
+(such as 120+) are Roboto Medium at the display step with tabular figures, so
+their digits hold still while they count up. They are real counts, not
+typed-in claims: organisations of each type on the waitlist or in contact
+enquiries, each counted once by email, rounded down to the nearest ten with a
+"+". A figure under 10 is left out. Until any live figure can be shown, or
+when the database cannot be read, Figma's placeholder figures (120+, 85+, 60+,
+45+) stand in, at the owner's request; they are unconfirmed claims. The pages
+showing them are rebuilt at most hourly.
 
 Headings use normal tracking, sentence case and at most 20 words. Colour
 names never repeat a type step's name, because both use the `text-` prefix
